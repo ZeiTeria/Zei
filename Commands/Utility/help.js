@@ -17,7 +17,7 @@ module.exports = {
             .setThumbnail('https://cdn.dribbble.com/users/3571186/screenshots/6979987/_1.gif');
 
         const commands = [];
-        const foldersPath = path.join(__dirname, '../../commands');
+        const foldersPath = path.join(__dirname, '../../Commands');
         const commandFolders = fs.readdirSync(foldersPath);
             
         for (const folder of commandFolders) {
