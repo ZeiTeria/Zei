@@ -2,7 +2,7 @@ const { REST, Routes } = require('discord.js');
 const { clientId, guildId, channelId } = require('./config.json');
 const fs = require('node:fs');
 const path = require('node:path');
-const dotenv = require('dotenv');
+require('dotenv').config();
 
 const commands = [];
 const foldersPath = path.join(__dirname, 'commands');
