@@ -28,7 +28,7 @@ module.exports = {
 
 			try {
 	       		interaction.client.commands.delete(command.data.name);
-	        	const newCommand = require(`../${command.category}/${command.data.name}.js`);
+	        	const newCommand = require(`../${command.category.charAt(0).toUpperCase() + command.category.slice(1)}/${command.data.name}.js`);
 	    	    interaction.client.commands.set(newCommand.data.name, newCommand);
 	    	    await interaction.reply({content: `Done! Command \`${newCommand.data.name}\` was reloaded!`, ephermal : true});
 			} catch (error) {
