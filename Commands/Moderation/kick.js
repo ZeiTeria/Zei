@@ -2,7 +2,7 @@ const { EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('disc
 const { moderationId } = require('../../config.json');
 
 module.exports = {
-    aliases: [],
+    aliases: ['k'],
 	data: new SlashCommandBuilder()
         .setName('kick')
         .setDescription('Select a member and kick them.')
@@ -33,7 +33,6 @@ module.exports = {
 			.setLabel('Cancel')
 			.setStyle(ButtonStyle.Secondary);
 
-        
         const row = new ActionRowBuilder()
 			.addComponents(cancel, confirm);
 
@@ -57,7 +56,7 @@ module.exports = {
             if (confirmation.customId === 'confirm') {
                 await interaction.guild.members.kick(target);
                 await interaction.client.channels.cache.get(moderationId).send({ embeds : [kick] });
-                await confirmation.update({ content: 'Done', components: [] });
+                await confirmation.update({ content: 'Done!', components: [] });
             } else if (confirmation.customId === 'cancel') {
                 await confirmation.update({ content: 'Action cancelled', components: [] });
             }

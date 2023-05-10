@@ -7,6 +7,7 @@ module.exports = {
 	once: true,
 	execute(client) {
 		console.log(`Ready! Logged in as ${client.user.tag}`);
+		require('../deploy-commands');
 		client.channels.cache.get(logId).send(`${client.user.username} **${version}** is online`);
 	},
 };

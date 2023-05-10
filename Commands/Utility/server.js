@@ -1,6 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
+	aliases: ['s'],
 	data: new SlashCommandBuilder()
 		.setName('server')
 		.setDescription('Display info about this server.'),

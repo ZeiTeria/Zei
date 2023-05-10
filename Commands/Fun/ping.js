@@ -1,12 +1,14 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['pong'],
+	aliases: ['ms', 'latency'],
 	data: new SlashCommandBuilder()
 		.setName('ping')
 		.setDescription('Replies with Pong!'),
 	category: 'fun',
 	async execute(interaction) {
-		return interaction.reply({ content: 'Secret Pong!', ephemeral: false });
+		await interaction.reply({ content: 'Pinging...', ephemeral: false });
+		const latency = Math.round(interaction.client.ws.ping);
+		return interaction.editReply(`Your Latency is ${latency}ms`);
 	},
 };

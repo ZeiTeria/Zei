@@ -2,6 +2,7 @@ const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFl
 const { moderationId } = require('../../config.json');
 
 module.exports = {
+    aliases: ['b'],
 	data: new SlashCommandBuilder()
         .setName('ban')
         .setDescription('Select a member and ban them.')
@@ -31,8 +32,7 @@ module.exports = {
 			.setCustomId('cancel')
 			.setLabel('Cancel')
 			.setStyle(ButtonStyle.Secondary);
-
-        
+s
         const row = new ActionRowBuilder()
 			.addComponents(cancel, confirm);
 
@@ -57,7 +57,7 @@ module.exports = {
             if (confirmation.customId === 'confirm') {
                 await interaction.guild.members.ban(target);
                 await interaction.client.channels.cache.get(moderationId).send({ embeds : [ban] });
-                await confirmation.update({ content: 'Done', components: [] });
+                await confirmation.update({ content: 'Done!', components: [] });
             } else if (confirmation.customId === 'cancel') {
                 await confirmation.update({ content: 'Action cancelled', components: [] });
             }

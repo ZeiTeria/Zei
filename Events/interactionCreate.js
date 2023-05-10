@@ -5,7 +5,7 @@ module.exports = {
 	async execute(interaction) {				
 		//SlashCommands
 		if (interaction.isChatInputCommand()) {
-			const command = interaction.client.commands.get(interaction.commandName) ||  interaction.client.commands.find(cmd => cmd.data.aliases && cmd.data.aliases.includes(interaction.commandName));
+			const command = interaction.client.commands.get(interaction.commandName) ||  interaction.client.commands.find(cmd => cmd.aliases && cmd.aliases.includes(interaction.commandName));
 
 			if (!command) {
 				console.error(`No command matching ${interaction.commandName} was found.`);

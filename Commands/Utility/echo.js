@@ -2,6 +2,7 @@ const { SlashCommandBuilder, ChannelType } = require('discord.js');
 const wait = require('node:timers/promises').setTimeout;
 
 module.exports = {
+	aliases: ['e'],
 	data: new SlashCommandBuilder()
         .setName('echo')
 	    .setDescription('Replies with your input!')
@@ -25,7 +26,7 @@ module.exports = {
         } else {        
             await interaction.client.channels.cache.get(interaction.channelId).send(`${text}`);
         }
-		await interaction.reply({ content : 'done' , ephermal : true });
+		await interaction.reply({ content : 'Done!' , ephermal : true });
 		await wait(3000);
 		return interaction.deleteReply();
 	},

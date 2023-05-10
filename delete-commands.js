@@ -24,7 +24,7 @@ for (const folder of commandFolders) {
 const rest = new REST().setToken(token);
 
 //ALL
-rest.delete(Routes.applicationCommand(clientId, '1105421743218249803'))
+rest.delete(Routes.applicationCommand(clientId, '1105803587608641588'))
 	.then(() => console.log('Successfully deleted application command'))
 	.catch(console.error);
 
