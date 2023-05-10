@@ -4,9 +4,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 const dotenv = require('dotenv');
 
-dotenv.config();
-const token = process.env.TOKEN;
-
 const commands = [];
 const foldersPath = path.join(__dirname, 'commands');
 const commandFolders = fs.readdirSync(foldersPath);
@@ -34,7 +31,7 @@ for (const folder of commandFolders) {
 	}
 }
 
-const rest = new REST().setToken(token);
+const rest = new REST().setToken(process.env.TOKEN);
 
 (async () => {
 	try {

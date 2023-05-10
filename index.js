@@ -43,7 +43,4 @@ for (const folder of commandFolders) {
 }
 
 //Login
-dotenv.config();
-const token = process.env.TOKEN;
-client.login(token);
-client.login(token);
+client.login(process.env.TOKEN);
