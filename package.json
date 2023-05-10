@@ -1,0 +1,25 @@
+{
+  "name": "world",
+  "version": "2.0.1",
+  "description": "Bot For Individual Usage",
+  "main": "index.js",
+  "scripts": {
+    "test": "node index.js"
+  },
+  "keywords": [
+    "Bot",
+    "DiscordBot",
+    "ZTeria",
+    "World"
+  ],
+  "author": "ZTeria",
+  "license": "ISC",
+  "dependencies": {
+    "discord.js": "^14.11.0",
+    "dotenv": "^16.0.3",
+    "g": "^2.0.1"
+  },
+  "devDependencies": {
+    "eslint": "^8.40.0"
+  }
+}
