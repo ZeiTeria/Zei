@@ -14,12 +14,12 @@ jobs:
 
     runs-on: ubuntu-latest
 
-    env: ${{secrets.TOKEN}}
+    env: 
+      TOKEN: ${{secrets.TOKEN}}
 
     strategy:
       matrix:
         node-version: [14.x, 16.x, 18.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
     - uses: actions/checkout@v3
@@ -28,6 +28,6 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
-    - run: echo "My secret is $MY_SECRET"
+    - run: echo "My secret is $TOKEN"
     - run: npm install
     - run: npm start
