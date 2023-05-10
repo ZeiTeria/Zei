@@ -8,7 +8,7 @@ const dotenv = require('dotenv');
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 
 //Events
-const eventsPath = path.join(__dirname, 'events');
+const eventsPath = path.join(__dirname, 'Events');
 const eventFiles = fs.readdirSync(eventsPath).filter(file => file.endsWith('.js'));
 
 for (const file of eventFiles) {
@@ -24,7 +24,7 @@ for (const file of eventFiles) {
 //Commands
 client.cooldowns = new Collection();
 client.commands = new Collection();
-const foldersPath = path.join(__dirname, 'commands');
+const foldersPath = path.join(__dirname, 'Commands');
 const commandFolders = fs.readdirSync(foldersPath);
 
 for (const folder of commandFolders) {
