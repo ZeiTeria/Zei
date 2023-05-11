@@ -51,7 +51,55 @@ for (const folder of commandFolders) {
 		//);
 
 		console.log(`Successfully reloaded ${data.length} application (/) commands.`);
+
+		//Push Private Commands
+		if (userId) {
+			const privateCommandsPath = path.join(foldersPath, 'Private');
+			const privateCommandFiles = fs.readdirSync(privateCommandsPath).filter(file => file.endsWith('.js'));
+			const privateCommands = privateCommandFiles.map(file => require(path.join(privateCommandsPath, file)));
+			const filteredCommands = privateCommands.filter(command => command.data.name && command.data.name.length > 0);
+		 	(filteredCommands.length > 0) {
+				const permissions = [{					
+					id: userId,					
+					type: 'USER',					
+					permission: true				
+				}];
+				const body = {
+					permissions,
+					commands: filteredCommands.map(command => command.data.toJSON())
+				};
+				await rest.put(Routes.applicationCommandPermissions(clientId), { body });
+				console.log(`Successfully registered ${filteredCommands.length} private slash commands.`);
+			} 
+		}
 	} catch (error) {
 		console.error(error);
 	}
 })();
+
+
+
+// const privateCommandsFolder = './Commands/Private';
+// if (fs.existsSync(privateCommandsFolder)) {
+// 	const privateCommandFiles = fs.readdirSync(privateCommandsFolder).filter(file => file.endsWith('.js'));
+// 	for (const file of privateCommandFiles) {
+// 	  const command = require(`${privateCommandsFolder}/${file}`);
+// 	  const authorizedUser = command.authorizedUsers || [];
+// 	  if (authorizedUser.includes(userId)) {
+// 		if ('data' in command && 'execute' in command) {
+// 			commands.push(command.data.toJSON());
+// 			if (command.aliases) {
+// 				command.aliases.forEach(alias => {
+// 				  const aliasCommand = {
+// 					...command.data.toJSON(),
+// 					name: alias,
+// 				  };
+// 				  commands.push(aliasCommand);
+// 				})
+// 			}
+// 		} else {
+// 			console.log(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
+// 		}
+// 	  }
+// 	}
+//   }
