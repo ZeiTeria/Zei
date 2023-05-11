@@ -8,7 +8,7 @@ require('dotenv').config();
 const rest = new REST().setToken(process.env.TOKEN);
 const commands = [];
 const foldersPath = path.join(__dirname, 'Commands');
-const commandFolders = fs.readdirSync(foldersPath).filter(folder => !folder.startsWith('Private'));
+const commandFolders = fs.readdirSync(foldersPath)//.filter(folder => !folder.startsWith('Private'));
 
 //Push Public Commands
 for (const folder of commandFolders) {
@@ -35,30 +35,30 @@ for (const folder of commandFolders) {
 }
 
 //Push Private Commands
-const privateCommandsFolder = './Commands/Private';
-if (fs.existsSync(privateCommandsFolder)) {
-	const privateCommandFiles = fs.readdirSync(privateCommandsFolder).filter(file => file.endsWith('.js'));
-	for (const file of privateCommandFiles) {
-	  const command = require(`${privateCommandsFolder}/${file}`);
-	  const authorizedUser = command.authorizedUsers || [];
-	  if (authorizedUser.includes(userId)) {
-		if ('data' in command && 'execute' in command) {
-			commands.push(command.data.toJSON());
-			if (command.aliases) {
-				command.aliases.forEach(alias => {
-				  const aliasCommand = {
-					...command.data.toJSON(),
-					name: alias,
-				  };
-				  commands.push(aliasCommand);
-				})
-			}
-		} else {
-			console.log(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
-		}
-	  }
-	}
-  }
+// const privateCommandsFolder = './Commands/Private';
+// if (fs.existsSync(privateCommandsFolder)) {
+// 	const privateCommandFiles = fs.readdirSync(privateCommandsFolder).filter(file => file.endsWith('.js'));
+// 	for (const file of privateCommandFiles) {
+// 	  const command = require(`${privateCommandsFolder}/${file}`);
+// 	  const authorizedUser = command.authorizedUsers || [];
+// 	  if (authorizedUser.includes(userId)) {
+// 		if ('data' in command && 'execute' in command) {
+// 			commands.push(command.data.toJSON());
+// 			if (command.aliases) {
+// 				command.aliases.forEach(alias => {
+// 				  const aliasCommand = {
+// 					...command.data.toJSON(),
+// 					name: alias,
+// 				  };
+// 				  commands.push(aliasCommand);
+// 				})
+// 			}
+// 		} else {
+// 			console.log(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
+// 		}
+// 	  }
+// 	}
+//   }
 
 
 (async () => {
