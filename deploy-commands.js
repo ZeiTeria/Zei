@@ -8,7 +8,7 @@ require('dotenv').config();
 const rest = new REST().setToken(process.env.TOKEN);
 const commands = [];
 const foldersPath = path.join(__dirname, 'Commands');
-const commandFolders = fs.readdirSync(foldersPath)
+const commandFolders = fs.readdirSync(foldersPath);
 //.filter(folder => !folder.startsWith('Private'));
 
 //Push Public Commands
