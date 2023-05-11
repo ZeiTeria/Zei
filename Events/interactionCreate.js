@@ -12,7 +12,9 @@ module.exports = {
 				return;
 			}
 
-			
+			if (command.category === "Private" && interaction.user.id !== userId) {
+				return interaction.reply({ content: 'This command can only be used by certain users.', ephemeral: true });
+			}
 
 			const { cooldowns } = interaction.client;
 
