@@ -10,7 +10,7 @@ module.exports = {
 			option.setName('command')
 				.setDescription('The command to reload.')
 				.setRequired(true)),
-	category: "private",
+	category: "Private",
 	cooldown: 0,
 	async execute(interaction) {
 		if (interaction.user.id !== userId) {
@@ -24,7 +24,7 @@ module.exports = {
 				return interaction.reply(`There is no command with name \`${commandName}\`!`);
 			}
 
-			delete require.cache[require.resolve(`../${command.category}/${command.data.name}.js`)];
+			delete require.cache[require.resolve(`../${command.category.charAt(0).toUpperCase() + command.category.slice(1)}/${command.data.name}.js`)];
 
 			try {
 	       		interaction.client.commands.delete(command.data.name);

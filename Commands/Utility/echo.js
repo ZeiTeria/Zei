@@ -16,7 +16,7 @@ module.exports = {
 		    option.setName('channel')
 			    .setDescription('The channel to echo into')
 			    .addChannelTypes(ChannelType.GuildText)),
-	category: 'utility',
+	category: 'Utility',
 	cooldown: 10,
 	async execute(interaction) {
 		const text = interaction.options.getString('input');

@@ -7,7 +7,7 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('help')
 		.setDescription('Display a list of available commands and their usage.'),
-	category: 'utility',
+	category: 'Utility',
     cooldown: 5,
 	async execute(interaction) {
         const embed = new EmbedBuilder()

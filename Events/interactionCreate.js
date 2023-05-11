@@ -1,5 +1,5 @@
 const { Events, Collection } = require('discord.js');
-
+const { userId }= require('../config.json')
 module.exports = {
 	name: Events.InteractionCreate,
 	async execute(interaction) {				
@@ -10,6 +10,10 @@ module.exports = {
 			if (!command) {
 				console.error(`No command matching ${interaction.commandName} was found.`);
 				return;
+			}
+
+			if (command.category === "Private" && interaction.user.id !== userId) {
+				return interaction.reply({ content: 'This command can only be used by certain users.', ephemeral: true });
 			}
 
 			const { cooldowns } = interaction.client;

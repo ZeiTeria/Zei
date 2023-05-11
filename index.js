@@ -1,4 +1,4 @@
-//Declare
+//Declare Variable
 const { Client, Collection, GatewayIntentBits } = require('discord.js');
 const fs = require('node:fs');
 const path = require('node:path');

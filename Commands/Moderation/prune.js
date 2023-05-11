@@ -2,7 +2,7 @@ const { ButtonBuilder, ButtonStyle ,SlashCommandBuilder } = require('discord.js'
 const wait = require('node:timers/promises').setTimeout;
 
 module.exports = {
-	aliases: ['purge','delete'],
+	aliases: ['purge'],
 	data: new SlashCommandBuilder()
 		.setName('prune')
 		.setDescription('Prune up to 99 messages.')
@@ -12,7 +12,7 @@ module.exports = {
 				.setRequired(true)
 				.setMinValue(1)
 				.setMaxValue(100)),
-	category: 'moderation',
+	category: 'Moderation',
 	cooldown: 10,
 	async execute(interaction) {
 		const amount = interaction.options.getInteger('amount');

@@ -17,7 +17,7 @@ module.exports = {
                 .setDescription('The reason for banning'))
         .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
         .setDMPermission(false),
-	category: 'moderation',
+	category: 'Moderation',
 	cooldown: 10,
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');

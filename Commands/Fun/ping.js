@@ -5,7 +5,7 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('ping')
 		.setDescription('Replies with Pong!'),
-	category: 'fun',
+	category: 'Fun',
 	async execute(interaction) {
 		await interaction.reply({ content: 'Pinging...', ephemeral: false });
 		const latency = Math.round(interaction.client.ws.ping);

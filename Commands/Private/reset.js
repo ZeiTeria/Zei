@@ -7,7 +7,7 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('reset')
 		.setDescription('Reset Bot Commands.'),
-	category: "private",
+	category: "Private",
 	cooldown: 0,
 	async execute(interaction) {
 		if (interaction.user.id !== userId) {
