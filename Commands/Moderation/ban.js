@@ -3,6 +3,8 @@ const { moderationId } = require('../../config.json');
 
 module.exports = {
     aliases: ['b'],
+	category: 'Moderation',
+	cooldown: 10,
 	data: new SlashCommandBuilder()
         .setName('ban')
         .setDescription('Select a member and ban them.')
@@ -17,8 +19,6 @@ module.exports = {
                 .setDescription('The reason for banning'))
         .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
         .setDMPermission(false),
-	category: 'Moderation',
-	cooldown: 10,
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');
 		const reason = interaction.options.getString('reason') ?? 'No reason provided';

@@ -3,6 +3,8 @@ const wait = require('node:timers/promises').setTimeout;
 
 module.exports = {
 	aliases: ['e'],
+	category: 'Utility',
+	cooldown: 10,
 	data: new SlashCommandBuilder()
         .setName('echo')
 	    .setDescription('Replies with your input!')
@@ -15,9 +17,8 @@ module.exports = {
 	    .addChannelOption(option =>
 		    option.setName('channel')
 			    .setDescription('The channel to echo into')
-			    .addChannelTypes(ChannelType.GuildText)),
-	category: 'Utility',
-	cooldown: 10,
+			    .addChannelTypes(ChannelType.GuildText))
+		.setDMPermission(false),
 	async execute(interaction) {
 		const text = interaction.options.getString('input');
 		const channel = interaction.options.getChannel('channel');

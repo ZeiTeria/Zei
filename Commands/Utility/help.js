@@ -4,11 +4,11 @@ const path = require('node:path');
 
 module.exports = {
 	aliases: ['h'],
+	category: 'Utility',
+    cooldown: 5,
 	data: new SlashCommandBuilder()
 		.setName('help')
 		.setDescription('Display a list of available commands and their usage.'),
-	category: 'Utility',
-    cooldown: 5,
 	async execute(interaction) {
         const embed = new EmbedBuilder()
             .setTitle('Available Commands')

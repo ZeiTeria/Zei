@@ -1,6 +1,6 @@
 //Declare Variable
 const { REST, Routes } = require('discord.js');
-const { clientId, guildId, token } = require('./config.json');
+const { clientId, commandId, guildId, token } = require('./config.json');
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -25,7 +25,7 @@ for (const folder of commandFolders) {
 const rest = new REST().setToken(token);
 
 //ALL
-rest.delete(Routes.applicationCommand(clientId, '1105803587608641588'))
+rest.delete(Routes.applicationCommand(clientId, commandId))
 	.then(() => console.log('Successfully deleted application command'))
 	.catch(console.error);
 
