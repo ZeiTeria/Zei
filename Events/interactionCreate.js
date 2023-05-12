@@ -1,5 +1,7 @@
 const { Events, Collection } = require('discord.js');
 const { userId }= require('../config.json')
+const wait = require('node:timers/promises').setTimeout;
+
 module.exports = {
 	name: Events.InteractionCreate,
 	async execute(interaction) {				
@@ -32,7 +34,9 @@ module.exports = {
 		
 				if (now < expirationTime) {
 					const expiredTimestamp = Math.round(expirationTime / 1000);
-					return interaction.reply({ content: `Please wait, you are on a cooldown for \`${command.data.name}\`. You can use it again <t:${expiredTimestamp}:R>.`, ephemeral: true });
+					await interaction.reply({ content: `Please wait, you are on a cooldown for \`${command.data.name}\`. You can use it again <t:${expiredTimestamp}:R>.`, ephemeral: true });
+					await wait(3000);
+					return interaction.deleteReply();
 				}
 			}
 	
