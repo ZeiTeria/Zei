@@ -68,7 +68,7 @@ for (const folder of commandFolders) {
 					permissions,
 					commands: filteredCommands.map(command => command.data.toJSON())
 				};
-				await rest.put(Routes.applicationCommandPermissions(clientId), { body });
+				await rest.put(Routes.applicationCommands(clientId), { body: commands });
 				console.log(`Successfully registered ${filteredCommands.length} private slash commands.`);
 			}
 		}
