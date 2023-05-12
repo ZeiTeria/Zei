@@ -8,11 +8,11 @@ module.exports = {
 		.setName('reload')
 		.setDescription('Reloads a command.')
 		.addStringOption(option =>
-			option.setName('command')
+			option.setName('command_name')
 				.setDescription('The command to reload.')
 				.setRequired(true)),
 	async execute(interaction) {
-		const commandName = interaction.options.getString('command', true).toLowerCase();
+		const commandName = interaction.options.getString('command_name', true).toLowerCase();
 		const command = interaction.client.commands.get(commandName);
 
 		if (!command) {

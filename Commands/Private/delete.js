@@ -1,8 +1,6 @@
 const { SlashCommandBuilder } = require('discord.js');
 const { exec } = require('child_process');
 const fs = require('fs');
-const { clientId } = require('../../config.json');
-let config = require('../../config.json');
 
 module.exports = {
 	aliases: ['dl'],
@@ -12,33 +10,17 @@ module.exports = {
 		.setName('delete')
 		.setDescription('Delete Bot Commands.')
 		.addStringOption(option =>
-			option.setName('command')
+			option.setName('command_id')
 				.setDescription('The command to delete.')
 				.setRequired(true)),
 	async execute(interaction) {
-		const commandName = interaction.options.getString('command', true).toLowerCase();
-		const command = interaction.client.commands.get(commandName);
+		const command = interaction.options.getString('command_id');
 
-		if (!command) {
-			return interaction.reply(`There is no command with name \`${commandName}\`!`);
-		}
+		const configFile = fs.readFileSync('./config.json');
+		const config = JSON.parse(configFile);
+		config.commandId = command;
 
-		const commands = await interaction.client.api.applications(clientId)?.commands?.get();
-		const commandsName = commands.find((cmd) => cmd.name === commandName);
-		const commandId = commandsName ? commandsName.id : null;
-		config.commandId = commandId;
-
-		if(!commandId){
-			return interaction.reply(`Fail!`);
-		}
-
-		fs.writeFile('../../config.json', JSON.stringify(config), err => {
-			if (err) {
-			  console.error(err);
-			  return;
-			}
-			console.log('Config file updated successfully!');
-		  });
+		fs.writeFileSync('./config.json', JSON.stringify(config, null, 2));
 
 		exec('pkill -f delete-commands.js');
 

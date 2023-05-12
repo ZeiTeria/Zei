@@ -1,9 +1,11 @@
 //Declare Variable
 const { REST, Routes } = require('discord.js');
-const { clientId, commandId, guildId, token } = require('./config.json');
+const { clientId, commandId, guildId } = require('./config.json');
 const fs = require('node:fs');
 const path = require('node:path');
+require('dotenv').config();
 
+const rest = new REST().setToken(process.env.TOKEN);
 const commands = [];
 const foldersPath = path.join(__dirname, 'Commands');
 const commandFolders = fs.readdirSync(foldersPath);
@@ -21,8 +23,6 @@ for (const folder of commandFolders) {
 		}
 	}
 }
-
-const rest = new REST().setToken(token);
 
 //ALL
 rest.delete(Routes.applicationCommand(clientId, commandId))
