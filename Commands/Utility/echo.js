@@ -27,7 +27,7 @@ module.exports = {
         } else {        
             await interaction.client.channels.cache.get(interaction.channelId).send(`${text}`);
         }
-		await interaction.reply({ content : 'Done!' , ephermal : true });
+		await interaction.reply({ content : 'Done!' , ephemeral: true });
 		await wait(3000);
 		return interaction.deleteReply();
 	},

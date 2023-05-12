@@ -53,25 +53,25 @@ for (const folder of commandFolders) {
 		console.log(`Successfully reloaded ${data.length} application (/) commands.`);
 
 		//Push Private Commands
-		if (userId) {
-			const privateCommandsPath = path.join(foldersPath, 'Private');
-			const privateCommandFiles = fs.readdirSync(privateCommandsPath).filter(file => file.endsWith('.js'));
-			const privateCommands = privateCommandFiles.map(file => require(path.join(privateCommandsPath, file)));
-			const filteredCommands = privateCommands.filter(command => command.data.name && command.data.name.length > 0);
-		 	if (filteredCommands.length > 0) {
-				const permissions = [{					
-					id: userId,					
-					type: 'USER',					
-					permission: true				
-				}];
-				const body = {
-					permissions,
-					commands: filteredCommands.map(command => command.data.toJSON())
-				};
-				await rest.put(Routes.applicationCommands(clientId), { body: commands });
-				console.log(`Successfully registered ${filteredCommands.length} private slash commands.`);
-			}
-		}
+		// if (userId) {
+		// 	const privateCommandsPath = path.join(foldersPath, 'Private');
+		// 	const privateCommandFiles = fs.readdirSync(privateCommandsPath).filter(file => file.endsWith('.js'));
+		// 	const privateCommands = privateCommandFiles.map(file => require(path.join(privateCommandsPath, file)));
+		// 	const filteredCommands = privateCommands.filter(command => command.data.name && command.data.name.length > 0);
+		//  	if (filteredCommands.length > 0) {
+		// 		const permissions = [{					
+		// 			id: userId,					
+		// 			type: 'USER',					
+		// 			permission: true				
+		// 		}];
+		// 		const body = {
+		// 			permissions,
+		// 			commands: filteredCommands.map(command => command.data.toJSON())
+		// 		};
+		// 		await rest.put(Routes.applicationCommands(clientId), { body: commands });
+		// 		console.log(`Successfully registered ${filteredCommands.length} private slash commands.`);
+		// 	}
+		// }
 	} catch (error) {
 		console.error(error);
 	}

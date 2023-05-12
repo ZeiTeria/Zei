@@ -34,6 +34,6 @@ module.exports = {
       		console.error(`Error: ${data}`);
     	});
 		
-		await interaction.reply({content :'Done!', ephermal : true});
+		await interaction.reply({content :'Done!', ephemeral: true});
 	},
 };
