@@ -1,2 +1,4 @@
 # World 2.0
-Bot For ZTeria
+Bot
+
+Free To Copy!

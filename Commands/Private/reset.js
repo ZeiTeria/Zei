@@ -3,11 +3,15 @@ const { exec } = require('child_process');
 
 module.exports = {
 	aliases: ['rs'],
+
 	category: "Private",
+	
 	cooldown: 0,
+
 	data: new SlashCommandBuilder()
 		.setName('reset')
 		.setDescription('Reset Bot Commands.'),
+		
 	async execute(interaction) {
 		exec('pkill -f deploy-commands.js');
 
@@ -21,6 +25,9 @@ module.exports = {
       		console.error(`Error: ${data}`);
     	});
 
-		await interaction.reply({content :'Done!', ephemeral: true});
+		await interaction.reply({
+			content :`${interaction.client.emotes.success} | Done!`,
+			ephemeral: true,
+		});
 	},
 };

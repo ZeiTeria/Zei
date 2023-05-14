@@ -3,31 +3,44 @@ const wait = require('node:timers/promises').setTimeout;
 
 module.exports = {
 	aliases: ['e'],
+
 	category: 'Utility',
+
 	cooldown: 10,
+
 	data: new SlashCommandBuilder()
         .setName('echo')
-	    .setDescription('Replies with your input!')
+	    .setDescription('Copy your input.')
 	    .addStringOption(option =>
-		    option.setName('input')
+		    option
+				.setName('input')
 			    .setDescription('The input to echo back')
                 .setRequired(true)
                 .setMinLength(1)
-			    .setMaxLength(2000))
+			    .setMaxLength(2000)
+		)
 	    .addChannelOption(option =>
-		    option.setName('channel')
+		    option
+				.setName('channel')
 			    .setDescription('The channel to echo into')
-			    .addChannelTypes(ChannelType.GuildText))
+			    .addChannelTypes(ChannelType.GuildText)
+		)
 		.setDMPermission(false),
+		
 	async execute(interaction) {
 		const text = interaction.options.getString('input');
 		const channel = interaction.options.getChannel('channel');
+
         if(channel) {
             await interaction.client.channels.cache.get(channel.id).send(`${text}`);
         } else {        
             await interaction.client.channels.cache.get(interaction.channelId).send(`${text}`);
         }
-		await interaction.reply({ content : 'Done!' , ephemeral: true });
+		
+		await interaction.reply({ 
+			content : `${interaction.client.emotes.success} | Done!` , 
+			ephemeral: true,
+		});
 		await wait(3000);
 		return interaction.deleteReply();
 	},

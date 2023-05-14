@@ -1,18 +1,24 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { exec } = require('child_process');
 const fs = require('fs');
+const { exec } = require('child_process');
 
 module.exports = {
 	aliases: ['dl'],
+
 	category: "Private",
+
 	cooldown: 0,
+
 	data: new SlashCommandBuilder()
 		.setName('delete')
 		.setDescription('Delete Bot Commands.')
 		.addStringOption(option =>
-			option.setName('command_id')
-				.setDescription('The command to delete.')
-				.setRequired(true)),
+			option
+				.setName('command_id')
+				.setDescription('The command to delete')
+				.setRequired(true)
+		),
+				
 	async execute(interaction) {
 		const command = interaction.options.getString('command_id');
 
@@ -34,6 +40,9 @@ module.exports = {
       		console.error(`Error: ${data}`);
     	});
 		
-		await interaction.reply({content :'Done!', ephemeral: true});
+		await interaction.reply({
+			content : `${interaction.client.emotes.success} | Done!`, 
+			ephemeral: true,
+		});
 	},
 };

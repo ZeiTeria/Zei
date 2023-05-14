@@ -1,11 +1,15 @@
 const { Events } = require('discord.js');
+const fs = require('fs');
+
 const { logId } = require('../config.json');
 const { version } = require('../package.json');
-const fs = require('fs');
+
 
 module.exports = {
 	name: Events.ClientReady,
+	
 	once: true,
+
 	execute(client) {
 		//Console Ready
 		console.log(`Ready! Logged in as ${client.user.tag}`);

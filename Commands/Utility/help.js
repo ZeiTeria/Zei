@@ -4,11 +4,15 @@ const path = require('node:path');
 
 module.exports = {
 	aliases: ['h'],
+
 	category: 'Utility',
+
     cooldown: 5,
+
 	data: new SlashCommandBuilder()
 		.setName('help')
 		.setDescription('Display a list of available commands and their usage.'),
+        
 	async execute(interaction) {
         const embed = new EmbedBuilder()
             .setTitle('Available Commands')
@@ -21,6 +25,7 @@ module.exports = {
         const commandFolders = fs.readdirSync(foldersPath);
             
         for (const folder of commandFolders) {
+            if (folder === 'Private') continue;
             const commandsPath = path.join(foldersPath, folder);
             const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
             for (const file of commandFiles) {
@@ -39,6 +44,9 @@ module.exports = {
             embed.addFields({ name: '\u200B', value: '\u200B' },);
         }
 
-        interaction.reply({ embeds: [embed] });
+        interaction.reply({ 
+            embeds: [embed],
+            ephemeral: false,
+        });
 	},
 };

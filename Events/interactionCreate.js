@@ -1,21 +1,27 @@
 const { Events, Collection } = require('discord.js');
-const { userId }= require('../config.json')
 const wait = require('node:timers/promises').setTimeout;
+
+const { userId }= require('../config.json')
 
 module.exports = {
 	name: Events.InteractionCreate,
+	
 	async execute(interaction) {				
 		//SlashCommands
 		if (interaction.isChatInputCommand()) {
 			const command = interaction.client.commands.get(interaction.commandName) ||  interaction.client.commands.find(cmd => cmd.aliases && cmd.aliases.includes(interaction.commandName));
 
 			if (!command) {
-				console.error(`No command matching ${interaction.commandName} was found.`);
+				console.error(`${interaction.client.emotes.error} | No command matching ${interaction.commandName} was found.`);
 				return;
 			}
 
 			if (command.category === "Private" && interaction.user.id !== userId) {
-				return interaction.reply({ content: 'This command can only be used by certain users.', ephemeral: true });
+				return interaction.reply({ content: `${interaction.client.emotes.error} | This command can only be used by certain users.`, ephemeral: true });
+			}
+
+			if (command.inVoiceChannel && !interaction.member.voice.channel) {
+				return interaction.reply({ content: `${interaction.client.emotes.error} | You must be in a voice channel to use this command.`, ephemeral: true });
 			}
 
 			const { cooldowns } = interaction.client;
@@ -35,7 +41,7 @@ module.exports = {
 				if (now < expirationTime) {
 					const expiredTimestamp = Math.round(expirationTime / 1000);
 					await interaction.reply({ content: `Please wait, you are on a cooldown for \`${command.data.name}\`. You can use it again <t:${expiredTimestamp}:R>.`, ephemeral: true });
-					await wait(3000);
+					await wait(10000);
 					return interaction.deleteReply();
 				}
 			}

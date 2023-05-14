@@ -1,6 +1,15 @@
 {
   "clientId": "1105421006270636122",
   "commandId": "",
+  "emoji": {
+    "error": "❌",
+    "pause": "⏸️",
+    "play": "▶️",
+    "queue": "📄",
+    "repeat": "🔁",
+    "stop": "⏹️",
+    "success": "☑️"
+  },
   "guildId": "884773828071407616",
   "logId": "884773828872507424",
   "moderationId": "1105445645852098650",

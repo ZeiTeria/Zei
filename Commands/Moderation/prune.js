@@ -1,25 +1,31 @@
-const { ButtonBuilder, ButtonStyle ,SlashCommandBuilder } = require('discord.js');
-const wait = require('node:timers/promises').setTimeout;
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: ['purge'],
+	
 	category: 'Moderation',
+
 	cooldown: 10,
+
 	data: new SlashCommandBuilder()
 		.setName('prune')
-		.setDescription('Prune up to 99 messages.')
+		.setDescription('Prune up to 99 messages!')
 		.addIntegerOption(option =>
-			option.setName('amount')
+			option
+				.setName('amount')
 				.setDescription('Number of messages to prune')
 				.setRequired(true)
 				.setMinValue(1)
-				.setMaxValue(100)),
+				.setMaxValue(99)
+		)
+		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages),
+
 	async execute(interaction) {
 		const amount = interaction.options.getInteger('amount');
 
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
-			.setLabel('Confirm Ban')
+			.setLabel('Confirm Prune')
 			.setStyle(ButtonStyle.Danger);
 
 		const cancel = new ButtonBuilder()
@@ -31,8 +37,9 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
-			content: `Are you sure you want to kick ${target.username} for reason: ${reason}?`,
+			content: `Are you sure you want to clear **${amount}** messages`,
 			components: [row],
+			ephemeral : true,
 		});
 	
 		const collectorFilter = i => i.user.id === interaction.user.id;
@@ -43,21 +50,30 @@ module.exports = {
             if (confirmation.customId === 'confirm') {
                 await interaction.channel.bulkDelete(amount, true).catch(error => {
 					console.error(error);
-					interaction.reply({ content: 'There was an error trying to prune messages in this channel!', ephemeral: true });
+					confirmation.update({
+						content: 'There was an error trying to prune messages in this channel!',
+						ephemeral: true 
+					});
 				});
-                await confirmation.update({ content: 'Done! Successfully pruned \`${amount}\` messages.', components: [] });
-				await wait(3000);
-				return interaction.deleteReply();
+                await confirmation.update({
+					content: `${interaction.client.emotes.success} | Done! Successfully pruned **${amount}** messages.`,
+					components: [],
+					ephemeral: false,
+				});
             } else if (confirmation.customId === 'cancel') {
-                await confirmation.update({ content: 'Action cancelled', components: [] });
+                await confirmation.update({
+					content: `${interaction.client.emotes.error} | Action cancelled`,
+					components: [],
+					ephemeral: false,
+				});
             }
 
         } catch (e) {
-	        await interaction.editReply({ content: 'Confirmation not received within 1 minute, cancelling', components: [] });
-        }
-
-		
-
-		
+	        await interaction.editReply({
+				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
+				components: [],
+				ephemeral: true,
+			});
+        }		
 	},
 };

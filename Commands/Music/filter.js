@@ -1,0 +1,26 @@
+const { SlashCommandBuilder } = require('discord.js');
+
+module.exports = {
+	aliases: [],
+
+	category: 'Music',
+    
+	data: new SlashCommandBuilder()
+        .setName('filter')
+        .setDescription('Filter the queue.'),
+
+	inVoiceChannel: true,
+
+	async execute(interaction) {
+		const queue = interaction.client.distube.getQueue(interaction);
+
+        if (!queue) {
+            return interaction.reply({
+                content: `${interaction.client.emotes.error} | There is nothing in the queue right now!`,
+                ephemeral: true,
+            });
+        }
+
+		
+	},
+};

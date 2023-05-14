@@ -2,30 +2,47 @@ const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: ['i'],
+
 	category: 'Utility',
+
 	data: new SlashCommandBuilder()
         .setName('info')
-	    .setDescription('Get info about a user or a server!')
+	    .setDescription('Get info about a user or a server.')
 	    .addSubcommand(subcommand =>
 		    subcommand
 			    .setName('user')
     			.setDescription('Info about a user')
-    			.addUserOption(option => option.setName('target').setDescription('The user')))
+    			.addUserOption(option => 
+					option
+						.setName('target').setDescription('The user')
+				)
+		)
     	.addSubcommand(subcommand =>
 	    	subcommand
 	    		.setName('server')
-	    		.setDescription('Info about the server')),
+	    		.setDescription('Info about the server')
+		),
+				
 	async execute(interaction) {
 		if (interaction.options.getSubcommand() === 'user') {
 			const user = interaction.options.getUser('target');
 
 			if (user) {
-				await interaction.reply(`Username: ${user.username}\nID: ${user.id}\nJoined on ${user.member.joinedAt}`);
+				await interaction.reply({
+					content: `Username: ${user.username}\nID: ${user.id}\nJoined on ${user.member.joinedAt}`,
+					ephemeral: false,
+				});
 			} else {
-				await interaction.reply(`Your username: ${interaction.user.username}\nYour ID: ${interaction.user.id}\nJoined on ${interaction.member.joinedAt}`);
+				await interaction.reply({
+					content: `Your username: ${interaction.user.username}\nYour ID: ${interaction.user.id}\nJoined on ${interaction.member.joinedAt}`,
+					ephemeral: false,
+				});
 			}
 		} else if (interaction.options.getSubcommand() === 'server') {
-			await interaction.reply(`Server name: ${interaction.guild.name}\nTotal members: ${interaction.guild.memberCount}`);
+			await interaction.reply({
+				content: `Server name: ${interaction.guild.name}\nTotal members: ${interaction.guild.memberCount}`,
+				ephemeral: false,
+			});
 		}
 	},
 };

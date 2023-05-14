@@ -1,9 +1,10 @@
 //Declare Variable
 const { REST, Routes } = require('discord.js');
-const { clientId, commandId, guildId } = require('./config.json');
 const fs = require('node:fs');
 const path = require('node:path');
 require('dotenv').config();
+
+const { clientId, commandId, guildId } = require('./config.json');
 
 const rest = new REST().setToken(process.env.TOKEN);
 const commands = [];
