@@ -7,8 +7,7 @@
     "start": "node index.js",
     "deploy": "node deploy-commands.js",
     "delete": "node delete-commands.js",
-    "normal": "npm i child_process discord.js dotenv --save-dev eslint",
-    "music": "npm i distube @distube/soundcloud @distube/spotify @distube/yt-dlp @discordjs/voice @discordjs/opus libsodium-wrappers"
+    "install": "npm i child_process discord.js @discordjs/opus @discordjs/voice distube @distube/soundcloud @distube/spotify @distube/yt-dlp dotenv libsodium-wrappers --save-dev eslint"
   },
   "keywords": [
     "Bot",
