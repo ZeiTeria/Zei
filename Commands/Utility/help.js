@@ -1,7 +1,7 @@
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
-const { userId } = require('../../config.json')
+const { userId, modId } = require('../../config.json')
 
 module.exports = {
 	aliases: [],
@@ -52,6 +52,13 @@ module.exports = {
             return interaction.reply({ 
                 content: `${interaction.client.emotes.error} | This command can only be used by certain users.`, 
                 ephemeral: true 
+            });
+        }
+
+        if (folder === "Moderation" && !modId.some(roleId => interaction.member.roles.cache.has(roleId))) {
+            return interaction.reply({ 
+                content: `${interaction.client.emotes.error} | This command can only be used by admin.`, 
+                ephemeral: true ,
             });
         }
 
