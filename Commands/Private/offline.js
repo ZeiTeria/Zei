@@ -10,6 +10,8 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('offline')
 		.setDescription('Kill the bot process.'),
+
+	usage: ['/offline', '/off'],
 				
 	async execute(interaction) {
 

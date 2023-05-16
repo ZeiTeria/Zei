@@ -3,7 +3,7 @@ const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFl
 const { moderationId } = require('../../config.json');
 
 module.exports = {
-    aliases: ['k'],
+    aliases: [],
 
 	category: 'Moderation',
 
@@ -25,6 +25,10 @@ module.exports = {
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers)
         .setDMPermission(false),
+
+    example: '/kick @World Test',
+
+	usage: ['/kick [target] (reason)'],
 
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');

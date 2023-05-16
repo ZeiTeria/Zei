@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['a'],
+	aliases: [],
 
 	category: 'Utility',
 
@@ -12,6 +12,10 @@ module.exports = {
 			option
 				.setName('target').setDescription('The user\'s avatar to show')
 		),
+
+	example: '/avatar @World',
+
+	usage: ['/avatar (user)'],
 	
 	async execute(interaction) {
 		const user = interaction.options.getUser('target');

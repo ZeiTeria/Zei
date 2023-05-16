@@ -12,6 +12,10 @@ module.exports = {
 			option
 				.setName('target').setDescription('The bot')
 		),
+
+    example: '/invite @World',
+
+	usage: ['/invite (bot)'],
 	
 	async execute(interaction) {
 		const bot = interaction.options.getUser('target');

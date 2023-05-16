@@ -2,7 +2,7 @@ const { SlashCommandBuilder } = require('discord.js');
 const { deleteCommands } = require('../../Utils/deleteCommands')
 
 module.exports = {
-	aliases: ['dl'],
+	aliases: [],
 
 	category: "Private",
 
@@ -13,13 +13,17 @@ module.exports = {
 		.setDescription('Delete Bot Commands.')
 		.addStringOption(option =>
 			option
-				.setName('command_id')
+				.setName('id')
 				.setDescription('The command to delete')
 				.setRequired(true)
 		),
+	
+	example: '/delete 1107639097738137611',
+
+	usage: ['/delete [command id]'],
 				
 	async execute(interaction) {
-		const command = interaction.options.getString('command_id');
+		const command = interaction.options.getString('id');
 
 		deleteCommands(command);
 		

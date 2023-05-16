@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['rl'],
+	aliases: [],
 
 	category: "Private",
 
@@ -12,13 +12,17 @@ module.exports = {
 		.setDescription('Reloads a command.')
 		.addStringOption(option =>
 			option
-				.setName('command_name')
+				.setName('name')
 				.setDescription('The command to reload.')
 				.setRequired(true)
 		),
+
+	example: '/reload help',
+
+	usage: ['/reload [command name]'],
 				
 	async execute(interaction) {
-		const commandName = interaction.options.getString('command_name', true).toLowerCase();
+		const commandName = interaction.options.getString('name', true).toLowerCase();
 		const command = interaction.client.commands.get(commandName);
 
 		if (!command) {

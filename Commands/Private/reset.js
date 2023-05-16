@@ -2,7 +2,7 @@ const { SlashCommandBuilder } = require('discord.js');
 const { deployCommands } = require('../../Utils/deployCommands');
 
 module.exports = {
-	aliases: ['rs'],
+	aliases: [],
 
 	category: "Private",
 	
@@ -11,6 +11,8 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('reset')
 		.setDescription('Reset Bot Commands.'),
+
+	usage: ['/reset'],
 		
 	async execute(interaction) {
 		deployCommands();

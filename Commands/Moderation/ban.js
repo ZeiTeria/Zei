@@ -3,7 +3,7 @@ const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFl
 const { moderationId } = require('../../config.json');
 
 module.exports = {
-    aliases: ['b'],
+    aliases: [],
 
 	category: 'Moderation',
     
@@ -11,7 +11,7 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('ban')
-        .setDescription('Select a member and ban them!')
+        .setDescription('Ban a member from the server.')
         .addUserOption(option =>
             option
                 .setName('target')
@@ -26,9 +26,9 @@ module.exports = {
         .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
         .setDMPermission(false),
     
-    example: '/ban \`@World\` Test',
+    example: '/ban @World Test',
 
-	usage: '/ban [target] (reason)',
+	usage: ['/ban [target] (reason)'],
 
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');

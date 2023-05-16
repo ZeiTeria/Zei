@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['i'],
+	aliases: [],
 
 	category: 'Utility',
 
@@ -22,6 +22,10 @@ module.exports = {
 	    		.setName('server')
 	    		.setDescription('Info about the server')
 		),
+	
+	example: '/info user @World',
+
+	usage: ['/info user (user)', '/info server'],
 				
 	async execute(interaction) {
 		if (interaction.options.getSubcommand() === 'user') {

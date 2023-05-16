@@ -2,7 +2,7 @@ const { SlashCommandBuilder, ChannelType } = require('discord.js');
 const wait = require('node:timers/promises').setTimeout;
 
 module.exports = {
-	aliases: ['e'],
+	aliases: [],
 
 	category: 'Utility',
 
@@ -13,7 +13,7 @@ module.exports = {
 	    .setDescription('Copy your input.')
 	    .addStringOption(option =>
 		    option
-				.setName('input')
+				.setName('text')
 			    .setDescription('The input to echo back')
                 .setRequired(true)
                 .setMinLength(1)
@@ -26,9 +26,13 @@ module.exports = {
 			    .addChannelTypes(ChannelType.GuildText)
 		)
 		.setDMPermission(false),
+
+	example: '/echo Hello World #Test',
+
+	usage: ['/echo [text] (channel)'],
 		
 	async execute(interaction) {
-		const text = interaction.options.getString('input');
+		const text = interaction.options.getString('text');
 		const channel = interaction.options.getChannel('channel');
 
         if(channel) {

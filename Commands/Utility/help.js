@@ -4,7 +4,7 @@ const path = require('path');
 const { userId } = require('../../config.json')
 
 module.exports = {
-	aliases: ['h'],
+	aliases: [],
 
 	category: 'Utility',
 
@@ -37,8 +37,11 @@ module.exports = {
 		    subcommand
 			    .setName('utility')
     			.setDescription('Display a list of Utility Commands')
-		)
-        ,
+		),
+
+    example: '/help Utility',
+
+	usage: ['/help [category]'],
         
 	async execute(interaction) {
 

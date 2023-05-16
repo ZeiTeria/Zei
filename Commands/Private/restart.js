@@ -5,7 +5,7 @@ const { logId } = require('../../config.json');
 const { version } = require('../../package.json');
 
 module.exports = {
-	aliases: ['rt'],
+	aliases: [],
 
 	category: "Private",
 
@@ -14,6 +14,8 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('restart')
 		.setDescription('Restart the bot process.'),
+
+	usage: ['/restart'],
 				
 	async execute(interaction) {
 

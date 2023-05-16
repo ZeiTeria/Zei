@@ -20,6 +20,10 @@ module.exports = {
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages),
 
+	example: '/prune 10',
+
+	usage: ['/prune [amount]', '/purge [amount]'],
+
 	async execute(interaction) {
 		const amount = interaction.options.getInteger('amount');
 
