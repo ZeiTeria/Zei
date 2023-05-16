@@ -25,6 +25,10 @@ module.exports = {
         )
         .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
         .setDMPermission(false),
+    
+    example: '/ban \`@World\` Test',
+
+	usage: '/ban [target] (reason)',
 
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');

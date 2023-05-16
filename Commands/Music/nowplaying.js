@@ -7,9 +7,11 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('nowplaying')
-        .setDescription('Show the current playing song.'),
+        .setDescription('Show information about the currently playing song.'),
 
 	inVoiceChannel: true,
+
+	usage: ['/nowplaying', '/np'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

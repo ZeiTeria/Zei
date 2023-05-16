@@ -7,9 +7,11 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('pause')
-        .setDescription('Pause the current song.'),
+        .setDescription('Pause the currently playing song.'),
 
 	inVoiceChannel: true,
+
+	usage: ['/pause'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

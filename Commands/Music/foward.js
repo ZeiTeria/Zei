@@ -7,16 +7,20 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('foward')
-        .setDescription('Foward current song.')
+        .setDescription('Forward the current playing song by a specified duration.')
         .addIntegerOption(option =>
 			option
-				.setName('amount')
+				.setName('duration')
 				.setDescription('Amount of seconds to be forwarded.')
 				.setRequired(true)
 				.setMinValue(1)
         ),
 
+	example: '/foward 10',
+
 	inVoiceChannel: true,
+
+	usage: ['/forward [duration]', '/f [duration]'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);
@@ -28,7 +32,7 @@ module.exports = {
             });
         }
 
-        const amount = interaction.options.getInteger('amount');
+        const amount = interaction.options.getInteger('duration');
         const time = Number(amount);
 
         await queue.seek((queue.currentTime + time));

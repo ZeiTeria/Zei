@@ -7,16 +7,20 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('rewind')
-        .setDescription('rewind current song.')
+        .setDescription('Rewind the current playing song by a specified duration.')
         .addIntegerOption(option =>
 			option
-				.setName('amount')
+				.setName('duration')
 				.setDescription('Amount of seconds to be rewinded.')
 				.setRequired(true)
 				.setMinValue(1)
         ),
 
+	example: '/rewind 5',
+
 	inVoiceChannel: true,
+
+	usage: ['/rewind [duration]', '/r [duration]'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);
@@ -28,7 +32,7 @@ module.exports = {
             });
         }
 
-        const amount = interaction.options.getInteger('amount');
+        const amount = interaction.options.getInteger('duration');
         const time = Number(amount);
 
         await queue.seek((queue.currentTime + time));

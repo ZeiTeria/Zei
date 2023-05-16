@@ -7,7 +7,7 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('playskip')
-        .setDescription('Play directly a song in your voice channel.')
+        .setDescription('Play a song immediately, skipping the current song.')
         .addStringOption(option =>
             option
                 .setName('song')
@@ -15,7 +15,11 @@ module.exports = {
                 .setRequired(true)
         ),
 
-    inVoiceChannel: true,
+    example: '/playskip Believer',
+
+	inVoiceChannel: true,
+
+	usage: ['/playskip [song name or URL]', '/ps [song name or URL]'],
 
 	async execute(interaction) {
 		const voiceChannel = interaction.member.voice.channel;

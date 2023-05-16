@@ -1,6 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const fs = require('fs');
-const { exec } = require('child_process');
+const { deleteCommands } = require('../../Utils/deleteCommands')
 
 module.exports = {
 	aliases: ['dl'],
@@ -22,23 +21,7 @@ module.exports = {
 	async execute(interaction) {
 		const command = interaction.options.getString('command_id');
 
-		const configFile = fs.readFileSync('./config.json');
-		const config = JSON.parse(configFile);
-		config.commandId = command;
-
-		fs.writeFileSync('./config.json', JSON.stringify(config, null, 2));
-
-		exec('pkill -f delete-commands.js');
-
-    	const deployProcess = exec('node delete-commands.js');
-
-    	deployProcess.stdout.on('data', data => {
-      		console.log(`Output: ${data}`);
-    	});
-
-    	deployProcess.stderr.on('data', data => {
-      		console.error(`Error: ${data}`);
-    	});
+		deleteCommands(command);
 		
 		await interaction.reply({
 			content : `${interaction.client.emotes.success} | Done!`, 

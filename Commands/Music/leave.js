@@ -7,9 +7,11 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('leave')
-        .setDescription('Leave voice channel.'),
+        .setDescription('Leave the voice channel.'),
 
 	inVoiceChannel: true,
+
+	usage: ['/leave', 'l'],
 
 	async execute(interaction) {
 		

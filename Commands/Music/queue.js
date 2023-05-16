@@ -7,9 +7,11 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('queue')
-        .setDescription('Show the queue'),
+        .setDescription('Show the music queue.'),
 
 	inVoiceChannel: true,
+
+	usage: ['/queue', '/q'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

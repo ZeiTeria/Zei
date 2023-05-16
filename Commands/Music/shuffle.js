@@ -10,9 +10,11 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('shuffle')
-        .setDescription('Shuffle songs in the queue'),
-    
-    inVoiceChannel: true,
+        .setDescription('Shuffle the songs in the queue.'),
+
+	inVoiceChannel: true,
+
+	usage: ['/shuffle'],
 
 	async execute(interaction) {
         const queue = interaction.client.distube.getQueue(interaction);

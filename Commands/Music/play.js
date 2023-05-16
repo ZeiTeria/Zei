@@ -15,7 +15,11 @@ module.exports = {
                 .setRequired(true)
         ),
 
-    inVoiceChannel: true,
+    example: '/play Despacito',
+
+	inVoiceChannel: true,
+
+	usage: ['/play [song name or URL]', '/p [song name or URL]'],
 
 	async execute(interaction) {
 		const voiceChannel = interaction.member.voice.channel;

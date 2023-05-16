@@ -10,9 +10,11 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('stop')
-        .setDescription('Stop the queue.'),
-    
-    inVoiceChannel: true,
+        .setDescription('Stop the music queue and clear it.'),
+
+	inVoiceChannel: true,
+
+	usage: ['/stop'],
 
 	async execute(interaction) {
         const queue = interaction.client.distube.getQueue(interaction);

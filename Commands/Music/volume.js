@@ -10,17 +10,21 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('volume')
-        .setDescription('Set the current volume.')
+        .setDescription('Set the volume of the music playback.')
         .addIntegerOption(option =>
 			option
-				.setName('value')
-				.setDescription('Volume value')
+				.setName('percentage')
+				.setDescription('Volume percentage')
 				.setRequired(true)
 				.setMinValue(1)
                 .setMaxValue(200)
         ),
     
-    inVoiceChannel: true,
+    example: '/volume 80',
+
+	inVoiceChannel: true,
+
+	usage: ['/volume [volume level]'],
 
 	async execute(interaction) {
         const queue = interaction.client.distube.getQueue(interaction);
@@ -32,7 +36,7 @@ module.exports = {
             });
         }
 
-        const value = interaction.options.getInteger('value');
+        const value = interaction.options.getInteger('percentage');
 
         await queue.setVolume(value);
 

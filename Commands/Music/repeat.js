@@ -7,7 +7,7 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('repeat')
-        .setDescription('Set repeat to Song/Queue/Off')
+        .setDescription('Set repeat mode to Song, Queue, or Off.')
         .addSubcommand(subcommand => 
             subcommand
                 .setName('off')
@@ -24,7 +24,11 @@ module.exports = {
                 .setDescription('Repeat current queue')
         ),
 
+	example: '/repeat queue',
+
 	inVoiceChannel: true,
+
+	usage: ['/repeat [mode]', '/rp [mode]'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

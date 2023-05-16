@@ -1,6 +1,7 @@
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
-const fs = require('node:fs');
-const path = require('node:path');
+const fs = require('fs');
+const path = require('path');
+const { userId } = require('../../config.json')
 
 module.exports = {
 	aliases: ['h'],
@@ -11,37 +12,81 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('help')
-		.setDescription('Display a list of available commands and their usage.'),
+		.setDescription('Display a list of available commands and their usage.')
+        .addSubcommand(subcommand =>
+		    subcommand
+			    .setName('fun')
+    			.setDescription('Display a list of Fun Commands')
+		)
+        .addSubcommand(subcommand =>
+		    subcommand
+			    .setName('moderation')
+    			.setDescription('Display a list of Moderation Commands')
+		)
+        .addSubcommand(subcommand =>
+		    subcommand
+			    .setName('music')
+    			.setDescription('Display a list of Music Commands')
+		)
+        .addSubcommand(subcommand =>
+		    subcommand
+			    .setName('private')
+    			.setDescription('You are not allowed to use this')
+		)
+        .addSubcommand(subcommand =>
+		    subcommand
+			    .setName('utility')
+    			.setDescription('Display a list of Utility Commands')
+		)
+        ,
         
 	async execute(interaction) {
+
+        const option = interaction.options.getSubcommand();
+        const folder = option.charAt(0).toUpperCase() + option.slice(1);
+
+        if (folder === "Private" && interaction.user.id !== userId) {
+            return interaction.reply({ 
+                content: `${interaction.client.emotes.error} | This command can only be used by certain users.`, 
+                ephemeral: true 
+            });
+        }
+
+        
         const embed = new EmbedBuilder()
-            .setTitle('Available Commands')
-            .setDescription('Display a list of available commands and their usage.')
+            .setTitle(`${folder} Commands`)
+            .setDescription(`Display a list of available ${folder} commands and their usage.`)
             .setColor('#00ff00')
-            .setThumbnail('https://cdn.dribbble.com/users/3571186/screenshots/6979987/_1.gif');
+            .setThumbnail('https://cdn.dribbble.com/users/3571186/screenshots/6979987/_1.gif')
+            .setTimestamp();
 
         const commands = [];
-        const foldersPath = path.join(__dirname, '../../Commands');
-        const commandFolders = fs.readdirSync(foldersPath);
-            
-        for (const folder of commandFolders) {
-            if (folder === 'Private') continue;
-            const commandsPath = path.join(foldersPath, folder);
-            const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
-            for (const file of commandFiles) {
-                const filePath = path.join(commandsPath, file);
-                const command = require(filePath);
-                commands.push({ name: command.data.name, description: command.data.description, category: folder });
-            }
-        }
-        
-        const categories = [...new Set(commands.map(command => command.category))];
+        const commandsPath = path.join(__dirname, `../../Commands/${folder}`);
+        const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 
-        for (const category of categories) {
-            const categoryCommands = commands.filter(command => command.category === category);
-            const commandList = categoryCommands.map(command => `**${command.name}**: ${command.description}`).join('\n');
-            embed.addFields({ name: `${category} Commands`, value: commandList });
-            embed.addFields({ name: '\u200B', value: '\u200B' },);
+        for (const file of commandFiles) {
+            const filePath = path.join(commandsPath, file);
+            const command = require(filePath);
+            commands.push({ 
+                category: command.category,
+                description: command.data.description,
+                example: command.example,
+                name: command.data.name, 
+                usage: command.usage,
+            });
+        }
+
+        for (const command of commands) {
+            const fields = [
+                { name: 'Description', value: command.description },
+                { name: 'Usage', value: `**${Array.isArray(command.usage) ? command.usage.join(', ') : command.usage}**` }
+            ];
+
+            if (command.example) {
+                fields.push({ name: 'Example', value: `**${command.example}**` });
+            }
+
+            embed.addFields({ name: command.name, value: fields.map(field => `• ${field.name}: ${field.value}`).join('\n') });
         }
 
         interaction.reply({ 

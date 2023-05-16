@@ -1,5 +1,5 @@
 //Normal
-const { Client, Collection, GatewayIntentBits, Intents } = require('discord.js');
+const { Client, Collection, GatewayIntentBits } = require('discord.js');
 const fs = require('node:fs');
 const path = require('node:path');
 require('dotenv').config();
@@ -15,14 +15,19 @@ const { emoji } = require('./config.json');
 
 //Client
 const client = new Client({ 
-	intents: [ GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.GuildVoiceStates, GatewayIntentBits.MessageContent ] 
+	intents: [ 
+        GatewayIntentBits.Guilds, 
+        GatewayIntentBits.GuildMessages, 
+        GatewayIntentBits.GuildVoiceStates, 
+        GatewayIntentBits.MessageContent 
+    ],
 });
 
 //Music
 client.distube = new DisTube(client, {
 	emitNewSongOnly: true,
 	emitAddSongWhenCreatingQueue: false,
-  emitAddListWhenCreatingQueue: false,
+    emitAddListWhenCreatingQueue: false,
 	leaveOnStop: false,
 	plugins: [
 		new SpotifyPlugin({
@@ -31,7 +36,7 @@ client.distube = new DisTube(client, {
 		new SoundCloudPlugin(),
 		new YtDlpPlugin()
 	],
-  searchSongs: 5
+    searchSongs: 5
 });
 
 const status = queue =>

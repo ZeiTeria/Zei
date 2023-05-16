@@ -9,6 +9,10 @@ module.exports = {
 		.setName('ping')
 		.setDescription('Your ping.'),
 
+	example: '',
+
+	usage: '/ping',
+
 	async execute(interaction) {
 		await interaction.reply({
 			content: 'Pinging...',

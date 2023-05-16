@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { exec } = require('child_process');
+const { deployCommands } = require('../../Utils/deployCommands');
 
 module.exports = {
 	aliases: ['rs'],
@@ -13,18 +13,8 @@ module.exports = {
 		.setDescription('Reset Bot Commands.'),
 		
 	async execute(interaction) {
-		exec('pkill -f deploy-commands.js');
-
-    	const deployProcess = exec('node deploy-commands.js');
-
-    	deployProcess.stdout.on('data', data => {
-      		console.log(`Output: ${data}`);
-    	});
-
-    	deployProcess.stderr.on('data', data => {
-      		console.error(`Error: ${data}`);
-    	});
-
+		deployCommands();
+		
 		await interaction.reply({
 			content :`${interaction.client.emotes.success} | Done!`,
 			ephemeral: true,

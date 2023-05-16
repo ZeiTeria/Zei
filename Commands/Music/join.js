@@ -7,9 +7,11 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('join')
-        .setDescription('Join your voice channel.'),
+        .setDescription('Join the voice channel you are currently in.'),
 
 	inVoiceChannel: true,
+
+	usage: ['/join', '/j'],
 
 	async execute(interaction) {
 		const voiceChannel = interaction.member.voice.channel;

@@ -11,8 +11,10 @@ module.exports = {
 	data: new SlashCommandBuilder()
         .setName('skip')
         .setDescription('Skip the current song.'),
-    
-    inVoiceChannel: true,
+
+	inVoiceChannel: true,
+
+	usage: ['/skip', '/s'],
 
 	async execute(interaction) {
         const queue = interaction.client.distube.getQueue(interaction);

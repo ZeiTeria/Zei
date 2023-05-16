@@ -10,7 +10,7 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('skipto')
-        .setDescription('Skip the current song to.')
+        .setDescription('Skip to a specific song in the queue.')
         .addIntegerOption(option =>
 			option
 				.setName('position')
@@ -19,7 +19,11 @@ module.exports = {
 				.setMinValue(1)
         ),
     
-    inVoiceChannel: true,
+    example: '/skipto 3',
+
+	inVoiceChannel: true,
+
+	usage: ['/skipto [song number]', '/st [song number]'],
 
 	async execute(interaction) {
         const queue = interaction.client.distube.getQueue(interaction);
