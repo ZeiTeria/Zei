@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['r'],
+	aliases: [],
 
 	category: 'Music',
     
@@ -20,7 +20,7 @@ module.exports = {
 
 	inVoiceChannel: true,
 
-	usage: ['/rewind [duration]', '/r [duration]'],
+	usage: ['/rewind [duration]'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

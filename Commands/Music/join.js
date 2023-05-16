@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['j'],
+	aliases: [],
 
 	category: 'Music',
     
@@ -11,7 +11,7 @@ module.exports = {
 
 	inVoiceChannel: true,
 
-	usage: ['/join', '/j'],
+	usage: ['/join'],
 
 	async execute(interaction) {
 		const voiceChannel = interaction.member.voice.channel;
