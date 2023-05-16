@@ -55,7 +55,7 @@ module.exports = {
             });
         }
 
-        if (folder === "Moderation" && !modId.some(roleId => interaction.member.roles.cache.has(roleId))) {
+        if (folder === "Moderation" && ( !modId.some(roleId => interaction.member.roles.cache.has(roleId)) || !interaction.member.permissions.has("ADMINISTRATOR") )) {
             return interaction.reply({ 
                 content: `${interaction.client.emotes.error} | This command can only be used by admin.`, 
                 ephemeral: true ,
