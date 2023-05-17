@@ -5,8 +5,6 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "deploy": "node deploy-commands.js",
-    "delete": "node delete-commands.js",
     "install": "npm i discord.js @discordjs/opus @discordjs/voice distube @distube/soundcloud @distube/spotify @distube/yt-dlp dotenv libsodium-wrappers lyrics-finder --save-dev eslint"
   },
   "keywords": [
