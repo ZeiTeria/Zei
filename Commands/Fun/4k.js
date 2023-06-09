@@ -40,7 +40,7 @@ module.exports = {
 
 		const embed = new EmbedBuilder()
             .setColor(interaction.client.color.blue)
-            .setTitle("NSFW")
+            .setTitle("4K")
 			.setImage(image);
 
 		await interaction.reply({
