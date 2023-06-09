@@ -7,7 +7,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('pause')
-        .setDescription('Pause the currently playing song.'),
+        .setDescription('Pause the currently playing song.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 

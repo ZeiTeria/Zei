@@ -22,7 +22,8 @@ module.exports = {
             subcommand
                 .setName('queue')
                 .setDescription('Repeat current queue')
-        ),
+        )
+        .setDMPermission(false),
 
 	example: '/repeat queue',
 

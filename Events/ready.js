@@ -2,8 +2,7 @@ const { Events } = require('discord.js');
 
 const { logId } = require('../config.json');
 const { version } = require('../package.json');
-const { deployCommands } = require('../Utils/deployCommands');
-
+const { changeConfig, deployCommands } = require('../utils');
 
 module.exports = {
 	name: Events.ClientReady,
@@ -16,6 +15,9 @@ module.exports = {
 		
 		//Run Deploy-Commands.js
 		deployCommands();
+
+		//Change The ChannelId To 0
+		changeConfig("channelId", "1108324004604944395");
 
 		//Send Ready To BotLog
 		client.channels.cache.get(logId).send(`${client.user.username} **${version}** is online`);

@@ -10,7 +10,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('skip')
-        .setDescription('Skip the current song.'),
+        .setDescription('Skip the current song.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 

@@ -18,7 +18,8 @@ module.exports = {
 				.setMinValue(1)
 				.setMaxValue(99)
 		)
-		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages),
+		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
+		.setDMPermission(false),
 
 	example: '/prune 10',
 

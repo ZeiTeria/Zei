@@ -14,7 +14,8 @@ module.exports = {
 				.setDescription('Amount of seconds to be forwarded.')
 				.setRequired(true)
 				.setMinValue(1)
-        ),
+        )
+		.setDMPermission(false),
 
 	example: '/foward 10',
 

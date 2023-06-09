@@ -13,7 +13,8 @@ module.exports = {
 				.setName('position')
 				.setDescription('Position in minutes and seconds to seek. (Format : mm:ss)')
 				.setRequired(true)
-        ),
+        )
+		.setDMPermission(false),
 
 	example: '/seek 2:30',
 

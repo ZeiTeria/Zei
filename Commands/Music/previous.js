@@ -7,7 +7,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('previous')
-        .setDescription('Play the previous song in the queue.'),
+        .setDescription('Play the previous song in the queue.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 

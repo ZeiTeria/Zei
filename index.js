@@ -2,17 +2,17 @@
 const { Client, Collection, GatewayIntentBits } = require('discord.js');
 const fs = require('node:fs');
 const path = require('node:path');
+const { status } = require('./utils');
 require('dotenv').config();
 
 //Music
 const { DisTube } = require('distube');
-const { SpotifyPlugin } = require('@distube/spotify')
-const { SoundCloudPlugin } = require('@distube/soundcloud')
-const { YtDlpPlugin } = require('@distube/yt-dlp')
+const { SpotifyPlugin } = require('@distube/spotify');
+const { SoundCloudPlugin } = require('@distube/soundcloud');
+const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 //Config
-const { emoji } = require('./config.json');
-const { channel } = require('node:diagnostics_channel');
+const { color, channelId, emoji } = require('./config.json');
 
 //Client
 const client = new Client({ 
@@ -23,8 +23,6 @@ const client = new Client({
         GatewayIntentBits.MessageContent 
     ],
 });
-
-//Music
 client.distube = new DisTube(client, {
 	emitNewSongOnly: true,
 	emitAddSongWhenCreatingQueue: false,
@@ -39,11 +37,12 @@ client.distube = new DisTube(client, {
 	],
     searchSongs: 1,
 });
+client.commands = new Collection();
+client.cooldowns = new Collection();
+client.emotes = emoji;
+client.color = color;
 
-const status = queue => 
-  `Volume: \`${queue.volume}%\` | Filter: \`${queue.filters.names.join(', ') || 'Off'}\` | Loop: \`${
-    queue.repeatMode ? (queue.repeatMode === 2 ? 'All Queue' : 'This Song') : 'Off'
-  }\` | Autoplay: \`${queue.autoplay ? 'On' : 'Off'}\``
+//Music
 client.distube
   .on('playSong', (queue, song) => {
     queue.textChannel.send(
@@ -90,40 +89,40 @@ client.distube
     queue.textChannel.send('Finished!')
   })
   // DisTubeOptions.searchSongs = true
-  // .on("searchResult", (interaction, result) => {
-  //   let i = 0
-  //   message.channel.send(
-  //       `**Choose an option from below**\n${result
-  //           .map(song => `**${++i}**. ${song.name} - \`${song.formattedDuration}\``)
-  //           .join("\n")}\n*Enter anything else or wait 60 seconds to cancel*`
-  //   )
-  // })
-  // .on("searchCancel", interaction => {
-  //   interaction.reply({
-  //     content: `${client.emotes.error} | Searching canceled`,
-  //     ephemeral: true,
-  //   })
-  // })
-  // .on("searchInvalidAnswer", interaction => {
-  //   interaction.reply({
-  //     content: `${client.emotes.error} | Invalid answer! You have to enter the number in the range of the results`,
-  //     ephemeral: true,
-  //   })
-  // })
-  // .on("searchDone", (message, result) => {
-  //   const interaction = {
-  //     client: message.client,
-  //     member: message.member,
-  //     options: {
-  //         getString: () => result.url
-  //     },
-  //     reply: async (content) => {
-  //         console.log(content);
-  //     }
-  //   };
+  .on("searchResult", (interaction, result) => {
+    let i = 0
+    message.channel.send(
+        `**Choose an option from below**\n${result
+            .map(song => `**${++i}**. ${song.name} - \`${song.formattedDuration}\``)
+            .join("\n")}\n*Enter anything else or wait 60 seconds to cancel*`
+    )
+  })
+  .on("searchCancel", interaction => {
+    interaction.reply({
+      content: `${client.emotes.error} | Searching canceled`,
+      ephemeral: true,
+    })
+  })
+  .on("searchInvalidAnswer", interaction => {
+    interaction.reply({
+      content: `${client.emotes.error} | Invalid answer! You have to enter the number in the range of the results`,
+      ephemeral: true,
+    })
+  })
+  .on("searchDone", (message, result) => {
+    const interaction = {
+      client: message.client,
+      member: message.member,
+      options: {
+          getString: () => result.url
+      },
+      reply: async (content) => {
+          console.log(content);
+      }
+    };
     
-  //   client.commands.get('play').execute(interaction);
-  // })
+    client.commands.get('play').execute(interaction);
+  });
 
 //Events
 const eventsPath = path.join(__dirname, 'Events');
@@ -132,33 +131,43 @@ const eventFiles = fs.readdirSync(eventsPath).filter(file => file.endsWith('.js'
 for (const file of eventFiles) {
 	const filePath = path.join(eventsPath, file);
 	const event = require(filePath);
+
 	if (event.once) {
 		client.once(event.name, (...args) => event.execute(...args));
 	} else {
 		client.on(event.name, (...args) => event.execute(...args));
-	}
-}
+	};
+};
 
 //Commands
-client.cooldowns = new Collection();
-client.commands = new Collection();
-client.emotes = emoji;
 const foldersPath = path.join(__dirname, 'Commands');
 const commandFolders = fs.readdirSync(foldersPath);
 
 for (const folder of commandFolders) {
 	const commandsPath = path.join(foldersPath, folder);
 	const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
+
 	for (const file of commandFiles) {
 		const filePath = path.join(commandsPath, file);
 		const command = require(filePath);
+
 		if ('data' in command && 'execute' in command) {
 			client.commands.set(command.data.name, command);
 		} else {
 			console.log(`[WARNING] The command at ${filePath} is missing a required "data" or "execute" property.`);
-		}
-	}
-}
+		};
+	};
+};
+
+//CMD
+let y = process.openStdin();    
+y.addListener("data", res => {
+    let x = res.toString().trim();
+    if (x !== "") {
+        let splitInput = x.split(/ +/g);
+        client.channels.cache.get(channelId).send(splitInput.join(" "));
+    }
+});
 
 //Login
 client.login(process.env.TOKEN);

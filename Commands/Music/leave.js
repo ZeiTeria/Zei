@@ -7,7 +7,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('leave')
-        .setDescription('Leave the voice channel.'),
+        .setDescription('Leave the voice channel.')
+		.setDMPermission(false),
 
 	inVoiceChannel: true,
 

@@ -17,7 +17,8 @@ module.exports = {
 				.setDescription('Position of the song in the queue')
 				.setRequired(true)
 				.setMinValue(1)
-        ),
+        )
+        .setDMPermission(false),
     
     example: '/skipto 3',
 

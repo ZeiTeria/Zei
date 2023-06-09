@@ -7,7 +7,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('autoplay')
-        .setDescription('Set autoplay to On/Off.'),
+        .setDescription('Set autoplay to On/Off.')
+        .setDMPermission(false),
 
     example: '/autoplay on',
 

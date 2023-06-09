@@ -7,7 +7,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('nowplaying')
-        .setDescription('Show information about the currently playing song.'),
+        .setDescription('Show information about the currently playing song.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 

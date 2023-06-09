@@ -7,7 +7,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('queue')
-        .setDescription('Show the music queue.'),
+        .setDescription('Show the music queue.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 

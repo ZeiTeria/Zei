@@ -14,7 +14,8 @@ module.exports = {
 				.setDescription('Amount of seconds to be rewinded.')
 				.setRequired(true)
 				.setMinValue(1)
-        ),
+        )
+		.setDMPermission(false),
 
 	example: '/rewind 5',
 

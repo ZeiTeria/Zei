@@ -18,7 +18,8 @@ module.exports = {
 				.setRequired(true)
 				.setMinValue(1)
                 .setMaxValue(200)
-        ),
+        )
+        .setDMPermission(false),
     
     example: '/volume 80',
 

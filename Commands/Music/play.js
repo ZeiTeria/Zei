@@ -13,7 +13,8 @@ module.exports = {
                 .setName('song')
                 .setDescription('The YouTube URL or search query')
                 .setRequired(true)
-        ),
+        )
+        .setDMPermission(false),
 
     example: '/play Despacito',
 

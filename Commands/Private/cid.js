@@ -1,0 +1,36 @@
+const { SlashCommandBuilder, ChannelType } = require('discord.js');
+const { changeConfig } = require('../../utils')
+
+module.exports = {
+	aliases: [],
+
+	category: "Private",
+
+	cooldown: 0,
+
+	data: new SlashCommandBuilder()
+		.setName('cid')
+		.setDescription('Set Channel Id.')
+		.addChannelOption(option => 
+			option
+				.setName('channel')
+				.setDescription('Change Channel Id To Selected Channel')
+				.addChannelTypes(ChannelType.GuildText)
+				.setRequired(true)
+		),
+	
+	example: '/cid Rules',
+
+	usage: ['/cid [channel]'],
+				
+	async execute(interaction) {
+		const channel = interaction.options.getChannel('channel').id;
+
+        changeConfig("channelId", channel);
+		
+		await interaction.reply({
+			content : `${interaction.client.emotes.success} | Done!`, 
+			ephemeral: true,
+		});
+	},
+};

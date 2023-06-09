@@ -21,7 +21,8 @@ module.exports = {
 	    	subcommand
 	    		.setName('server')
 	    		.setDescription('Info about the server')
-		),
+		)
+		.setDMPermission(false),
 	
 	example: '/info user @World',
 

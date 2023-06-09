@@ -10,7 +10,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('stop')
-        .setDescription('Stop the music queue and clear it.'),
+        .setDescription('Stop the music queue and clear it.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 

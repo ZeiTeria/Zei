@@ -13,7 +13,8 @@ module.exports = {
 				.setName('filter')
 				.setDescription('The name of the filter to apply.')
 				.setRequired(true)
-		),
+		)
+		.setDMPermission(false),
 
 	example: '/filter bassboost',
 

@@ -7,7 +7,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('join')
-        .setDescription('Join the voice channel you are currently in.'),
+        .setDescription('Join the voice channel you are currently in.')
+		.setDMPermission(false),
 
 	inVoiceChannel: true,
 

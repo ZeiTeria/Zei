@@ -10,7 +10,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('shuffle')
-        .setDescription('Shuffle the songs in the queue.'),
+        .setDescription('Shuffle the songs in the queue.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 

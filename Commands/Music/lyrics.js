@@ -8,7 +8,8 @@ module.exports = {
     
 	data: new SlashCommandBuilder()
         .setName('lyrics')
-        .setDescription('Display the lyrics for the currently playing song.'),
+        .setDescription('Display the lyrics for the currently playing song.')
+        .setDMPermission(false),
 
 	inVoiceChannel: true,
 
