@@ -1,6 +1,6 @@
 const { Events } = require('discord.js');
 
-const { logId } = require('../config.json');
+const { botLog } = require('../config.json');
 const { version } = require('../package.json');
 const { changeConfig, deployCommands } = require('../utils');
 
@@ -20,6 +20,6 @@ module.exports = {
 		changeConfig("channelId", "1108324004604944395");
 
 		//Send Ready To BotLog
-		client.channels.cache.get(logId).send(`${client.user.username} **${version}** is online`);
+		client.channels.cache.get(botLog).send(`${client.user.username} **${version}** is online`);
 	},
 };

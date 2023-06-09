@@ -4,7 +4,7 @@ const { makeRequest } = require('../../utils');
 module.exports = {
 	aliases: [],
 
-	category: "meme",
+	category: "Fun",
 
 	cooldown: 0,
 
@@ -28,7 +28,7 @@ module.exports = {
 		const image = response.url;
 
 		const embed = new EmbedBuilder()
-            .setColor(interaction.client.color.blue)
+            .setColor(interaction.client.color.brown)
             .setTitle("Memes")
 			.setImage(image);
 

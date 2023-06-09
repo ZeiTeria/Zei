@@ -1,5 +1,4 @@
 @echo off
 :loop
-node index.js
-pause
+node --no-warnings index.js
 goto loop

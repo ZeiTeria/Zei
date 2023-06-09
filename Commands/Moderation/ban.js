@@ -48,7 +48,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
         const ban = new EmbedBuilder()
-            .setColor(0x0099FF)
+            .setColor(interaction.client.color.red)
             .setTitle("Ban")
             .setDescription(`Banning **${target.username}**`)
             .addFields({ name : 'Reason', value : `**${reason}**`})

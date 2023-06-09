@@ -48,7 +48,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
         const kick = new EmbedBuilder()
-            .setColor(0x0099FF)
+            .setColor(interaction.client.color.red)
             .setTitle("Kick")
             .setDescription(`Kicking **${target.username}**`)
             .addFields({ name : 'Reason', value : `**${reason}**`})
