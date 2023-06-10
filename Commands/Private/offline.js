@@ -20,12 +20,8 @@ module.exports = {
 			ephemeral: true,
 		});
 
-		// Kill The Bot
         await interaction.client.destroy();
 
         console.log('Bot has been disconnected');
-
-        // Exit the Node.js process
-        //process.exit();
 	},
 };

@@ -28,7 +28,7 @@ module.exports = {
 		const image = response.url;
 
 		const embed = new EmbedBuilder()
-            .setColor(interaction.client.color.brown)
+            .setColor(interaction.client.color.beige)
             .setTitle("Memes")
 			.setImage(image);
 

@@ -20,7 +20,7 @@ module.exports = {
 	async execute(interaction) {
 		if(!interaction.channel.nsfw) {
 			await interaction.reply({
-				content: 'This command can only be used in NSFW channels.',
+				content: `${interaction.client.emoji.error} | This command can only be used in NSFW channels.`,
 				ephemeral: true,
 			  });
 			return;
@@ -39,7 +39,7 @@ module.exports = {
 		const image = response.message;
 
 		const embed = new EmbedBuilder()
-            .setColor(interaction.client.color.blue)
+            .setColor(interaction.client.color.red)
             .setTitle("4K")
 			.setImage(image);
 

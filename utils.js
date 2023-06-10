@@ -22,6 +22,70 @@ async function changeConfig(channel, id){
 };
 
 /**
+ * @param {number} channel
+*/
+
+function channelType(channel) {
+    let channelName;
+
+    switch(channel) {
+        case 0:
+            channelName = "Text Channel"
+        break;
+
+        case 1:
+            channelName = "Direct Message"
+        break;
+
+        case 2:
+            channelName = "Voice Channel"
+        break;
+
+        case 3:
+            channelName = "Group Direct Message"
+        break;
+
+        case 4:
+            channelName = "Category"
+        break;
+
+        case 5:
+            channelName = "News Channel"
+        break;
+
+        case 10:
+            channelName = "News Thread"
+        break;
+
+        case 11:
+            channelName = "Public Thread"
+        break;
+
+        case 12:
+            channelName = "Private Thread"
+        break;
+
+        case 13:
+            channelName = "Stage Channel"
+        break;
+
+        case 14:
+            channelName = "Directory"
+        break;
+        
+        case 15:
+            channelName = "Forum"
+        break;
+
+        default:
+            channelName = 'Unknown Channel Type';
+        break;
+    }
+
+    return channelName;
+}
+
+/**
  * @param {number} commandId
 */
 
@@ -67,9 +131,6 @@ function deleteCommands(commandId) {
     //	.then(() => console.log('Successfully deleted all application commands.'))
     //	.catch(console.error);
 };
-
-/**
-*/
 
 function deployCommands() {
     const rest = new REST().setToken(process.env.TOKEN);
@@ -183,6 +244,7 @@ function status(queue) {
 
 module.exports = {
     changeConfig,
+    channelType,
     deleteCommands,
     deployCommands,
     makeRequest,

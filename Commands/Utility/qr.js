@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const { SlashCommandBuilder } = require('discord.js');
 const qr = require('qrcode');
 const tmp = require('tmp');
 
@@ -29,7 +29,10 @@ module.exports = {
             qr.toFile(qrOutput, text, { margin: 1 }, (error) => {
                 if (error) {
                     console.error(error);
-                    return interaction.editReply('An error occurred while generating the QR code.');
+                    return interaction.reply({
+                        content: `${interaction.client.emoji.error} | An error occurred while generating the QR code.`,
+                        ephemeral: true
+                    });
                 }
 
                 interaction.reply({
@@ -44,7 +47,7 @@ module.exports = {
         } catch (error) {
             console.error(error);
             interaction.reply({
-                content: 'An error occurred while generating the QR code.',
+                content: `${interaction.client.emoji.error} | An error occurred while generating the QR code.`,
                 ephemeral: true,
             });
         }

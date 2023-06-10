@@ -33,10 +33,9 @@ module.exports = {
 			const user = interaction.options.getUser('target');
 
 			if (user) {
-				console.log(user);
 				const embed = new EmbedBuilder()
 					.setTitle(`${user.username} Information`)
-					.setColor(interaction.client.color.white)
+					.setColor(interaction.client.color.skyBlue)
 					.setThumbnail(user.displayAvatarURL())
 					.addFields({ name: 'Tag', value: user.tag, inline: true})
 					.addFields({ name: 'Id', value: user.id, inline: true})
@@ -48,7 +47,7 @@ module.exports = {
 			} else {
 				const embed = new EmbedBuilder()
 					.setTitle(`${interaction.user.username} Information`)
-					.setColor(interaction.client.color.white)
+					.setColor(interaction.client.color.skyBlue)
 					.setThumbnail(interaction.user.displayAvatarURL())
 					.addFields({ name: 'Tag', value: interaction.user.tag, inline: true})
 					.addFields({ name: 'Id', value: interaction.user.id, inline: true})
@@ -62,7 +61,7 @@ module.exports = {
 			const embed = new EmbedBuilder()
 					.setTitle(`${interaction.guild.name} Information`)
 					.setDescription(`${interaction.guild.description}`)
-					.setColor(interaction.client.color.white)
+					.setColor(interaction.client.color.skyBlue)
 					.setThumbnail(interaction.guild.iconURL())
 					.addFields({ name: 'Owner', value: `<@${interaction.guild.ownerId}>`, inline: true})
 					.addFields({ name: 'Guild Id', value: `${interaction.guild.id}`, inline: true})
