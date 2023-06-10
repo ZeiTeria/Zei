@@ -57,7 +57,7 @@ module.exports = {
 			}).catch(err => {
 				console.error(err);
 				interaction.reply({
-					content: `${interaction.client.emoji.error} | An error occurred while searching for the anime.`,
+					content: `${interaction.client.emotes.error} | An error occurred while searching for the anime.`,
 					ephemeral: true,
 				});
 			});

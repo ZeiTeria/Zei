@@ -30,7 +30,7 @@ module.exports = {
                 if (error) {
                     console.error(error);
                     return interaction.reply({
-                        content: `${interaction.client.emoji.error} | An error occurred while generating the QR code.`,
+                        content: `${interaction.client.emotes.error} | An error occurred while generating the QR code.`,
                         ephemeral: true
                     });
                 }
@@ -47,7 +47,7 @@ module.exports = {
         } catch (error) {
             console.error(error);
             interaction.reply({
-                content: `${interaction.client.emoji.error} | An error occurred while generating the QR code.`,
+                content: `${interaction.client.emotes.error} | An error occurred while generating the QR code.`,
                 ephemeral: true,
             });
         }

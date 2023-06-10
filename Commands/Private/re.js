@@ -1,5 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
+const { runEvent } = require('../../utils');
+
 module.exports = {
 	aliases: [],
 
@@ -23,20 +25,19 @@ module.exports = {
 				
 	async execute(interaction) {
         const eventName = interaction.options.getString('name');
-        const event = interaction.client.events.get(eventName);
 
-        if (!eventHandler) {
-            return interaction.reply({ 
-                content: `${interaction.client.emotes.error} | Invalid event name.`, 
-                ephemeral: true 
-            });
-        };
+		const state = await runEvent(eventName);
 
-        event(interaction);
-		
-		await interaction.reply({
-			content : `${interaction.client.emotes.success} | Done!`, 
-			ephemeral: true,
-		});
+        if (state) {
+			await interaction.reply({
+				content: `${interaction.client.emotes.success} | Done!`,
+				ephemeral: true,
+			});
+		} else {
+			await interaction.reply({
+				content: `${interaction.client.emotes.error} | Invalid event name.`,
+				ephemeral: true,
+			});
+		}
 	},
 };

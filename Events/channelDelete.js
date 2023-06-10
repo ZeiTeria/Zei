@@ -12,7 +12,7 @@ module.exports = {
 		const embed = new EmbedBuilder()
 			.setColor(channel.client.color.red)
 			.setAuthor({ name: `${channel.guild.name}`, iconURL: `${channel.guild.iconURL()}`})
-			.setTitle(`${channel.client.emoji.delete} | Channel Deleted`)
+			.setTitle(`${channel.client.emotes.delete} | Channel Deleted`)
 			.addFields({name: `**Name:**`, value: `${channel.name}`, inline: true})
 			.addFields({name: `**Type:**`, value: `${channelType(channel.type)}`, inline: true})
 			.addFields({name: `**Category:**`, value: `${channel.parent.name}`, inline: true})

@@ -12,7 +12,7 @@ module.exports = {
 		const embed = new EmbedBuilder()
 			.setColor(message.client.color.red)
 			.setAuthor({ name: `${message.author.tag}`, iconURL: `${message.author.displayAvatarURL()}`})
-			.setTitle(`${message.client.emoji.delete} | Message Deleted`)
+			.setTitle(`${message.client.emotes.delete} | Message Deleted`)
 			.addFields({name: `**In <#${message.channelId}>:** `, value: `${message.content}`})
 			.setFooter({ text: `Message ID: ${message.id}`})
 			.setTimestamp();

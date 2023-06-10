@@ -68,7 +68,7 @@ module.exports = {
         } catch (error) {
             console.error(error);
             await interaction.reply({
-                content: `${interaction.client.emoji.error} | Could not find any results.`,
+                content: `${interaction.client.emotes.error} | Could not find any results.`,
                 ephemeral: true,
             });
         }

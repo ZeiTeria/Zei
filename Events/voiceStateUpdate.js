@@ -7,22 +7,29 @@ module.exports = {
 
     execute(oldState, newState) {
         if (newState.guild.id !== guildId) return;
-        const user = newState.member.user;
-        const guild = newState.guild;
-        const channel = newState.channel;
         
         //Left
         if (oldState.channel && !newState.channel) {
             const embed = new EmbedBuilder()
-                
-            console.log(`${user.tag} left the voice channel in ${guild.name}`);
-            console.log(`Channel: ${oldState.channel.name}`);
+			    .setColor(newState.client.color.red)
+			    .setAuthor({ name: `${newState.member.user.tag}`, iconURL: `${newState.member.user.displayAvatarURL()}`})
+			    .setTitle(`${newState.client.emotes.delete} | Left Voice Channel`)
+			    .setDescription(`<@${newState.member.user.id}> **Left** <#${oldState.channel.id}>`)
+			    .setFooter({text: `ID: ${newState.member.user.id}`})
+			    .setTimestamp();
+            oldState.client.channels.cache.get(spamLog).send({ embeds: [embed] });
         } 
 
         //Join
         else if (!oldState.channel && newState.channel) {
-            console.log(`${user.tag} joined the voice channel in ${guild.name}`);
-            console.log(`Channel: ${newState.channel.name}`);
+            const embed = new EmbedBuilder()
+			    .setColor(newState.client.color.red)
+			    .setAuthor({ name: `${newState.member.user.tag}`, iconURL: `${newState.member.user.displayAvatarURL()}`})
+			    .setTitle(`${newState.client.emotes.create} | Joined Voice Channel`)
+			    .setDescription(`<@${newState.member.user.id}> **Join** <#${newState.channel.id}>`)
+			    .setFooter({text: `ID: ${newState.member.user.id}`})
+			    .setTimestamp();
+            newState.client.channels.cache.get(spamLog).send({ embeds: [embed] });
         }
     },
 };

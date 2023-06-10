@@ -12,7 +12,7 @@ module.exports = {
 		const embed = new EmbedBuilder()
 			.setColor(newChannel.client.color.blue)
 			.setAuthor({ name: `${newChannel.guild.name}`, iconURL: `${newChannel.guild.iconURL()}`})
-			.setTitle(`${newChannel.client.emoji.repeat} | Channel Updated`)
+			.setTitle(`${newChannel.client.emotes.repeat} | Channel Updated`)
 			.addFields({
 				name: `**From:**`,
 				value: `**Name:** ${oldChannel.name}

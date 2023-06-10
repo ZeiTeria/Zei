@@ -11,7 +11,7 @@ module.exports = {
 		const embed = new EmbedBuilder()
 			.setColor(role.client.color.green)
 			.setAuthor({ name: `${role.guild.name}`, iconURL: `${role.guild.iconURL()}`})
-			.setTitle(`${role.client.emoji.create} | Role Created`)
+			.setTitle(`${role.client.emotes.create} | Role Created`)
 			.setDescription(`**Name:** ${role.name}`)
 			.setFooter({text: `ID: ${role.id}`})
 			.setTimestamp();
