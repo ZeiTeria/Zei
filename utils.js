@@ -217,8 +217,6 @@ async function runEvent(eventName) {
         const filePath = path.join(eventsPath, file);
         const event = require(filePath);
 
-        console.log(event.name);
-
         if (event.name.toLowerCase() === eventName.toLowerCase()) {
             event.execute();
             return true;

@@ -42,6 +42,16 @@ client.cooldowns = new Collection();
 client.emotes = emoji;
 client.color = color;
 
+//CMD
+let y = process.openStdin();    
+y.addListener("data", res => {
+    let x = res.toString().trim();
+    if (x !== "") {
+        let splitInput = x.split(/ +/g);
+        client.channels.cache.get(channelId).send(splitInput.join(" "));
+    }
+});
+
 //Music
 client.distube
   .on('playSong', (queue, song) => {
@@ -159,19 +169,8 @@ for (const folder of commandFolders) {
 	};
 };
 
-//CMD
-let y = process.openStdin();    
-y.addListener("data", res => {
-    let x = res.toString().trim();
-    if (x !== "") {
-        let splitInput = x.split(/ +/g);
-        client.channels.cache.get(channelId).send(splitInput.join(" "));
-    }
-});
-
-//Export
-module.exports = {
-}
-
 //Login
-client.login(process.env.TOKEN);
+client.login(process.env.TOKEN)
+  	.catch(error => {
+    	console.error('Error occurred while logging in:', error);
+  	});

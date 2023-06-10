@@ -1,0 +1,30 @@
+const { SlashCommandBuilder } = require('discord.js');
+
+module.exports = {
+	aliases: [],
+
+	category: 'Private',
+
+	data: new SlashCommandBuilder()
+		.setName('stats')
+        .setDescription('Server Count.'),
+
+	usage: ['/stats'],
+
+	// isShard: true,
+	
+	async execute(interaction) {
+		const promises = [
+			interaction.client.shard.fetchClientValues('guilds.cache.size'),
+			interaction.client.shard.broadcastEval(c => c.guilds.cache.reduce((acc, guild) => acc + guild.memberCount, 0)),
+		];
+
+		return Promise.all(promises)
+			.then(results => {
+				const totalGuilds = results[0].reduce((acc, guildCount) => acc + guildCount, 0);
+				const totalMembers = results[1].reduce((acc, memberCount) => acc + memberCount, 0);
+				return interaction.reply(`Server count: ${totalGuilds}\nMember count: ${totalMembers}`);
+			})
+			.catch(console.error);
+	},
+};

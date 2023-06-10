@@ -12,8 +12,6 @@ module.exports = {
 		.setName('4k')
 		.setDescription('Real NSFW Commands.')
 		.setDMPermission(false),
-	
-	example: '/4k',
 
 	usage: ['/4k'],
 				

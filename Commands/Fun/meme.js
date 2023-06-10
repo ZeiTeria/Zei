@@ -12,8 +12,6 @@ module.exports = {
 		.setName('meme')
 		.setDescription('Get a meme.')
 		.setDMPermission(false),
-	
-	example: '/meme',
 
 	usage: ['/meme'],
 				

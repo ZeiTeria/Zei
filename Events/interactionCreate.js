@@ -1,7 +1,7 @@
 const { Events, Collection } = require('discord.js');
 const wait = require('node:timers/promises').setTimeout;
 
-const { userId }= require('../config.json')
+const { userId }= require('../config.json');
 
 module.exports = {
 	name: Events.InteractionCreate,
@@ -21,6 +21,12 @@ module.exports = {
 					content: `${interaction.client.emotes.error} | This command can only be used by certain users.`, 
 					ephemeral: true });
 			}
+
+			// if (command.isShard) {
+			// 	return interaction.reply({ 
+			// 		content: `${interaction.client.emotes.error} | The bot must be run using shard.js.`, 
+			// 		ephemeral: true });
+			// }
 
 			if (command.inVoiceChannel && !interaction.member.voice.channel) {
 				return interaction.reply({ content: `${interaction.client.emotes.error} | You must be in a voice channel to use this command.`, ephemeral: true });

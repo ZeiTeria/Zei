@@ -12,8 +12,6 @@ module.exports = {
 		.setName('nsfw')
 		.setDescription('Hentai NSFW Commands.')
 		.setDMPermission(false),
-	
-	example: '/nsfw',
 
 	usage: ['/nsfw'],
 				
