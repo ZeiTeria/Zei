@@ -26,7 +26,9 @@ module.exports = {
 		const command = interaction.client.commands.get(commandName);
 
 		if (!command) {
-			return interaction.reply({ content: `${interaction.client.emotes.error} | There is no command with name \`${commandName}\`!`, ephemeral: true });
+			return interaction.reply({ 
+				content: `${interaction.client.emotes.error} | There is no command with name \`${commandName}\`!`, 
+				ephemeral: true });
 		}
 
 		delete require.cache[require.resolve(`../${command.category.charAt(0).toUpperCase() + command.category.slice(1)}/${command.data.name}.js`)];
