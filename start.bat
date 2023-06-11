@@ -1,4 +1,4 @@
 @echo off
 :loop
-node --no-warnings index.js
+npm run start
 goto loop

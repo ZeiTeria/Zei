@@ -4,7 +4,7 @@ module.exports = {
 	aliases: ['ms', 'latency'],
 
 	category: 'Fun',
-	
+
 	data: new SlashCommandBuilder()
 		.setName('ping')
 		.setDescription('Get the current bot ping.'),

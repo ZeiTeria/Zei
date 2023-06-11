@@ -14,19 +14,19 @@ module.exports = {
 		.setDMPermission(false),
 
 	usage: ['/4k'],
-				
+
 	async execute(interaction) {
-		if(!interaction.channel.nsfw) {
+		if (!interaction.channel.nsfw) {
 			await interaction.reply({
 				content: `${interaction.client.emoji.error} | This command can only be used in NSFW channels.`,
 				ephemeral: true,
-			  });
+			});
 			return;
 		};
 
 		const type = [
-			'ass','pgif','thigh','boobs','hboobs','pussy','feet','anal',
-			'blowjob','gonewild','4k'
+			'ass', 'pgif', 'thigh', 'boobs', 'hboobs', 'pussy', 'feet', 'anal',
+			'blowjob', 'gonewild', '4k'
 		]
 
 		const url = type[Math.floor(Math.random() * type.length)];
@@ -37,12 +37,12 @@ module.exports = {
 		const image = response.message;
 
 		const embed = new EmbedBuilder()
-            .setColor(interaction.client.color.red)
-            .setTitle("4K")
+			.setColor(interaction.client.color.red)
+			.setTitle("4K")
 			.setImage(image);
 
 		await interaction.reply({
-			embeds : [embed],
+			embeds: [embed],
 			ephemeral: false,
 		});
 	},

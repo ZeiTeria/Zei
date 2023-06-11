@@ -7,12 +7,12 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('stats')
-        .setDescription('Server Count.'),
+		.setDescription('Server Count.'),
 
 	usage: ['/stats'],
 
 	// isShard: true,
-	
+
 	async execute(interaction) {
 		const promises = [
 			interaction.client.shard.fetchClientValues('guilds.cache.size'),

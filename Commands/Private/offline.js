@@ -12,16 +12,16 @@ module.exports = {
 		.setDescription('Kill the bot process.'),
 
 	usage: ['/offline', '/off'],
-				
+
 	async execute(interaction) {
 
 		await interaction.reply({
-			content : `${interaction.client.emotes.success} | Done!`, 
+			content: `${interaction.client.emotes.success} | Done!`,
 			ephemeral: true,
 		});
 
-        await interaction.client.destroy();
+		await interaction.client.destroy();
 
-        console.log('Bot has been disconnected');
+		console.log('Bot has been disconnected');
 	},
 };

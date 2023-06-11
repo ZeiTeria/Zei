@@ -17,18 +17,18 @@ module.exports = {
 				.setDescription('The command to delete')
 				.setRequired(true)
 		),
-	
+
 	example: '/delete 1107639097738137611',
 
 	usage: ['/delete [command id]'],
-				
+
 	async execute(interaction) {
 		const command = interaction.options.getString('id');
 
 		deleteCommands(command);
-		
+
 		await interaction.reply({
-			content : `${interaction.client.emotes.success} | Done!`, 
+			content: `${interaction.client.emotes.success} | Done!`,
 			ephemeral: true,
 		});
 	},

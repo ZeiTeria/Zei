@@ -7,11 +7,11 @@ module.exports = {
 	name: Events.ChannelUpdate,
 
 	execute(oldChannel, newChannel) {
-		if(newChannel.guildId !== guildId) return;
+		if (newChannel.guildId !== guildId) return;
 
 		const embed = new EmbedBuilder()
 			.setColor(newChannel.client.color.blue)
-			.setAuthor({ name: `${newChannel.guild.name}`, iconURL: `${newChannel.guild.iconURL()}`})
+			.setAuthor({ name: `${newChannel.guild.name}`, iconURL: `${newChannel.guild.iconURL()}` })
 			.setTitle(`${newChannel.client.emotes.repeat} | Channel Updated`)
 			.addFields({
 				name: `**From:**`,
@@ -26,9 +26,9 @@ module.exports = {
 				**Category:** ${newChannel.parent.name}
 				**Position:** ${newChannel.position + 1}`
 			})
-			.setFooter({text: `ID: ${newChannel.id}`})
+			.setFooter({ text: `ID: ${newChannel.id}` })
 			.setTimestamp();
-        newChannel.client.channels.cache.get(modLog).send({ 
+		newChannel.client.channels.cache.get(modLog).send({
 			embeds: [embed]
 		});
 	},

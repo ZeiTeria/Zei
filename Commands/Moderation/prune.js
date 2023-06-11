@@ -2,7 +2,7 @@ const { ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, Slash
 
 module.exports = {
 	aliases: ['purge'],
-	
+
 	category: 'Moderation',
 
 	cooldown: 10,
@@ -38,47 +38,47 @@ module.exports = {
 			.setLabel('Cancel')
 			.setStyle(ButtonStyle.Secondary);
 
-        const row = new ActionRowBuilder()
+		const row = new ActionRowBuilder()
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
 			content: `Are you sure you want to clear **${amount}** messages`,
 			components: [row],
-			ephemeral : true,
+			ephemeral: true,
 		});
-	
+
 		const collectorFilter = i => i.user.id === interaction.user.id;
 
 		try {
-	        const confirmation = await response.awaitMessageComponent({ filter: collectorFilter, time: 60000 });
+			const confirmation = await response.awaitMessageComponent({ filter: collectorFilter, time: 60000 });
 
-            if (confirmation.customId === 'confirm') {
-                await interaction.channel.bulkDelete(amount, true).catch(error => {
+			if (confirmation.customId === 'confirm') {
+				await interaction.channel.bulkDelete(amount, true).catch(error => {
 					console.error(error);
 					confirmation.update({
 						content: 'There was an error trying to prune messages in this channel!',
-						ephemeral: true 
+						ephemeral: true
 					});
 				});
-                await confirmation.update({
+				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done! Successfully pruned **${amount}** messages.`,
 					components: [],
 					ephemeral: false,
 				});
-            } else if (confirmation.customId === 'cancel') {
-                await confirmation.update({
+			} else if (confirmation.customId === 'cancel') {
+				await confirmation.update({
 					content: `${interaction.client.emotes.error} | Action cancelled`,
 					components: [],
 					ephemeral: false,
 				});
-            }
+			}
 
-        } catch (e) {
-	        await interaction.editReply({
+		} catch (e) {
+			await interaction.editReply({
 				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
 				components: [],
 				ephemeral: true,
 			});
-        }		
+		}
 	},
 };

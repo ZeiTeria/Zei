@@ -1,15 +1,15 @@
 const { Events, Collection } = require('discord.js');
 const wait = require('node:timers/promises').setTimeout;
 
-const { userId }= require('../config.json');
+const { userId } = require('../config.json');
 
 module.exports = {
 	name: Events.InteractionCreate,
-	
-	async execute(interaction) {				
+
+	async execute(interaction) {
 		//SlashCommands
 		if (interaction.isChatInputCommand()) {
-			const command = interaction.client.commands.get(interaction.commandName) ||  interaction.client.commands.find(cmd => cmd.aliases && cmd.aliases.includes(interaction.commandName));
+			const command = interaction.client.commands.get(interaction.commandName) || interaction.client.commands.find(cmd => cmd.aliases && cmd.aliases.includes(interaction.commandName));
 
 			if (!command) {
 				console.error(`${interaction.client.emotes.error} | No command matching ${interaction.commandName} was found.`);
@@ -17,9 +17,10 @@ module.exports = {
 			}
 
 			if (command.category === "Private" && interaction.user.id !== userId) {
-				return interaction.reply({ 
-					content: `${interaction.client.emotes.error} | This command can only be used by certain users.`, 
-					ephemeral: true });
+				return interaction.reply({
+					content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
+					ephemeral: true
+				});
 			}
 
 			// if (command.isShard) {
@@ -37,7 +38,7 @@ module.exports = {
 			if (!cooldowns.has(command.data.name)) {
 				cooldowns.set(command.data.name, new Collection());
 			}
-		
+
 			const now = Date.now();
 			const timestamps = cooldowns.get(command.data.name);
 			const defaultCooldownDuration = 3;
@@ -45,7 +46,7 @@ module.exports = {
 
 			if (timestamps.has(interaction.user.id)) {
 				const expirationTime = timestamps.get(interaction.user.id) + cooldownAmount;
-		
+
 				if (now < expirationTime) {
 					const expiredTimestamp = Math.round(expirationTime / 1000);
 					await interaction.reply({ content: `Please wait, you are on a cooldown for \`${command.data.name}\`. You can use it again <t:${expiredTimestamp}:R>.`, ephemeral: true });
@@ -53,7 +54,7 @@ module.exports = {
 					return interaction.deleteReply();
 				}
 			}
-	
+
 			timestamps.set(interaction.user.id, now);
 			setTimeout(() => timestamps.delete(interaction.user.id), cooldownAmount);
 
@@ -63,12 +64,12 @@ module.exports = {
 				console.error(`Error executing ${interaction.commandName}`);
 				console.error(error);
 			}
-		} 
-		
+		}
+
 		//Button Commands
 		else if (interaction.isButton()) {
-		} 
-		
+		}
+
 		//Menu Commands
 		else if (interaction.isStringSelectMenu()) {
 		}
@@ -76,12 +77,12 @@ module.exports = {
 		//AutoComplete
 		else if (interaction.isAutocomplete()) {
 			const command = interaction.client.commands.get(interaction.commandName);
-	
+
 			if (!command) {
 				console.error(`No command matching ${interaction.commandName} was found.`);
 				return;
 			}
-	
+
 			try {
 				await command.autocomplete(interaction);
 			} catch (error) {

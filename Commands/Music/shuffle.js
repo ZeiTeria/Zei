@@ -5,32 +5,32 @@ module.exports = {
 
 	category: 'Music',
 
-    cooldown: 5,
-    
+	cooldown: 5,
+
 	data: new SlashCommandBuilder()
-        .setName('shuffle')
-        .setDescription('Shuffle the songs in the queue.')
-        .setDMPermission(false),
+		.setName('shuffle')
+		.setDescription('Shuffle the songs in the queue.')
+		.setDMPermission(false),
 
 	inVoiceChannel: true,
 
 	usage: ['/shuffle'],
 
 	async execute(interaction) {
-        const queue = interaction.client.distube.getQueue(interaction);
+		const queue = interaction.client.distube.getQueue(interaction);
 
-        if (!queue) {
-            return interaction.reply({
-                content: `${interaction.client.emotes.error} | There is nothing in the queue right now!`,
-                ephemeral: true,
-            });
-        }
+		if (!queue) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | There is nothing in the queue right now!`,
+				ephemeral: true,
+			});
+		}
 
-        await queue.shuffle();
+		await queue.shuffle();
 
-        await interaction.reply({ 
-            content: `Shuffled songs in the queue.`,
-            ephemeral: false,
-        })
+		await interaction.reply({
+			content: `Shuffled songs in the queue.`,
+			ephemeral: false,
+		})
 	},
 };

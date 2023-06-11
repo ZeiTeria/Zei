@@ -14,7 +14,7 @@ module.exports = {
 		.setDMPermission(false),
 
 	usage: ['/meme'],
-				
+
 	async execute(interaction) {
 		const urls = [
 			'https://meme-api.com/gimme',
@@ -26,12 +26,12 @@ module.exports = {
 		const image = response.url;
 
 		const embed = new EmbedBuilder()
-            .setColor(interaction.client.color.beige)
-            .setTitle("Memes")
+			.setColor(interaction.client.color.beige)
+			.setTitle("Memes")
 			.setImage(image);
 
 		await interaction.reply({
-			embeds : [embed],
+			embeds: [embed],
 			ephemeral: false,
 		});
 	},

@@ -5,7 +5,7 @@ module.exports = {
 	aliases: [],
 
 	category: "Private",
-	
+
 	cooldown: 0,
 
 	data: new SlashCommandBuilder()
@@ -13,12 +13,12 @@ module.exports = {
 		.setDescription('Reset Bot Commands.'),
 
 	usage: ['/reset'],
-		
+
 	async execute(interaction) {
 		deployCommands();
-		
+
 		await interaction.reply({
-			content :`${interaction.client.emotes.success} | Done!`,
+			content: `${interaction.client.emotes.success} | Done!`,
 			ephemeral: true,
 		});
 	},

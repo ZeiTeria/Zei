@@ -14,20 +14,20 @@ module.exports = {
 		.setDMPermission(false),
 
 	usage: ['/nsfw'],
-				
+
 	async execute(interaction) {
-		if(!interaction.channel.nsfw) {
+		if (!interaction.channel.nsfw) {
 			await interaction.reply({
 				content: `${interaction.client.emoji.error} | This command can only be used in NSFW channels.`,
 				ephemeral: true,
-			  });
+			});
 			return;
 		};
 
 		const type = [
-			'hentai','hass','hboobs',
-			'paizuri','lewdneko','hyuri','hthigh','hmidriff',
-			'hkitsune','tentacle','hentai_anal','futa'
+			'hentai', 'hass', 'hboobs',
+			'paizuri', 'lewdneko', 'hyuri', 'hthigh', 'hmidriff',
+			'hkitsune', 'tentacle', 'hentai_anal', 'futa'
 		]
 
 		const url = type[Math.floor(Math.random() * type.length)];
@@ -39,12 +39,12 @@ module.exports = {
 		console.log(image);
 
 		const embed = new EmbedBuilder()
-            .setColor(interaction.client.color.red)
-            .setTitle("NSFW")
+			.setColor(interaction.client.color.red)
+			.setTitle("NSFW")
 			.setImage(image);
 
 		await interaction.reply({
-			embeds : [embed],
+			embeds: [embed],
 			ephemeral: false,
 		});
 	},

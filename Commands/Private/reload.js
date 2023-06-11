@@ -20,31 +20,32 @@ module.exports = {
 	example: '/reload help',
 
 	usage: ['/reload [command name]'],
-				
+
 	async execute(interaction) {
 		const commandName = interaction.options.getString('name', true).toLowerCase();
 		const command = interaction.client.commands.get(commandName);
 
 		if (!command) {
-			return interaction.reply({ 
-				content: `${interaction.client.emotes.error} | There is no command with name \`${commandName}\`!`, 
-				ephemeral: true });
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | There is no command with name \`${commandName}\`!`,
+				ephemeral: true
+			});
 		}
 
 		delete require.cache[require.resolve(`../${command.category.charAt(0).toUpperCase() + command.category.slice(1)}/${command.data.name}.js`)];
 
 		try {
-	       	interaction.client.commands.delete(command.data.name);
-	        const newCommand = require(`../${command.category.charAt(0).toUpperCase() + command.category.slice(1)}/${command.data.name}.js`);
-	    	interaction.client.commands.set(newCommand.data.name, newCommand);
-	    	await interaction.reply({
-				content: `${interaction.client.emotes.success} | Done! Command \`${newCommand.data.name}\` was reloaded!`, 
+			interaction.client.commands.delete(command.data.name);
+			const newCommand = require(`../${command.category.charAt(0).toUpperCase() + command.category.slice(1)}/${command.data.name}.js`);
+			interaction.client.commands.set(newCommand.data.name, newCommand);
+			await interaction.reply({
+				content: `${interaction.client.emotes.success} | Done! Command \`${newCommand.data.name}\` was reloaded!`,
 				ephemeral: true,
 			});
 		} catch (error) {
-	        console.error(error);
-	        await interaction.reply({
-				content: `${interaction.client.emotes.error} | There was an error while reloading a command \`${command.data.name}\`:\n\`${error.message}\``, 
+			console.error(error);
+			await interaction.reply({
+				content: `${interaction.client.emotes.error} | There was an error while reloading a command \`${command.data.name}\`:\n\`${error.message}\``,
 				ephemeral: true,
 			});
 		}

@@ -1,41 +1,44 @@
 {
-  "name": "world",
-  "version": "2.1.4",
-  "description": "Bot For Individual Usage",
-  "main": "index.js",
-  "scripts": {
-    "start": "node index.js"
-  },
-  "keywords": [
-    "Bot",
-    "DiscordBot",
-    "ZTeria",
-    "World"
-  ],
-  "author": "ZTeria",
-  "license": "ISC",
-  "dependencies": {
-    "@discordjs/opus": "^0.9.0",
-    "@discordjs/voice": "^0.16.0",
-    "@distube/soundcloud": "^1.3.2",
-    "@distube/spotify": "^1.5.1",
-    "@distube/yt-dlp": "^1.1.3",
-    "@distube/ytdl-core": "^4.11.10",
-    "discord.js": "^14.11.0",
-    "distube": "^4.0.4",
-    "dotenv": "^16.0.3",
-    "express": "^4.18.2",
-    "libsodium-wrappers": "^0.7.11",
-    "lyrics-finder": "^21.7.0",
-    "mal-scraper": "^2.12.1",
-    "moment": "^2.29.4",
-    "passport": "^0.6.0",
-    "passport-discord": "^0.1.4",
-    "qrcode": "^1.5.3",
-    "tmp": "^0.2.1",
-    "urban": "^0.3.4"
-  },
-  "devDependencies": {
-    "eslint": "^8.40.0"
-  }
+	"name": "world",
+	"version": "2.1.4",
+	"description": "Bot For Individual Usage",
+	"main": "index.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"start": "node --no-warnings index.js",
+		"start:dev": "nodemon index.js"
+	},
+	"keywords": [
+		"Bot",
+		"DiscordBot",
+		"ZTeria",
+		"World"
+	],
+	"author": "ZTeria",
+	"license": "ISC",
+	"dependencies": {
+		"@discordjs/opus": "^0.9.0",
+		"@discordjs/voice": "^0.16.0",
+		"@distube/soundcloud": "^1.3.2",
+		"@distube/spotify": "^1.5.1",
+		"@distube/yt-dlp": "^1.1.3",
+		"@distube/ytdl-core": "^4.11.10",
+		"discord.js": "^14.11.0",
+		"distube": "^4.0.4",
+		"dotenv": "^16.0.3",
+		"express": "^4.18.2",
+		"libsodium-wrappers": "^0.7.11",
+		"lyrics-finder": "^21.7.0",
+		"mal-scraper": "^2.12.1",
+		"moment": "^2.29.4",
+		"passport": "^0.6.0",
+		"passport-discord": "^0.1.4",
+		"qrcode": "^1.5.3",
+		"tmp": "^0.2.1",
+		"urban": "^0.3.4"
+	},
+	"devDependencies": {
+		"eslint": "^8.40.0",
+		"nodemon": "^2.0.22"
+	}
 }
