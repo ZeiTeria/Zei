@@ -5,7 +5,7 @@ const { runEvent } = require('../../utils');
 module.exports = {
 	aliases: [],
 
-	category: "Private",
+	category: 'Private',
 
 	cooldown: 0,
 
@@ -16,7 +16,7 @@ module.exports = {
 			option
 				.setName('name')
 				.setDescription('Event name')
-				.setRequired(true)
+				.setRequired(true),
 		),
 
 	example: '/re messageDelete',
@@ -33,7 +33,8 @@ module.exports = {
 				content: `${interaction.client.emotes.success} | Done!`,
 				ephemeral: true,
 			});
-		} else {
+		}
+		else {
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | Invalid event name.`,
 				ephemeral: true,

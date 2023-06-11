@@ -1,6 +1,6 @@
 {
 	"name": "world",
-	"version": "2.1.4",
+	"version": "2.1.5",
 	"description": "Bot For Individual Usage",
 	"main": "index.js",
 	"scripts": {

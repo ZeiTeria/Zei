@@ -16,12 +16,12 @@ module.exports = {
 			option
 				.setName('target')
 				.setDescription('The member to kick')
-				.setRequired(true)
+				.setRequired(true),
 		)
 		.addStringOption(option =>
 			option
 				.setName('reason')
-				.setDescription('The reason for kicking')
+				.setDescription('The reason for kicking'),
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.KickMembers)
 		.setDMPermission(false),
@@ -49,7 +49,7 @@ module.exports = {
 
 		const kick = new EmbedBuilder()
 			.setColor(interaction.client.color.red)
-			.setTitle("Kick")
+			.setTitle('Kick')
 			.setDescription(`Kicking **${target.username}**`)
 			.addFields({ name: 'Reason', value: `**${reason}**` })
 			.setTimestamp();
@@ -73,7 +73,8 @@ module.exports = {
 					components: [],
 					ephemeral: false,
 				});
-			} else if (confirmation.customId === 'cancel') {
+			}
+			else if (confirmation.customId === 'cancel') {
 				await confirmation.update({
 					content: `${interaction.client.emotes.error} | Action cancelled`,
 					components: [],
@@ -81,7 +82,8 @@ module.exports = {
 				});
 			}
 
-		} catch (e) {
+		}
+		catch (e) {
 			await interaction.editReply({
 				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
 				components: [],

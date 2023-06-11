@@ -10,16 +10,16 @@ module.exports = {
 	once: true,
 
 	execute(client) {
-		//Console Ready
+		// Console Ready
 		console.log(`Ready! Logged in as ${client.user.tag}`);
 
-		//Run Deploy-Commands.js
+		// Run Deploy-Commands.js
 		deployCommands();
 
-		//Change The ChannelId To 0
-		//changeConfig("channelId", "1108324004604944395");
+		// Change The ChannelId To 0
+		changeConfig('channelId', '1108324004604944395');
 
-		//Send Ready To BotLog
+		// Send Ready To BotLog
 		client.channels.cache.get(botLog).send(`${client.user.username} **${version}** is online`);
 	},
 };

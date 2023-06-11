@@ -30,11 +30,12 @@ module.exports = {
 				content: `${interaction.client.emotes.pause} | Resumed!`,
 				ephemeral: false,
 			});
-		} else {
+		}
+		else {
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | The current song is not paused.`,
 				ephemeral: true,
-			})
+			});
 		}
 	},
 };

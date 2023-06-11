@@ -1,7 +1,7 @@
 const { Events, EmbedBuilder } = require('discord.js');
 
 const { guildId, modLog } = require('../config.json');
-const { channelType } = require('../utils')
+const { channelType } = require('../utils');
 
 module.exports = {
 	name: Events.ChannelUpdate,
@@ -14,22 +14,22 @@ module.exports = {
 			.setAuthor({ name: `${newChannel.guild.name}`, iconURL: `${newChannel.guild.iconURL()}` })
 			.setTitle(`${newChannel.client.emotes.repeat} | Channel Updated`)
 			.addFields({
-				name: `**From:**`,
+				name: '**From:**',
 				value: `**Name:** ${oldChannel.name}
 				**Type:** ${channelType(oldChannel.type)}
-				**Category:** ${oldChannel.parent.name}`
+				**Category:** ${oldChannel.parent.name}`,
 			})
 			.addFields({
-				name: `**To:**`,
+				name: '**To:**',
 				value: `**Name:** ${newChannel.name}
 				**Type:** ${channelType(newChannel.type)}
 				**Category:** ${newChannel.parent.name}
-				**Position:** ${newChannel.position + 1}`
+				**Position:** ${newChannel.position + 1}`,
 			})
 			.setFooter({ text: `ID: ${newChannel.id}` })
 			.setTimestamp();
 		newChannel.client.channels.cache.get(modLog).send({
-			embeds: [embed]
+			embeds: [embed],
 		});
 	},
 };

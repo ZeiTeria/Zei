@@ -11,17 +11,17 @@ module.exports = {
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('off')
-				.setDescription('Turn off')
+				.setDescription('Turn off'),
 		)
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('song')
-				.setDescription('Repeat current song')
+				.setDescription('Repeat current song'),
 		)
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('queue')
-				.setDescription('Repeat current queue')
+				.setDescription('Repeat current queue'),
 		)
 		.setDMPermission(false),
 
@@ -46,9 +46,11 @@ module.exports = {
 
 		if (subCommand === 'off') {
 			mode = 0;
-		} else if (subCommand === 'song') {
+		}
+		else if (subCommand === 'song') {
 			mode = 1;
-		} else if (subCommand === 'queue') {
+		}
+		else if (subCommand === 'queue') {
 			mode = 2;
 		}
 

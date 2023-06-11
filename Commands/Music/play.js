@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: ['p'],
@@ -12,7 +12,7 @@ module.exports = {
 			option
 				.setName('song')
 				.setDescription('The YouTube URL or search query')
-				.setRequired(true)
+				.setRequired(true),
 		)
 		.setDMPermission(false),
 
@@ -38,7 +38,7 @@ module.exports = {
 		interaction.client.distube.play(voiceChannel, song, {
 			member: interaction.member,
 			textChannel: interaction.channel,
-			interaction
+			interaction,
 		});
 
 		await interaction.reply({

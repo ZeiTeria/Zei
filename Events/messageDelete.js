@@ -17,7 +17,7 @@ module.exports = {
 			.setFooter({ text: `Message ID: ${message.id}` })
 			.setTimestamp();
 		message.client.channels.cache.get(spamLog).send({
-			embeds: [embed]
+			embeds: [embed],
 		});
 	},
 };

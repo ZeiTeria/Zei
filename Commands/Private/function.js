@@ -1,10 +1,10 @@
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
-const { searchFunction } = require('../../utils')
+const { searchFunction } = require('../../utils');
 
 module.exports = {
 	aliases: [],
 
-	category: "Private",
+	category: 'Private',
 
 	cooldown: 0,
 
@@ -16,7 +16,7 @@ module.exports = {
 				.setName('name')
 				.setDescription('Function Name')
 				.setRequired(true)
-				.setAutocomplete(true)
+				.setAutocomplete(true),
 		),
 
 	example: '/name changeConfig',
@@ -52,7 +52,7 @@ module.exports = {
 		const filesUsingFunction = searchFunction(functionName);
 
 		const embed = new EmbedBuilder()
-			.setTitle(`Functions`)
+			.setTitle('Functions')
 			.setDescription(`Display a list of commands that use ${functionName}.`)
 			.setColor(interaction.client.color.yellow)
 			.setTimestamp();

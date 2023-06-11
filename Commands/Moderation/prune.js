@@ -16,7 +16,7 @@ module.exports = {
 				.setDescription('Number of messages to prune')
 				.setRequired(true)
 				.setMinValue(1)
-				.setMaxValue(99)
+				.setMaxValue(99),
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 		.setDMPermission(false),
@@ -57,7 +57,7 @@ module.exports = {
 					console.error(error);
 					confirmation.update({
 						content: 'There was an error trying to prune messages in this channel!',
-						ephemeral: true
+						ephemeral: true,
 					});
 				});
 				await confirmation.update({
@@ -65,7 +65,8 @@ module.exports = {
 					components: [],
 					ephemeral: false,
 				});
-			} else if (confirmation.customId === 'cancel') {
+			}
+			else if (confirmation.customId === 'cancel') {
 				await confirmation.update({
 					content: `${interaction.client.emotes.error} | Action cancelled`,
 					components: [],
@@ -73,7 +74,8 @@ module.exports = {
 				});
 			}
 
-		} catch (e) {
+		}
+		catch (e) {
 			await interaction.editReply({
 				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
 				components: [],

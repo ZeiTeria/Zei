@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: ['ps'],
@@ -12,7 +12,7 @@ module.exports = {
 			option
 				.setName('song')
 				.setDescription('The YouTube URL or search query')
-				.setRequired(true)
+				.setRequired(true),
 		)
 		.setDMPermission(false),
 
@@ -40,7 +40,7 @@ module.exports = {
 			textChannel: interaction.channel,
 			interaction,
 			skip: true,
-		})
+		});
 
 		await interaction.reply({
 			content: `${interaction.client.emotes.success} | Done!`,

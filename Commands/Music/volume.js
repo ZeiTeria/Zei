@@ -16,7 +16,7 @@ module.exports = {
 				.setDescription('Volume percentage')
 				.setRequired(true)
 				.setMinValue(1)
-				.setMaxValue(200)
+				.setMaxValue(200),
 		)
 		.setDMPermission(false),
 

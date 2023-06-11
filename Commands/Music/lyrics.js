@@ -41,10 +41,11 @@ module.exports = {
 				content: `Lyrics for ${currentSong.name}:\n\n${lyrics}`,
 				ephemeral: false,
 			});
-		} catch (error) {
+		}
+		catch (error) {
 			console.error('Error fetching lyrics:', error);
 			interaction.reply({
-				content: `An error occurred while fetching lyrics.`,
+				content: 'An error occurred while fetching lyrics.',
 				ephemeral: true,
 			});
 		}

@@ -15,7 +15,7 @@ module.exports = {
 				.setName('position')
 				.setDescription('Position of the song in the queue')
 				.setRequired(true)
-				.setMinValue(1)
+				.setMinValue(1),
 		)
 		.setDMPermission(false),
 
@@ -42,7 +42,7 @@ module.exports = {
 			interaction.channel.send({
 				content: `Skipped to: ${song.name}`,
 				ephemeral: false,
-			})
-		})
+			});
+		});
 	},
 };

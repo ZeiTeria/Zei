@@ -14,12 +14,12 @@ module.exports = {
 			.setAuthor({ name: `${newMessage.author.tag}`, iconURL: `${newMessage.author.displayAvatarURL()}` })
 			.setTitle(`${newMessage.client.emotes.repeat} | Message Edited`)
 			.addFields({ name: `**In <#${newMessage.channelId}>:**`, value: `[Jump to Message](https://discordapp.com/channels/${newMessage.guildId}/${newMessage.channelId}/${newMessage.id})` })
-			.addFields({ name: `**From:**`, value: `${oldMessage.content}` })
-			.addFields({ name: `**To:**`, value: `${newMessage.content}` })
+			.addFields({ name: '**From:**', value: `${oldMessage.content}` })
+			.addFields({ name: '**To:**', value: `${newMessage.content}` })
 			.setFooter({ text: `Message ID: ${newMessage.id}` })
 			.setTimestamp();
 		newMessage.client.channels.cache.get(spamLog).send({
-			embeds: [embed]
+			embeds: [embed],
 		});
 	},
 };

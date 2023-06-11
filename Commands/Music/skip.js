@@ -32,7 +32,8 @@ module.exports = {
 				content: `${interaction.client.emotes.success} | Skipped! Now playing:\n${song.name}`,
 				ephemeral: false,
 			});
-		} catch (e) {
+		}
+		catch (e) {
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | ${e}`,
 				ephemeral: true,

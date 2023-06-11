@@ -16,7 +16,7 @@ module.exports = {
 			.setFooter({ text: `ID: ${role.id}` })
 			.setTimestamp();
 		role.client.channels.cache.get(modLog).send({
-			embeds: [embed]
+			embeds: [embed],
 		});
 	},
 };

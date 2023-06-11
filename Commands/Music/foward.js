@@ -13,7 +13,7 @@ module.exports = {
 				.setName('duration')
 				.setDescription('Amount of seconds to be forwarded.')
 				.setRequired(true)
-				.setMinValue(1)
+				.setMinValue(1),
 		)
 		.setDMPermission(false),
 

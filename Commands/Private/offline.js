@@ -3,7 +3,7 @@ const { SlashCommandBuilder } = require('discord.js');
 module.exports = {
 	aliases: ['off'],
 
-	category: "Private",
+	category: 'Private',
 
 	cooldown: 0,
 

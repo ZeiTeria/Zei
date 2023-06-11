@@ -4,7 +4,7 @@ const { deleteCommands } = require('../../utils');
 module.exports = {
 	aliases: [],
 
-	category: "Private",
+	category: 'Private',
 
 	cooldown: 0,
 
@@ -15,7 +15,7 @@ module.exports = {
 			option
 				.setName('id')
 				.setDescription('The command to delete')
-				.setRequired(true)
+				.setRequired(true),
 		),
 
 	example: '/delete 1107639097738137611',

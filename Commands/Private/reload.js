@@ -3,7 +3,7 @@ const { SlashCommandBuilder } = require('discord.js');
 module.exports = {
 	aliases: [],
 
-	category: "Private",
+	category: 'Private',
 
 	cooldown: 0,
 
@@ -14,7 +14,7 @@ module.exports = {
 			option
 				.setName('name')
 				.setDescription('The command to reload.')
-				.setRequired(true)
+				.setRequired(true),
 		),
 
 	example: '/reload help',
@@ -28,7 +28,7 @@ module.exports = {
 		if (!command) {
 			return interaction.reply({
 				content: `${interaction.client.emotes.error} | There is no command with name \`${commandName}\`!`,
-				ephemeral: true
+				ephemeral: true,
 			});
 		}
 
@@ -42,7 +42,8 @@ module.exports = {
 				content: `${interaction.client.emotes.success} | Done! Command \`${newCommand.data.name}\` was reloaded!`,
 				ephemeral: true,
 			});
-		} catch (error) {
+		}
+		catch (error) {
 			console.error(error);
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | There was an error while reloading a command \`${command.data.name}\`:\n\`${error.message}\``,

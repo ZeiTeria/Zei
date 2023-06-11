@@ -28,7 +28,7 @@ module.exports = {
 			return await interaction.reply({
 				content: `${interaction.client.emotes.error} | The current song is already paused.`,
 				ephemeral: true,
-			})
+			});
 		}
 
 		await queue.pause();

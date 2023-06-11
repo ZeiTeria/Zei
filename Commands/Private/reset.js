@@ -4,7 +4,7 @@ const { deployCommands } = require('../../utils');
 module.exports = {
 	aliases: [],
 
-	category: "Private",
+	category: 'Private',
 
 	cooldown: 0,
 

@@ -29,8 +29,8 @@ module.exports = {
 		await queue.shuffle();
 
 		await interaction.reply({
-			content: `Shuffled songs in the queue.`,
+			content: 'Shuffled songs in the queue.',
 			ephemeral: false,
-		})
+		});
 	},
 };

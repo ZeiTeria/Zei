@@ -16,12 +16,12 @@ module.exports = {
 			option
 				.setName('target')
 				.setDescription('The member to ban')
-				.setRequired(true)
+				.setRequired(true),
 		)
 		.addStringOption(option =>
 			option
 				.setName('reason')
-				.setDescription('The reason for banning')
+				.setDescription('The reason for banning'),
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
 		.setDMPermission(false),
@@ -49,7 +49,7 @@ module.exports = {
 
 		const ban = new EmbedBuilder()
 			.setColor(interaction.client.color.red)
-			.setTitle("Ban")
+			.setTitle('Ban')
 			.setDescription(`Banning **${target.username}**`)
 			.addFields({ name: 'Reason', value: `**${reason}**` })
 			.setTimestamp();
@@ -66,7 +66,7 @@ module.exports = {
 		try {
 			const confirmation = await response.awaitMessageComponent({
 				filter: collectorFilter,
-				time: 60000
+				time: 60000,
 			});
 
 			if (confirmation.customId === 'confirm') {
@@ -77,7 +77,8 @@ module.exports = {
 					components: [],
 					ephemeral: false,
 				});
-			} else if (confirmation.customId === 'cancel') {
+			}
+			else if (confirmation.customId === 'cancel') {
 				await confirmation.update({
 					content: `${interaction.client.emotes.error} | Action cancelled`,
 					components: [],
@@ -85,7 +86,8 @@ module.exports = {
 				});
 			}
 
-		} catch (e) {
+		}
+		catch (e) {
 			await interaction.editReply({
 				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
 				components: [],

@@ -7,7 +7,7 @@ module.exports = {
 	name: Events.InteractionCreate,
 
 	async execute(interaction) {
-		//SlashCommands
+		// SlashCommands
 		if (interaction.isChatInputCommand()) {
 			const command = interaction.client.commands.get(interaction.commandName) || interaction.client.commands.find(cmd => cmd.aliases && cmd.aliases.includes(interaction.commandName));
 
@@ -16,16 +16,16 @@ module.exports = {
 				return;
 			}
 
-			if (command.category === "Private" && interaction.user.id !== userId) {
+			if (command.category === 'Private' && interaction.user.id !== userId) {
 				return interaction.reply({
 					content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
-					ephemeral: true
+					ephemeral: true,
 				});
 			}
 
 			// if (command.isShard) {
-			// 	return interaction.reply({ 
-			// 		content: `${interaction.client.emotes.error} | The bot must be run using shard.js.`, 
+			// 	return interaction.reply({
+			// 		content: `${interaction.client.emotes.error} | The bot must be run using shard.js.`,
 			// 		ephemeral: true });
 			// }
 
@@ -60,21 +60,20 @@ module.exports = {
 
 			try {
 				await command.execute(interaction);
-			} catch (error) {
+			}
+			catch (error) {
 				console.error(`Error executing ${interaction.commandName}`);
 				console.error(error);
 			}
 		}
 
-		//Button Commands
-		else if (interaction.isButton()) {
-		}
+		// Button Commands
+		// else if (interaction.isButton()) {}
 
-		//Menu Commands
-		else if (interaction.isStringSelectMenu()) {
-		}
+		// Menu Commands
+		// else if (interaction.isStringSelectMenu()) {}
 
-		//AutoComplete
+		// AutoComplete
 		else if (interaction.isAutocomplete()) {
 			const command = interaction.client.commands.get(interaction.commandName);
 
@@ -85,7 +84,8 @@ module.exports = {
 
 			try {
 				await command.autocomplete(interaction);
-			} catch (error) {
+			}
+			catch (error) {
 				console.error(error);
 			}
 		}

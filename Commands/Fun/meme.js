@@ -4,7 +4,7 @@ const { makeRequest } = require('../../utils');
 module.exports = {
 	aliases: [],
 
-	category: "Fun",
+	category: 'Fun',
 
 	cooldown: 0,
 
@@ -18,7 +18,7 @@ module.exports = {
 	async execute(interaction) {
 		const urls = [
 			'https://meme-api.com/gimme',
-		]
+		];
 
 		const url = urls[Math.floor(Math.random() * urls.length)];
 
@@ -27,7 +27,7 @@ module.exports = {
 
 		const embed = new EmbedBuilder()
 			.setColor(interaction.client.color.beige)
-			.setTitle("Memes")
+			.setTitle('Memes')
 			.setImage(image);
 
 		await interaction.reply({

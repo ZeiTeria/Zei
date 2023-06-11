@@ -4,7 +4,7 @@ const { makeRequest } = require('../../utils');
 module.exports = {
 	aliases: [],
 
-	category: "Fun",
+	category: 'Fun',
 
 	cooldown: 0,
 
@@ -22,12 +22,12 @@ module.exports = {
 				ephemeral: true,
 			});
 			return;
-		};
+		}
 
 		const type = [
 			'ass', 'pgif', 'thigh', 'boobs', 'hboobs', 'pussy', 'feet', 'anal',
-			'blowjob', 'gonewild', '4k'
-		]
+			'blowjob', 'gonewild', '4k',
+		];
 
 		const url = type[Math.floor(Math.random() * type.length)];
 
@@ -38,7 +38,7 @@ module.exports = {
 
 		const embed = new EmbedBuilder()
 			.setColor(interaction.client.color.red)
-			.setTitle("4K")
+			.setTitle('4K')
 			.setImage(image);
 
 		await interaction.reply({

@@ -12,7 +12,7 @@ module.exports = {
 			option
 				.setName('filter')
 				.setDescription('The name of the filter to apply.')
-				.setRequired(true)
+				.setRequired(true),
 		)
 		.setDMPermission(false),
 
@@ -36,13 +36,16 @@ module.exports = {
 
 		if (filter === 'off' && queue.filters.size) {
 			queue.filters.clear();
-		} else if (Object.keys(interaction.client.distube.filters).includes(filter)) {
+		}
+		else if (Object.keys(interaction.client.distube.filters).includes(filter)) {
 			if (queue.filters.has(filter)) {
 				queue.filters.remove(filter);
-			} else {
+			}
+			else {
 				queue.filters.add(filter);
 			}
-		} else {
+		}
+		else {
 			return interaction.reply({
 				content: `${interaction.client.emotes.error} | Not a valid filter`,
 				ephemeral: true,
@@ -54,4 +57,4 @@ module.exports = {
 			ephemeral: false,
 		});
 	},
-};	
+};
