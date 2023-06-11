@@ -1,8 +1,7 @@
 //Normal
 const { Client, Collection, GatewayIntentBits } = require('discord.js');
-const fs = require('node:fs');
-const path = require('node:path');
-const express = require('express');
+const fs = require('fs');
+const path = require('path');
 const { status } = require('./utils');
 require('dotenv').config();
 
@@ -14,7 +13,6 @@ const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 //Config
 const { color, clientId, channelId, emoji, port } = require('./config.json');
-const passport = require('passport');
 
 //Client
 const client = new Client({
@@ -43,7 +41,6 @@ client.commands = new Collection();
 client.cooldowns = new Collection();
 client.emotes = emoji;
 client.color = color;
-const app = express();
 
 //Events
 const eventsPath = path.join(__dirname, 'Events');
@@ -162,9 +159,6 @@ client.distube
 		};
 		client.commands.get('play').execute(interaction);
 	});
-
-//Oath
-
 
 //Login
 client.login(process.env.TOKEN).catch(error => {
