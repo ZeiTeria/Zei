@@ -10,7 +10,8 @@ module.exports = {
 		.setDescription('Invite bot to your server.')
 		.addUserOption(option =>
 			option
-				.setName('target').setDescription('The bot'),
+				.setName('target')
+				.setDescription('The bot'),
 		),
 
 	example: '/invite @World',

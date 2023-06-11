@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['s'],
+	aliases: [],
 
 	category: 'Music',
 
@@ -14,7 +14,7 @@ module.exports = {
 
 	inVoiceChannel: true,
 
-	usage: ['/skip', '/s'],
+	usage: ['/skip'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);
@@ -30,7 +30,7 @@ module.exports = {
 			const song = await queue.skip();
 			await interaction.reply({
 				content: `${interaction.client.emotes.success} | Skipped! Now playing:\n${song.name}`,
-				ephemeral: false,
+				ephemeral: true,
 			});
 		}
 		catch (e) {

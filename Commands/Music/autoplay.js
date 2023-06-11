@@ -10,11 +10,9 @@ module.exports = {
 		.setDescription('Set autoplay to On/Off.')
 		.setDMPermission(false),
 
-	example: '/autoplay on',
-
 	inVoiceChannel: true,
 
-	usage: ['/autoplay on', '/autoplay off', '/ap on', '/ap off'],
+	usage: ['/autoplay', '/ap'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

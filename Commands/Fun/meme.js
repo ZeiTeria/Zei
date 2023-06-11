@@ -27,7 +27,7 @@ module.exports = {
 
 		const embed = new EmbedBuilder()
 			.setColor(interaction.client.color.beige)
-			.setTitle('Memes')
+			.setTitle('MEMES')
 			.setImage(image);
 
 		await interaction.reply({

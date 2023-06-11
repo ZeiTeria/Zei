@@ -1,17 +1,17 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['off'],
+	aliases: [],
 
 	category: 'Private',
 
 	cooldown: 0,
 
 	data: new SlashCommandBuilder()
-		.setName('offline')
+		.setName('off')
 		.setDescription('Kill the bot process.'),
 
-	usage: ['/offline', '/off'],
+	usage: ['/off'],
 
 	async execute(interaction) {
 
@@ -23,5 +23,7 @@ module.exports = {
 		await interaction.client.destroy();
 
 		console.log('Bot has been disconnected');
+
+		process.exit();
 	},
 };

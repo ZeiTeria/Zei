@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 require('dotenv').config();
 const { deployCommands } = require('../../utils');
-const { logId } = require('../../config.json');
+const { botLog } = require('../../config.json');
 const { version } = require('../../package.json');
 
 module.exports = {
@@ -35,6 +35,6 @@ module.exports = {
 
 		deployCommands();
 
-		interaction.client.channels.cache.get(logId).send(`${interaction.client.user.username} **${version}** is reconnecting`);
+		interaction.client.channels.cache.get(botLog).send(`${interaction.client.user.username} **${version}** is reconnected`);
 	},
 };

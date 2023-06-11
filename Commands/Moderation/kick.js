@@ -1,6 +1,6 @@
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
-const { moderationId } = require('../../config.json');
+const { modLog } = require('../../config.json');
 
 module.exports = {
 	aliases: [],
@@ -67,7 +67,7 @@ module.exports = {
 
 			if (confirmation.customId === 'confirm') {
 				await interaction.guild.members.kick(target);
-				await interaction.client.channels.cache.get(moderationId).send({ embeds: [kick] });
+				await interaction.client.channels.cache.get(modLog).send({ embeds: [kick] });
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],

@@ -8,20 +8,12 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('repeat')
 		.setDescription('Set repeat mode to Song, Queue, or Off.')
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('off')
-				.setDescription('Turn off'),
-		)
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('song')
-				.setDescription('Repeat current song'),
-		)
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('queue')
-				.setDescription('Repeat current queue'),
+		.addStringOption(option =>
+			option
+				.setName('mode')
+				.setDescription('Repeat Mode')
+				.setRequired(true)
+				.setAutocomplete(true),
 		)
 		.setDMPermission(false),
 
@@ -30,6 +22,22 @@ module.exports = {
 	inVoiceChannel: true,
 
 	usage: ['/repeat [mode]'],
+
+	async autocomplete(interaction) {
+		const focusedOption = interaction.options.getFocused(true);
+		let choices;
+
+		if (focusedOption.name === 'mode') {
+			choices = [
+				'off', 'song', 'queue',
+			];
+		}
+
+		const filtered = choices.filter(choice => choice.startsWith(focusedOption.value));
+		await interaction.respond(
+			filtered.map(choice => ({ name: choice, value: choice })),
+		);
+	},
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);
@@ -41,16 +49,16 @@ module.exports = {
 			});
 		}
 
-		let mode = null;
-		const subCommand = interaction.options.getSubcommand();
+		let mode;
+		const option = interaction.options.getString('mode');
 
-		if (subCommand === 'off') {
+		if (option === 'off') {
 			mode = 0;
 		}
-		else if (subCommand === 'song') {
+		else if (option === 'song') {
 			mode = 1;
 		}
-		else if (subCommand === 'queue') {
+		else if (option === 'queue') {
 			mode = 2;
 		}
 

@@ -1,7 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['q'],
+	aliases: [],
 
 	category: 'Music',
 
@@ -12,7 +12,7 @@ module.exports = {
 
 	inVoiceChannel: true,
 
-	usage: ['/queue', '/q'],
+	usage: ['/queue'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

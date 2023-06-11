@@ -28,7 +28,7 @@ module.exports = {
 
 		await interaction.reply({
 			content: `${interaction.client.emotes.success} | Now playing:\n${song.name}`,
-			ephemeral: false,
+			ephemeral: true,
 		});
 	},
 };

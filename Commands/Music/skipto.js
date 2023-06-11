@@ -39,9 +39,9 @@ module.exports = {
 		const num = Number(position);
 
 		await interaction.client.distube.jump(interaction, num).then(song => {
-			interaction.channel.send({
+			interaction.reply({
 				content: `Skipped to: ${song.name}`,
-				ephemeral: false,
+				ephemeral: true,
 			});
 		});
 	},

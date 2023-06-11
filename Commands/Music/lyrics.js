@@ -2,7 +2,7 @@ const { SlashCommandBuilder } = require('discord.js');
 const lyricsFinder = require('lyrics-finder');
 
 module.exports = {
-	aliases: ['lyric'],
+	aliases: [],
 
 	category: 'Music',
 
@@ -13,7 +13,7 @@ module.exports = {
 
 	inVoiceChannel: true,
 
-	usage: ['/lyrics', '/lyric'],
+	usage: ['/lyrics'],
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

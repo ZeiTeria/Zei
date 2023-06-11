@@ -12,7 +12,8 @@ module.exports = {
 			option
 				.setName('filter')
 				.setDescription('The name of the filter to apply.')
-				.setRequired(true),
+				.setRequired(true)
+				.setAutocomplete(true),
 		)
 		.setDMPermission(false),
 
@@ -21,6 +22,22 @@ module.exports = {
 	inVoiceChannel: true,
 
 	usage: ['/filter [filter name]'],
+
+	async autocomplete(interaction) {
+		const focusedOption = interaction.options.getFocused(true);
+		let choices;
+
+		if (focusedOption.name === 'filter') {
+			choices = [
+				'off', '3d', 'bassboost', 'echo', 'karaoke', 'nightcore', 'vaporwave', 'flanger', 'gate', 'haas', 'reverse', 'surround', 'mcompand',
+			];
+		}
+
+		const filtered = choices.filter(choice => choice.startsWith(focusedOption.value));
+		await interaction.respond(
+			filtered.map(choice => ({ name: choice, value: choice })),
+		);
+	},
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);
@@ -34,8 +51,16 @@ module.exports = {
 
 		const filter = interaction.options.getString('filter');
 
-		if (filter === 'off' && queue.filters.size) {
-			queue.filters.clear();
+		if (filter === 'off') {
+			if (queue.filters.size) {
+				queue.filters.clear();
+			}
+			else {
+				return interaction.reply({
+					content: `${interaction.client.emotes.error} | Filter is curently set: Off`,
+					ephemeral: true,
+				});
+			}
 		}
 		else if (Object.keys(interaction.client.distube.filters).includes(filter)) {
 			if (queue.filters.has(filter)) {

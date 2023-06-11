@@ -13,40 +13,40 @@ module.exports = {
 	data: new SlashCommandBuilder()
 		.setName('help')
 		.setDescription('Display a list of available commands and their usage.')
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('fun')
-				.setDescription('Display a list of Fun Commands'),
-		)
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('moderation')
-				.setDescription('Display a list of Moderation Commands'),
-		)
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('music')
-				.setDescription('Display a list of Music Commands'),
-		)
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('private')
-				.setDescription('You are not allowed to use this'),
-		)
-		.addSubcommand(subcommand =>
-			subcommand
-				.setName('utility')
-				.setDescription('Display a list of Utility Commands'),
+		.addStringOption(option =>
+			option
+				.setName('category')
+				.setDescription('Category Type')
+				.setRequired(true)
+				.setAutocomplete(true),
 		),
 
 	example: '/help Utility',
 
 	usage: ['/help [category]'],
 
-	async execute(interaction) {
+	async autocomplete(interaction) {
+		const focusedOption = interaction.options.getFocused(true);
+		let choices;
 
-		const option = interaction.options.getSubcommand();
-		const folder = option.charAt(0).toUpperCase() + option.slice(1);
+		if (focusedOption.name === 'category') {
+			choices = [
+				'Fun',
+				'Moderation',
+				'Music',
+				'Private',
+				'Utility',
+			];
+		}
+
+		const filtered = choices.filter(choice => choice.startsWith(focusedOption.value));
+		await interaction.respond(
+			filtered.map(choice => ({ name: choice, value: choice })),
+		);
+	},
+
+	async execute(interaction) {
+		const folder = interaction.options.getString('category');
 
 		if (folder === 'Private' && interaction.user.id !== userId) {
 			return interaction.reply({
@@ -62,9 +62,8 @@ module.exports = {
 			});
 		}
 
-
 		const embed = new EmbedBuilder()
-			.setTitle(`${folder} Commands`)
+			.setTitle(`**${folder}** Commands`)
 			.setDescription(`Display a list of available ${folder} commands and their usage.`)
 			.setColor(interaction.client.color.yellow)
 			.setThumbnail('https://cdn.dribbble.com/users/3571186/screenshots/6979987/_1.gif')

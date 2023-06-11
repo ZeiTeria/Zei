@@ -29,12 +29,12 @@ module.exports = {
 					.setURL(data.url)
 					.setThumbnail(data.picture)
 					.addFields({
-						name: 'Title',
+						name: 'TITLE',
 						value: `**English Title:** ${data.englishTitle}
                     **Japanese Title:** ${data.japaneseTitle}`,
 					})
 					.addFields({
-						name: 'Information',
+						name: 'INFORMATION',
 						value: `**Type:** ${data.type}
                     **Episodes:** ${data.episodes}
                     **Aired:** ${data.aired}
@@ -43,7 +43,7 @@ module.exports = {
                     **Status:** ${data.status}`,
 					})
 					.addFields({
-						name: 'Score',
+						name: 'SCORE',
 						value: `**Score:** ${data.score}
                     **Score Stats:** ${data.scoreStats}
                     **Rank:** ${data.ranked}
