@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder, User } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: [],
@@ -14,13 +14,13 @@ module.exports = {
 				.setDescription('Info about a user')
 				.addUserOption(option =>
 					option
-						.setName('target').setDescription('The user')
-				)
+						.setName('target').setDescription('The user'),
+				),
 		)
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('server')
-				.setDescription('Info about the server')
+				.setDescription('Info about the server'),
 		)
 		.setDMPermission(false),
 
@@ -44,7 +44,8 @@ module.exports = {
 					embeds: [embed],
 					ephemeral: false,
 				});
-			} else {
+			}
+			else {
 				const embed = new EmbedBuilder()
 					.setTitle(`${interaction.user.username} Information`)
 					.setColor(interaction.client.color.skyBlue)
@@ -57,7 +58,8 @@ module.exports = {
 					ephemeral: false,
 				});
 			}
-		} else if (interaction.options.getSubcommand() === 'server') {
+		}
+		else if (interaction.options.getSubcommand() === 'server') {
 			const embed = new EmbedBuilder()
 				.setTitle(`${interaction.guild.name} Information`)
 				.setDescription(`${interaction.guild.description}`)

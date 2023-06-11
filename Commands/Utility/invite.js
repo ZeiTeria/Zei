@@ -10,7 +10,7 @@ module.exports = {
 		.setDescription('Invite bot to your server.')
 		.addUserOption(option =>
 			option
-				.setName('target').setDescription('The bot')
+				.setName('target').setDescription('The bot'),
 		),
 
 	example: '/invite @World',
@@ -22,10 +22,11 @@ module.exports = {
 
 		if (!bot) {
 			return interaction.reply({
-				content: `https://discord.com/api/oauth2/authorize?client_id=1105421006270636122&permissions=8&scope=bot`,
+				content: 'https://discord.com/api/oauth2/authorize?client_id=1105421006270636122&permissions=8&scope=bot',
 				ephemeral: false,
 			});
-		} else {
+		}
+		else {
 			if (!bot.bot) {
 				return interaction.reply({
 					content: `${bot.tag} is not a bot`,

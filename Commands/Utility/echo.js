@@ -17,13 +17,13 @@ module.exports = {
 				.setDescription('The input to echo back')
 				.setRequired(true)
 				.setMinLength(1)
-				.setMaxLength(2000)
+				.setMaxLength(2000),
 		)
 		.addChannelOption(option =>
 			option
 				.setName('channel')
 				.setDescription('The channel to echo into')
-				.addChannelTypes(ChannelType.GuildText)
+				.addChannelTypes(ChannelType.GuildText),
 		)
 		.setDMPermission(false),
 
@@ -37,7 +37,8 @@ module.exports = {
 
 		if (channel) {
 			await interaction.client.channels.cache.get(channel.id).send(`${text}`);
-		} else {
+		}
+		else {
 			await interaction.client.channels.cache.get(interaction.channelId).send(`${text}`);
 		}
 

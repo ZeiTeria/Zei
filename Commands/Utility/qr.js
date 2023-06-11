@@ -13,7 +13,7 @@ module.exports = {
 		.addStringOption(option =>
 			option.setName('text')
 				.setDescription('The text to encode in the QR code.')
-				.setRequired(true)
+				.setRequired(true),
 		),
 
 	example: '/qr hello there',
@@ -31,7 +31,7 @@ module.exports = {
 					console.error(error);
 					return interaction.reply({
 						content: `${interaction.client.emotes.error} | An error occurred while generating the QR code.`,
-						ephemeral: true
+						ephemeral: true,
 					});
 				}
 
@@ -39,12 +39,13 @@ module.exports = {
 					content: 'Here it is:',
 					files: [{
 						attachment: qrOutput,
-						name: 'qr.png'
+						name: 'qr.png',
 					}],
 					ephemeral: false,
 				});
 			});
-		} catch (error) {
+		}
+		catch (error) {
 			console.error(error);
 			interaction.reply({
 				content: `${interaction.client.emotes.error} | An error occurred while generating the QR code.`,

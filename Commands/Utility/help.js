@@ -1,7 +1,7 @@
-const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
-const { userId, modId } = require('../../config.json')
+const { userId, modId } = require('../../config.json');
 
 module.exports = {
 	aliases: [],
@@ -16,27 +16,27 @@ module.exports = {
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('fun')
-				.setDescription('Display a list of Fun Commands')
+				.setDescription('Display a list of Fun Commands'),
 		)
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('moderation')
-				.setDescription('Display a list of Moderation Commands')
+				.setDescription('Display a list of Moderation Commands'),
 		)
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('music')
-				.setDescription('Display a list of Music Commands')
+				.setDescription('Display a list of Music Commands'),
 		)
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('private')
-				.setDescription('You are not allowed to use this')
+				.setDescription('You are not allowed to use this'),
 		)
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('utility')
-				.setDescription('Display a list of Utility Commands')
+				.setDescription('Display a list of Utility Commands'),
 		),
 
 	example: '/help Utility',
@@ -48,14 +48,14 @@ module.exports = {
 		const option = interaction.options.getSubcommand();
 		const folder = option.charAt(0).toUpperCase() + option.slice(1);
 
-		if (folder === "Private" && interaction.user.id !== userId) {
+		if (folder === 'Private' && interaction.user.id !== userId) {
 			return interaction.reply({
 				content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
-				ephemeral: true
+				ephemeral: true,
 			});
 		}
 
-		if (folder === "Moderation" && (!modId.some(roleId => interaction.member.roles.cache.has(roleId)) || !interaction.member.permissions.has("ADMINISTRATOR"))) {
+		if (folder === 'Moderation' && (!modId.some(roleId => interaction.member.roles.cache.has(roleId)) || !interaction.member.permissions.has('ADMINISTRATOR'))) {
 			return interaction.reply({
 				content: `${interaction.client.emotes.error} | This command can only be used by admin.`,
 				ephemeral: true,
@@ -89,7 +89,7 @@ module.exports = {
 		for (const command of commands) {
 			const fields = [
 				{ name: 'Description', value: command.description },
-				{ name: 'Usage', value: `**${Array.isArray(command.usage) ? command.usage.join(', ') : command.usage}**` }
+				{ name: 'Usage', value: `**${Array.isArray(command.usage) ? command.usage.join(', ') : command.usage}**` },
 			];
 
 			if (command.example) {

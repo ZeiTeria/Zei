@@ -87,6 +87,14 @@ function channelType(channel) {
 }
 
 /**
+ * @param {number} duration
+ */
+
+function customTemplate(duration) {
+	return duration.asSeconds() >= 86400 ? 'w [weeks], d [days]' : 'h [hrs], m [mins], s [secs]';
+}
+
+/**
  * @param {number} commandId
 */
 
@@ -266,10 +274,10 @@ function status(queue) {
 	return `Volume: \`${queue.volume}%\` | Filter: \`${queue.filters.names.join(', ') || 'Off'}\` | Loop: \`${queue.repeatMode ? (queue.repeatMode === 2 ? 'All Queue' : 'This Song') : 'Off'}\` | Autoplay: \`${queue.autoplay ? 'On' : 'Off'}\``;
 }
 
-
 module.exports = {
 	changeConfig,
 	channelType,
+	customTemplate,
 	deleteCommands,
 	deployCommands,
 	makeRequest,

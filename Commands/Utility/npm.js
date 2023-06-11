@@ -1,6 +1,8 @@
 const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 const moment = require('moment');
 
+const { customTemplate } = require('../../utils');
+
 module.exports = {
 	aliases: [],
 
@@ -12,7 +14,7 @@ module.exports = {
 		.addStringOption(option =>
 			option.setName('query')
 				.setDescription('The search term for the npm package.')
-				.setRequired(true)
+				.setRequired(true),
 		),
 
 	example: '/npm discord.js',
@@ -28,8 +30,8 @@ module.exports = {
 			const version = body.versions[body['dist-tags'].latest];
 			let deps = version.dependencies ? Object.keys(version.dependencies) : null;
 			let maintainers = body.maintainers.map(user => user.name);
-			let github = version.repository.url;
-			let gitshort = github.slice(23, -4);
+			const github = version.repository.url;
+			const gitshort = github.slice(23, -4);
 			if (maintainers.length > 10) {
 				const len = maintainers.length - 10;
 				maintainers = maintainers.slice(0, 10);
@@ -41,11 +43,7 @@ module.exports = {
 				deps.push(`...${len} more.`);
 			}
 
-			function customTemplate(duration) {
-				return duration.asSeconds() >= 86400 ? "w [weeks], d [days]" : "h [hrs], m [mins], s [secs]";
-			}
-
-			let updated = moment.duration(Date.now() - new Date(body.time[body['dist-tags'].latest]).getTime());
+			const updated = moment.duration(Date.now() - new Date(body.time[body['dist-tags'].latest]).getTime());
 			const formattedDuration = moment.utc(updated.asMilliseconds()).format(customTemplate(updated));
 
 			const embed = new EmbedBuilder()
@@ -65,7 +63,8 @@ module.exports = {
 				embeds: [embed],
 				ephemeral: false,
 			});
-		} catch (error) {
+		}
+		catch (error) {
 			console.error(error);
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | Could not find any results.`,

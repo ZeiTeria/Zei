@@ -12,7 +12,7 @@ module.exports = {
 		.addStringOption(option =>
 			option.setName('query')
 				.setDescription('The anime title to search for.')
-				.setRequired(true)
+				.setRequired(true),
 		),
 
 	example: '/mal Slime',
@@ -31,7 +31,7 @@ module.exports = {
 					.addFields({
 						name: 'Title',
 						value: `**English Title:** ${data.englishTitle}
-                    **Japanese Title:** ${data.japaneseTitle}`
+                    **Japanese Title:** ${data.japaneseTitle}`,
 					})
 					.addFields({
 						name: 'Information',
@@ -40,15 +40,15 @@ module.exports = {
                     **Aired:** ${data.aired}
                     **Rating:** ${data.rating}
                     **Genres:** ${data.genres}
-                    **Status:** ${data.status}`
+                    **Status:** ${data.status}`,
 					})
 					.addFields({
 						name: 'Score',
 						value: `**Score:** ${data.score}
                     **Score Stats:** ${data.scoreStats}
                     **Rank:** ${data.ranked}
-                    **Popularity:** ${data.popularity}`
-					})
+                    **Popularity:** ${data.popularity}`,
+					});
 
 				interaction.reply({
 					embeds: [embed],
