@@ -1,6 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
 
-
 module.exports = {
 	aliases: ['s'],
 

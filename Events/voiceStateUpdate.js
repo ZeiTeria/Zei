@@ -23,7 +23,7 @@ module.exports = {
         //Join
         else if (!oldState.channel && newState.channel) {
             const embed = new EmbedBuilder()
-			    .setColor(newState.client.color.red)
+			    .setColor(newState.client.color.green)
 			    .setAuthor({ name: `${newState.member.user.tag}`, iconURL: `${newState.member.user.displayAvatarURL()}`})
 			    .setTitle(`${newState.client.emotes.create} | Joined Voice Channel`)
 			    .setDescription(`<@${newState.member.user.id}> **Join** <#${newState.channel.id}>`)

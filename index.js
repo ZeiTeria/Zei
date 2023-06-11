@@ -2,6 +2,7 @@
 const { Client, Collection, GatewayIntentBits } = require('discord.js');
 const fs = require('node:fs');
 const path = require('node:path');
+const express = require('express');
 const { status } = require('./utils');
 require('dotenv').config();
 
@@ -12,7 +13,7 @@ const { SoundCloudPlugin } = require('@distube/soundcloud');
 const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 //Config
-const { color, channelId, emoji } = require('./config.json');
+const { color, clientId, channelId, emoji, port } = require('./config.json');
 
 //Client
 const client = new Client({ 
@@ -41,15 +42,7 @@ client.commands = new Collection();
 client.cooldowns = new Collection();
 client.emotes = emoji;
 client.color = color;
-
-//CMD
-process.openStdin().addListener("data", res => {
-    let text = res.toString().trim();
-    if (text !== "") {
-        let splitInput = text.split(/ +/g);
-        client.channels.cache.get(channelId).send(splitInput.join(" "));
-    }
-});
+const app = express();
 
 //Events
 const eventsPath = path.join(__dirname, 'Events');
@@ -65,6 +58,15 @@ for (const file of eventFiles) {
 		client.on(event.name, (...args) => event.execute(...args));
 	};
 };
+
+	//CMD
+	process.openStdin().addListener("data", res => {
+    	let text = res.toString().trim();
+    	if (text !== "") {
+    	    let splitInput = text.split(/ +/g);
+    	    client.channels.cache.get(channelId).send(splitInput.join(" "));
+    	}
+	});
 
 //Commands
 const foldersPath = path.join(__dirname, 'Commands');
@@ -159,6 +161,10 @@ for (const folder of commandFolders) {
     		};
 		client.commands.get('play').execute(interaction);
   		});
+
+//Oath
+
+
 
 //Login
 client.login(process.env.TOKEN).catch(error => {
