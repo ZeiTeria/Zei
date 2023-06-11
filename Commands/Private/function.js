@@ -1,4 +1,4 @@
-const { SlashCommandBuilder } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
 const { searchFunction } = require('../../utils')
 
 module.exports = {
@@ -16,24 +16,58 @@ module.exports = {
 				.setName('name')
 				.setDescription('Function Name')
 				.setRequired(true)
+				.setAutocomplete(true)
 		),
 
 	example: '/name changeConfig',
 
 	usage: ['/cid [name]'],
 
+	async autocomplete(interaction) {
+		const focusedOption = interaction.options.getFocused(true);
+		let choices;
+
+		if (focusedOption.name === 'name') {
+			choices = [
+				'changeConfig',
+				'channelType',
+				'deleteCommands',
+				'deployCommands',
+				'makeRequest',
+				'runEvent',
+				'searchFunction',
+				'status',
+			];
+		}
+
+		const filtered = choices.filter(choice => choice.startsWith(focusedOption.value));
+		await interaction.respond(
+			filtered.map(choice => ({ name: choice, value: choice })),
+		);
+	},
+
 	async execute(interaction) {
 		const functionName = interaction.options.getString('name');
 
 		const filesUsingFunction = searchFunction(functionName);
 
-		console.log(`Files using the function "${functionName}":`);
+		const embed = new EmbedBuilder()
+			.setTitle(`Functions`)
+			.setDescription(`Display a list of commands that use ${functionName}.`)
+			.setColor(interaction.client.color.yellow)
+			.setTimestamp();
+
+
+		const fields = [];
 		for (const file of filesUsingFunction) {
-			console.log(file);
+			if (file === 'Commands\\Private\\function.js') continue;
+			fields.push(`${file}`);
 		}
 
+		embed.addFields({ name: 'Location:', value: fields.map(field => `• ${field}`).join('\n') });
+
 		await interaction.reply({
-			content: `${interaction.client.emotes.success} | Done!`,
+			embeds: [embed],
 			ephemeral: true,
 		});
 	},
