@@ -1,6 +1,6 @@
 const { Events, EmbedBuilder } = require('discord.js');
 
-const { guildId, modLog } = require('../config.json');
+const { guildId, modLog } = require('../../config.json');
 const { channelType } = require('../utils');
 
 module.exports = {

@@ -9,7 +9,7 @@ module.exports = {
 	cooldown: 0,
 
 	data: new SlashCommandBuilder()
-		.setName('function')
+		.setName('sf')
 		.setDescription('Search Specific Function.')
 		.addStringOption(option =>
 			option
@@ -19,9 +19,9 @@ module.exports = {
 				.setAutocomplete(true),
 		),
 
-	example: '/name changeConfig',
+	example: '/sf changeConfig',
 
-	usage: ['/cid [name]'],
+	usage: ['/sf [name]'],
 
 	async autocomplete(interaction) {
 		const focusedOption = interaction.options.getFocused(true);

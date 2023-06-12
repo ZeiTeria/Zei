@@ -1,8 +1,8 @@
 const { SlashCommandBuilder } = require('discord.js');
 require('dotenv').config();
 const { deployCommands } = require('../../utils');
-const { botLog } = require('../../config.json');
-const { version } = require('../../package.json');
+const { botLog } = require('../../../config.json');
+const { version } = require('../../../package.json');
 
 module.exports = {
 	aliases: [],

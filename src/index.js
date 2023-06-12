@@ -12,7 +12,7 @@ const { SoundCloudPlugin } = require('@distube/soundcloud');
 const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 // Config
-const { color, channelId, emoji } = require('./config.json');
+const { color, channelId, emoji } = require('../config.json');
 
 // Client
 const client = new Client({

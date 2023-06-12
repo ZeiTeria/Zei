@@ -15,6 +15,8 @@ module.exports = {
 
 	usage: ['/nsfw'],
 
+	isTest: true,
+
 	async execute(interaction) {
 		if (!interaction.channel.nsfw) {
 			await interaction.reply({

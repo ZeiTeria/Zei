@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-const { clientId } = require('./config.json');
+const { clientId } = require('../config.json');
 // const { guildId, channelId, userId } = require('./config.json');
 
 /**
@@ -158,6 +158,11 @@ function deployCommands() {
 			const command = require(filePath);
 
 			if ('data' in command && 'execute' in command) {
+				if (command.isTest) {
+					console.log(`Skipping ${command.data.name} commands`);
+					continue;
+				}
+
 				commands.push(command.data.toJSON());
 
 				if (command.aliases) {
@@ -241,7 +246,7 @@ async function runEvent(eventName) {
  * @param {string} functionName
 */
 
-function searchFunction(functionName, folderPath = './Commands', visitedDirs = []) {
+function searchFunction(functionName, folderPath = path.join(__dirname, './Commands'), visitedDirs = []) {
 	const files = fs.readdirSync(folderPath);
 	const filesUsingFunction = [];
 

@@ -1,18 +1,18 @@
 const { Events, EmbedBuilder } = require('discord.js');
 
-const { guildId, modLog } = require('../config.json');
+const { guildId, modLog } = require('../../config.json');
 const { channelType } = require('../utils');
+
 module.exports = {
-	name: Events.ChannelCreate,
+	name: Events.ChannelDelete,
 
 	execute(channel) {
 		if (channel.guildId !== guildId) return;
 
 		const embed = new EmbedBuilder()
-			.setColor(channel.client.color.green)
+			.setColor(channel.client.color.red)
 			.setAuthor({ name: `${channel.guild.name}`, iconURL: `${channel.guild.iconURL()}` })
-			.setTitle(`${channel.client.emotes.create} | Channel Created`)
-			.setDescription(`<#${channel.id}>`)
+			.setTitle(`${channel.client.emotes.delete} | Channel Deleted`)
 			.addFields({ name: '**Name:**', value: `${channel.name}`, inline: true })
 			.addFields({ name: '**Type:**', value: `${channelType(channel.type)}`, inline: true })
 			.addFields({ name: '**Category:**', value: `${channel.parent.name}`, inline: true })

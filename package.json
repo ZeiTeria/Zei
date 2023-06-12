@@ -1,12 +1,13 @@
 {
 	"name": "world",
-	"version": "2.1.5",
+	"version": "2.2.0",
 	"description": "Bot For Individual Usage",
 	"main": "index.js",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
-		"start": "node --no-warnings index.js",
-		"start:dev": "nodemon index.js"
+		"start": "node --no-warnings ./src/index.js",
+		"start:dev": "nodemon ./src/index.js",
+		"start:webdev": "nodemon ./src/web/index.js"
 	},
 	"keywords": [
 		"Bot",
@@ -26,10 +27,16 @@
 		"discord.js": "^14.11.0",
 		"distube": "^4.0.4",
 		"dotenv": "^16.0.3",
+		"ejs": "^3.1.9",
+		"express": "^4.18.2",
+		"express-session": "^1.17.3",
 		"libsodium-wrappers": "^0.7.11",
 		"lyrics-finder": "^21.7.0",
 		"mal-scraper": "^2.12.1",
 		"moment": "^2.29.4",
+		"mongoose": "^7.2.3",
+		"passport": "^0.6.0",
+		"passport-discord": "^0.1.4",
 		"qrcode": "^1.5.3",
 		"tmp": "^0.2.1",
 		"urban": "^0.3.4"

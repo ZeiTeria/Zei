@@ -1,6 +1,6 @@
 const { Events, EmbedBuilder } = require('discord.js');
 
-const { guildId, spamLog } = require('../config.json');
+const { guildId, spamLog } = require('../../config.json');
 
 module.exports = {
 	name: Events.VoiceStateUpdate,
