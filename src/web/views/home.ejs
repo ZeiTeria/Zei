@@ -1,34 +1,20 @@
 <%- include('./partials/header') -%>
 
-<nav class="navbar" role="navigation" aria-label="main navigation">
-    <div id="navbarBasicExample" class="navbar-menu">
-        <div class="navbar-start">
-            <a class="navbar-item">
-                Home
-            </a>
-
-            <a class="navbar-item">
-                Documentation
-            </a>
-        </div>
-	</div>
-</nav>
-
-    <div class="hero-body is-responsive">
-      <div class="container has-text-centered">
-        <h1 class="title">Welcome to My Website</h1>
-        <p class="subtitle">Login with Discord to get started</p>
-        <div class="buttons is-centered">
-          <form action="/auth">
-            <button class="button is-primary is-large is-responsive" type="submit">
-				<span class="icon">
-					<img class="is-centered" src="/image/discord_transparant.png">
-				  </span>
-				  <span>Login</span>
-            </button>
-          </form>
-        </div>
+  <div class="hero-body is-responsive">
+    <div class="container has-text-centered">
+      <h1 class="title">Welcome to My Website</h1>
+      <p class="subtitle">Login with Discord to get started</p>
+      <div class="buttons is-centered">
+        <form action="/auth">
+          <button class="button is-primary is-large is-responsive" type="submit">
+            <span class="icon">
+              <img class="white-image" src="/image/discord.png">
+            </span>
+            <span>Login</span>
+          </button>
+        </form>
       </div>
     </div>
+  </div>
 
-<%- include('./partials/footer') -%>
+  <%- include('./partials/footer') -%>

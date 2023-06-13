@@ -36,6 +36,7 @@ passport.use(new Strategy({
 				discordId: profile.id,
 				username: profile.username,
 				guilds: profile.guilds,
+				avatar: profile.avatar,
 			});
 			const savedUser = await newUser.save();
 			done(null, savedUser);

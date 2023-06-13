@@ -5,8 +5,11 @@
 			<div class="navbar-item">
 				<div class="buttons">
 					<form action="/auth/logout">
-						<button class="button is-primary" type="submit">
-							<img src="/image/discord.png"> Logout
+						<button class="button is-primary is-responsive" type="submit">
+							<span class="icon">
+								<img src="<%= avatarURL %>">
+							  </span>
+							  <span>Logout</span>
 						</button>
 					</form>
 				</div>
@@ -14,5 +17,9 @@
 		</div>
 	</div>
 </nav>
+
+<% guilds.forEach(guild => { %>
+	<%- include('./partials/guild', { guild: guild }) -%>
+  <% }) %>
 
 <%- include('./partials/footer') -%>

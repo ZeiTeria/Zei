@@ -1,3 +1,17 @@
-.hero {
-    height: 100vh;
-}
+html, body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .content {
+    flex: 1 0 auto;
+  }
+
+  .footer {
+    flex-shrink: 0;
+  }
+
+  .white-image {
+    filter: brightness(0) invert(1);
+  }
