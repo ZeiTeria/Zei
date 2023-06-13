@@ -33,6 +33,31 @@ module.exports = {
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');
 		const reason = interaction.options.getString('reason') ?? 'No reason provided';
+		const targetUser = await interaction.guild.members.fetch(target.id);
+		const targetUserRolePosition = targetUser.roles.highest.position;
+		const requestUserRolePosition = interaction.member.roles.highest.position;
+		const botRolePosition = interaction.guild.members.me.roles.highest.position;
+
+		if (!targetUser) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | User doesn't exist in this server!`,
+				ephemeral: true,
+			});
+		}
+
+		if (targetUserRolePosition >= requestUserRolePosition || targetUser.permissions.has(PermissionFlagsBits.Administrator)) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | You can't kick that user!`,
+				ephemeral: true,
+			});
+		}
+
+		if (targetUserRolePosition >= botRolePosition) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | I can't kick that user!`,
+				ephemeral: true,
+			});
+		}
 
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
@@ -47,15 +72,8 @@ module.exports = {
 		const row = new ActionRowBuilder()
 			.addComponents(cancel, confirm);
 
-		const kick = new EmbedBuilder()
-			.setColor(interaction.client.color.red)
-			.setTitle('Kick')
-			.setDescription(`Kicking **${target.username}**`)
-			.addFields({ name: 'Reason', value: `**${reason}**` })
-			.setTimestamp();
-
 		const response = await interaction.reply({
-			content: `Are you sure you want to kick ${target.username} for reason: **${reason}**?`,
+			content: `Are you sure you want to kick <@${target.id}>\nReason: **${reason}**?`,
 			components: [row],
 			ephemeral: true,
 		});
@@ -63,32 +81,47 @@ module.exports = {
 		const collectorFilter = i => i.user.id === interaction.user.id;
 
 		try {
-			const confirmation = await response.awaitMessageComponent({ filter: collectorFilter, time: 60000 });
+			const confirmation = await response.awaitMessageComponent({
+				filter: collectorFilter,
+				time: 30000,
+			});
 
 			if (confirmation.customId === 'confirm') {
+				const embed = new EmbedBuilder()
+					.setColor(interaction.client.color.red)
+					.setTitle(`Kick <@${target.id}>`)
+					.addFields({ name: 'Reason', value: `**${reason}**` })
+					.setTimestamp();
+
 				await interaction.guild.members.kick(target);
-				await interaction.client.channels.cache.get(modLog).send({ embeds: [kick] });
+				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],
-					ephemeral: false,
 				});
 			}
 			else if (confirmation.customId === 'cancel') {
 				await confirmation.update({
 					content: `${interaction.client.emotes.error} | Action cancelled`,
 					components: [],
-					ephemeral: false,
 				});
 			}
 
 		}
-		catch (e) {
-			await interaction.editReply({
-				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
-				components: [],
-				ephemeral: true,
-			});
+		catch (error) {
+			if (error.code === 'INTERACTION_COLLECTOR_TIME' || error.code === 'InteractionCollectorError') {
+				await interaction.editReply({
+					content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
+					components: [],
+				});
+			}
+			else {
+				console.error(error);
+				await interaction.editReply({
+					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+					components: [],
+				});
+			}
 		}
 	},
 };

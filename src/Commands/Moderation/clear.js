@@ -1,7 +1,7 @@
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-	aliases: ['purge'],
+	aliases: [],
 
 	category: 'Moderation',
 
@@ -9,14 +9,14 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('prune')
-		.setDescription('Prune up to 99 messages!')
+		.setDescription('Clear up to 100 messages!')
 		.addIntegerOption(option =>
 			option
 				.setName('amount')
-				.setDescription('Number of messages to prune')
+				.setDescription('Amount of messages to clear')
 				.setRequired(true)
 				.setMinValue(1)
-				.setMaxValue(99),
+				.setMaxValue(100),
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 		.setDMPermission(false),
@@ -50,37 +50,48 @@ module.exports = {
 		const collectorFilter = i => i.user.id === interaction.user.id;
 
 		try {
-			const confirmation = await response.awaitMessageComponent({ filter: collectorFilter, time: 60000 });
+			const confirmation = await response.awaitMessageComponent({
+				filter: collectorFilter,
+				time: 30000,
+			});
 
 			if (confirmation.customId === 'confirm') {
-				await interaction.channel.bulkDelete(amount, true).catch(error => {
-					console.error(error);
-					confirmation.update({
-						content: 'There was an error trying to prune messages in this channel!',
-						ephemeral: true,
+				await interaction.channel.bulkDelete(amount, true)
+					.then(clearedMessages => {
+						confirmation.update({
+							content: `${interaction.client.emotes.success} | Done! Successfully clear **${clearedMessages}** messages.`,
+							components: [],
+						});
+					})
+					.catch(error => {
+						console.error(error);
+						confirmation.update({
+							content: `${interaction.client.emotes.error} | There was an error trying to clear messages in this channel!`,
+							components: [],
+						});
 					});
-				});
-				await confirmation.update({
-					content: `${interaction.client.emotes.success} | Done! Successfully pruned **${amount}** messages.`,
-					components: [],
-					ephemeral: false,
-				});
 			}
 			else if (confirmation.customId === 'cancel') {
 				await confirmation.update({
 					content: `${interaction.client.emotes.error} | Action cancelled`,
 					components: [],
-					ephemeral: false,
 				});
 			}
-
 		}
-		catch (e) {
-			await interaction.editReply({
-				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
-				components: [],
-				ephemeral: true,
-			});
+		catch (error) {
+			if (error.code === 'INTERACTION_COLLECTOR_TIME' || error.code === 'InteractionCollectorError') {
+				await interaction.editReply({
+					content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
+					components: [],
+				});
+			}
+			else {
+				console.error(error);
+				await interaction.editReply({
+					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+					components: [],
+				});
+			}
 		}
 	},
 };

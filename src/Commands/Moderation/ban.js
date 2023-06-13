@@ -33,6 +33,31 @@ module.exports = {
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');
 		const reason = interaction.options.getString('reason') ?? 'No reason provided';
+		const targetUser = await interaction.guild.members.fetch(target.id);
+		const targetUserRolePosition = targetUser.roles.highest.position;
+		const requestUserRolePosition = interaction.member.roles.highest.position;
+		const botRolePosition = interaction.guild.members.me.roles.highest.position;
+
+		if (!targetUser) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | User doesn't exist in this server!`,
+				ephemeral: true,
+			});
+		}
+
+		if (targetUserRolePosition >= requestUserRolePosition || targetUser.permissions.has(PermissionFlagsBits.Administrator)) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | You can't ban that user!`,
+				ephemeral: true,
+			});
+		}
+
+		if (targetUserRolePosition >= botRolePosition) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | I can't ban that user!`,
+				ephemeral: true,
+			});
+		}
 
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
@@ -47,14 +72,6 @@ module.exports = {
 		const row = new ActionRowBuilder()
 			.addComponents(cancel, confirm);
 
-		const ban = new EmbedBuilder()
-			.setColor(interaction.client.color.red)
-			.setTitle('Ban')
-			.setDescription(`Banning **${target.username}**`)
-			.addFields({ name: 'Reason', value: `**${reason}**` })
-			.setTimestamp();
-
-
 		const response = await interaction.reply({
 			content: `Are you sure you want to ban ${target.username} for reason: **${reason}**?`,
 			components: [row],
@@ -66,33 +83,44 @@ module.exports = {
 		try {
 			const confirmation = await response.awaitMessageComponent({
 				filter: collectorFilter,
-				time: 60000,
+				time: 30000,
 			});
 
 			if (confirmation.customId === 'confirm') {
+				const embed = new EmbedBuilder()
+					.setColor(interaction.client.color.red)
+					.setTitle(`Ban <@${target.id}>`)
+					.addFields({ name: 'Reason', value: `**${reason}**` })
+					.setTimestamp();
+
 				await interaction.guild.members.ban(target);
-				await interaction.client.channels.cache.get(modLog).send({ embeds: [ban] });
+				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],
-					ephemeral: false,
 				});
 			}
 			else if (confirmation.customId === 'cancel') {
 				await confirmation.update({
 					content: `${interaction.client.emotes.error} | Action cancelled`,
 					components: [],
-					ephemeral: false,
 				});
 			}
-
 		}
-		catch (e) {
-			await interaction.editReply({
-				content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
-				components: [],
-				ephemeral: true,
-			});
+		catch (error) {
+			if (error.code === 'INTERACTION_COLLECTOR_TIME' || error.code === 'InteractionCollectorError') {
+				await interaction.editReply({
+					content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
+					components: [],
+				});
+			}
+			else {
+				console.error(error);
+				await interaction.editReply({
+					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+					components: [],
+				});
+			}
 		}
 	},
 };
