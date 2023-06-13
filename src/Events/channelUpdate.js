@@ -17,13 +17,13 @@ module.exports = {
 				name: '**From:**',
 				value: `**Name:** ${oldChannel.name}
 				**Type:** ${channelType(oldChannel.type)}
-				**Category:** ${oldChannel.parent.name}`,
+				**Category:** ${oldChannel?.parent?.name ?? '-' }`,
 			})
 			.addFields({
 				name: '**To:**',
 				value: `**Name:** ${newChannel.name}
 				**Type:** ${channelType(newChannel.type)}
-				**Category:** ${newChannel.parent.name}
+				**Category:** ${newChannel?.parent?.name ?? '-' }
 				**Position:** ${newChannel.position + 1}`,
 			})
 			.setFooter({ text: `ID: ${newChannel.id}` })

@@ -16,7 +16,7 @@ module.exports = {
 				return;
 			}
 
-			if (command.category === 'Private' && interaction.user.id !== userId) {
+			if ((command.category === 'Private' || command.isPrivate) && interaction.user.id !== userId) {
 				return interaction.reply({
 					content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
 					ephemeral: true,

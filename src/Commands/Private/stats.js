@@ -11,6 +11,8 @@ module.exports = {
 
 	usage: ['/stats'],
 
+	isPrivate: true,
+
 	// isShard: true,
 
 	async execute(interaction) {

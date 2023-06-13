@@ -23,6 +23,8 @@ module.exports = {
 
 	usage: ['/sf [name]'],
 
+	isPrivate: true,
+
 	async autocomplete(interaction) {
 		const focusedOption = interaction.options.getFocused(true);
 		let choices;

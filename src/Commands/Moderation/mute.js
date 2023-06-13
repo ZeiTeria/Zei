@@ -116,7 +116,8 @@ module.exports = {
 			if (confirmation.customId === 'confirm') {
 				const embed = new EmbedBuilder()
 					.setColor(interaction.client.color.red)
-					.setTitle(`Mute <@${target.id}>`)
+					.setAuthor({ name: target.tag, iconURL: target.displayAvatarURL() })
+					.setTitle('Muted')
 					.addFields({ name: 'Duration:', value: `**${dur}**` })
 					.addFields({ name: 'Reason:', value: `**${reason}**` })
 					.setTimestamp();

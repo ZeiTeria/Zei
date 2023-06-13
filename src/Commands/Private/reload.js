@@ -21,6 +21,8 @@ module.exports = {
 
 	usage: ['/reload [command name]'],
 
+	isPrivate: true,
+
 	async execute(interaction) {
 		const commandName = interaction.options.getString('name', true).toLowerCase();
 		const command = interaction.client.commands.get(commandName);

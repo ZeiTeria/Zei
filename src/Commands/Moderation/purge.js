@@ -13,7 +13,7 @@ module.exports = {
 		.addIntegerOption(option =>
 			option
 				.setName('amount')
-				.setDescription('Amount of messages to clear')
+				.setDescription('Amount of messages to purge')
 				.setRequired(true)
 				.setMinValue(1)
 				.setMaxValue(100),
@@ -27,17 +27,17 @@ module.exports = {
 		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 		.setDMPermission(false),
 
-	example: '/prune 10',
+	example: '/purge 10 Done',
 
-	usage: ['/prune [amount]', '/purge [amount]'],
+	usage: ['/purge [amount] [word'],
 
 	async execute(interaction) {
 		const amount = interaction.options.getInteger('amount');
-		const word = interaction.options.getInteger('word');
+		const word = interaction.options.getString('word');
 
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
-			.setLabel('Confirm Prune')
+			.setLabel('Confirm Purge')
 			.setStyle(ButtonStyle.Danger);
 
 		const cancel = new ButtonBuilder()
@@ -49,7 +49,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
-			content: `Are you sure you want to purge **${amount}** messages`,
+			content: `Are you sure you want to purge messages that contain the word "${word}"?\nThis will affect up to **${amount}** messages.`,
 			components: [row],
 			ephemeral: true,
 		});

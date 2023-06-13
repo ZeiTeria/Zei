@@ -89,7 +89,8 @@ module.exports = {
 			if (confirmation.customId === 'confirm') {
 				const embed = new EmbedBuilder()
 					.setColor(interaction.client.color.red)
-					.setTitle(`Kick <@${target.id}>`)
+					.setAuthor({ name: target.tag, iconURL: target.displayAvatarURL() })
+					.setTitle('Kicked')
 					.addFields({ name: 'Reason', value: `**${reason}**` })
 					.setTimestamp();
 

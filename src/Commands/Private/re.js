@@ -23,6 +23,8 @@ module.exports = {
 
 	usage: ['/re [name]'],
 
+	isPrivate: true,
+
 	async execute(interaction) {
 		const eventName = interaction.options.getString('name');
 

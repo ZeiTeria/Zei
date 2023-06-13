@@ -22,6 +22,8 @@ module.exports = {
 
 	usage: ['/delete [command id]'],
 
+	isPrivate: true,
+
 	async execute(interaction) {
 		const command = interaction.options.getString('id');
 

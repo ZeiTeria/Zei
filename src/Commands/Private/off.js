@@ -13,6 +13,8 @@ module.exports = {
 
 	usage: ['/off'],
 
+	isPrivate: true,
+
 	async execute(interaction) {
 
 		await interaction.reply({

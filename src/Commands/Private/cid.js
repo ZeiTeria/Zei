@@ -23,6 +23,8 @@ module.exports = {
 
 	usage: ['/cid [channel]'],
 
+	isPrivate: true,
+
 	async execute(interaction) {
 		const channel = interaction.options.getChannel('channel').id;
 

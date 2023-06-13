@@ -17,6 +17,8 @@ module.exports = {
 
 	usage: ['/restart'],
 
+	isPrivate: true,
+
 	async execute(interaction) {
 
 		await interaction.reply({

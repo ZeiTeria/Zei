@@ -89,7 +89,8 @@ module.exports = {
 			if (confirmation.customId === 'confirm') {
 				const embed = new EmbedBuilder()
 					.setColor(interaction.client.color.red)
-					.setTitle(`Ban <@${target.id}>`)
+					.setAuthor({ name: target.tag, iconURL: target.displayAvatarURL() })
+					.setTitle('Banned')
 					.addFields({ name: 'Reason', value: `**${reason}**` })
 					.setTimestamp();
 

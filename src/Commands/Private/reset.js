@@ -14,6 +14,8 @@ module.exports = {
 
 	usage: ['/reset'],
 
+	isPrivate: true,
+
 	async execute(interaction) {
 		deployCommands();
 

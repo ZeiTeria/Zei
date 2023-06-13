@@ -21,16 +21,16 @@ module.exports = {
 		.setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages)
 		.setDMPermission(false),
 
-	example: '/prune 10',
+	example: '/clear 10',
 
-	usage: ['/prune [amount]', '/purge [amount]'],
+	usage: ['/clear [amount]'],
 
 	async execute(interaction) {
 		const amount = interaction.options.getInteger('amount');
 
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
-			.setLabel('Confirm Prune')
+			.setLabel('Confirm Clear')
 			.setStyle(ButtonStyle.Danger);
 
 		const cancel = new ButtonBuilder()
@@ -59,7 +59,7 @@ module.exports = {
 				await interaction.channel.bulkDelete(amount, true)
 					.then(clearedMessages => {
 						confirmation.update({
-							content: `${interaction.client.emotes.success} | Done! Successfully clear **${clearedMessages}** messages.`,
+							content: `${interaction.client.emotes.success} | Done! Successfully clear **${clearedMessages.size}** messages.`,
 							components: [],
 						});
 					})
