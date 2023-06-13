@@ -8,7 +8,7 @@ module.exports = {
 	cooldown: 10,
 
 	data: new SlashCommandBuilder()
-		.setName('prune')
+		.setName('purge')
 		.setDescription('Clear up to 100 messages that contain specific words!')
 		.addIntegerOption(option =>
 			option

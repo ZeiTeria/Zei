@@ -8,7 +8,7 @@ module.exports = {
 	cooldown: 10,
 
 	data: new SlashCommandBuilder()
-		.setName('prune')
+		.setName('clear')
 		.setDescription('Clear up to 100 messages!')
 		.addIntegerOption(option =>
 			option
