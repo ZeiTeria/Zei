@@ -7,6 +7,21 @@ const { clientId } = require('../config.json');
 // const { guildId, channelId, userId } = require('./config.json');
 
 /**
+ * @param {}
+ */
+
+function applyText(canvas, text) {
+	const context = canvas.getContext('2d');
+	let fontSize = 70;
+
+	do {
+		context.font = `${fontSize -= 10}px sans-serif`;
+	} while (context.measureText(text).width > canvas.width - 300);
+
+	return context.font;
+}
+
+/**
  * @param {string} channel
  * @param {number} id
 */
@@ -280,6 +295,7 @@ function status(queue) {
 }
 
 module.exports = {
+	applyText,
 	changeConfig,
 	channelType,
 	customTemplate,
