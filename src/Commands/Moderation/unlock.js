@@ -71,32 +71,37 @@ module.exports = {
 					.addFields({ name: 'Reason', value: `**${reason}**` })
 					.setTimestamp();
 
-				if (channel.type === ChannelType.GuildText) {
-					await channel.permissionOverwrites.edit(channel.guild.roles.everyone, {
-						SendMessages: null,
+				if (channel.type === ChannelType.GuildCategory) {
+					const channels = channel.guild.channels.cache.filter(c => {
+						return c && c.parentId === channel.id;
 					});
-				}
-				else if (channel.type === ChannelType.GuildVoice) {
-					await channel.permissionOverwrites.edit(channel.guild.roles.everyone, {
-						Connect: null,
-					});
-				}
-				else if (channel.type === ChannelType.GuildCategory) {
-					const channels = channel.guild.channels.cache.filter(c =>
-						c.type === ChannelType.GuildText || c.type === ChannelType.GuildVoice,
-					);
+
 					await Promise.all(channels.map(async (c) => {
-						if (c.type === ChannelType.GuildText) {
-							await c.permissionOverwrites.edit(c.guild.roles.everyone, {
-								SendMessages: null,
-							});
-						}
-						else if (c.type === ChannelType.GuildVoice) {
-							await c.permissionOverwrites.edit(c.guild.roles.everyone, {
-								Connect: null,
-							});
-						}
+						await c.permissionOverwrites.edit(c.guild.roles.everyone, {
+							AttachFiles: null,
+							Connect: null,
+							SendMessages: null,
+							SendMessagesInThreads: null,
+							SendTTSMessages: null,
+							SendVoiceMessages: null,
+							Stream: null,
+							UseApplicationCommands: null,
+							UseSoundboard: null,
+						});
 					}));
+				}
+				else {
+					await channel.permissionOverwrites.edit(channel.guild.roles.everyone, {
+						AttachFiles: null,
+						Connect: null,
+						SendMessages: null,
+						SendMessagesInThreads: null,
+						SendTTSMessages: null,
+						SendVoiceMessages: null,
+						Stream: null,
+						UseApplicationCommands: null,
+						UseSoundboard: null,
+					});
 				}
 
 				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });

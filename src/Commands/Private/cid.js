@@ -17,7 +17,8 @@ module.exports = {
 				.setDescription('Change Channel Id To Selected Channel')
 				.addChannelTypes(ChannelType.GuildText)
 				.setRequired(true),
-		),
+		)
+		.setDMPermission(false),
 
 	example: '/cid Rules',
 

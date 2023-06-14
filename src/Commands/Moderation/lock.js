@@ -71,33 +71,37 @@ module.exports = {
 					.addFields({ name: 'Reason', value: `**${reason}**` })
 					.setTimestamp();
 
-				if (channel.type === ChannelType.GuildText) {
-					await channel.permissionOverwrites.edit(channel.guild.roles.everyone, {
-						SendMessages: false,
-					});
-				}
-				else if (channel.type === ChannelType.GuildVoice) {
-					await channel.permissionOverwrites.edit(channel.guild.roles.everyone, {
-						Connect: false,
-					});
-				}
-				else if (channel.type === ChannelType.GuildCategory) {
+				if (channel.type === ChannelType.GuildCategory) {
 					const channels = channel.guild.channels.cache.filter(c => {
-						(c.type === ChannelType.GuildText || c.type === ChannelType.GuildVoice) && c.parent.id === channel.id;
+						return c && c.parentId === channel.id;
 					});
 
 					await Promise.all(channels.map(async (c) => {
-						if (c.type === ChannelType.GuildText) {
-							await c.permissionOverwrites.edit(c.guild.roles.everyone, {
-								SendMessages: false,
-							});
-						}
-						else if (c.type === ChannelType.GuildVoice) {
-							await c.permissionOverwrites.edit(c.guild.roles.everyone, {
-								Connect: false,
-							});
-						}
+						await c.permissionOverwrites.edit(c.guild.roles.everyone, {
+							AttachFiles: false,
+							Connect: false,
+							SendMessages: false,
+							SendMessagesInThreads: false,
+							SendTTSMessages: false,
+							SendVoiceMessages: false,
+							Stream: false,
+							UseApplicationCommands: false,
+							UseSoundboard: false,
+						});
 					}));
+				}
+				else {
+					await channel.permissionOverwrites.edit(channel.guild.roles.everyone, {
+						AttachFiles: false,
+						Connect: false,
+						SendMessages: false,
+						SendMessagesInThreads: false,
+						SendTTSMessages: false,
+						SendVoiceMessages: false,
+						Stream: false,
+						UseApplicationCommands: false,
+						UseSoundboard: false,
+					});
 				}
 
 				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
