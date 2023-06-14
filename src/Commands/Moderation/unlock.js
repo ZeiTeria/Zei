@@ -120,7 +120,7 @@ module.exports = {
 		catch (error) {
 			if (error.code === 'INTERACTION_COLLECTOR_TIME' || error.code === 'InteractionCollectorError') {
 				await interaction.editReply({
-					content: `${interaction.client.emotes.error} | Confirmation not received within 1 minute, cancelling`,
+					content: `${interaction.client.emotes.error} | Confirmation not received within 30 seconds, cancelling`,
 					components: [],
 				});
 			}
