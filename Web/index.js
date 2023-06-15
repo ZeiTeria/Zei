@@ -4,12 +4,11 @@ const session = require('express-session');
 const passport = require('passport');
 const path = require('path');
 
-const { port } = require('../../config.json');
+const { port } = require('../config.json');
 const authRoute = require('./routes/auth');
 const dashboardRoute = require('./routes/dashboard');
 
 require('dotenv').config();
-require('./database/database');
 require('./stategies/discord');
 
 // App

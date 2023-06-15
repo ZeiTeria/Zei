@@ -1,8 +1,8 @@
 const passport = require('passport');
 const { Strategy } = require('passport-discord');
 
-const discordUser = require('../database/models/discordUser');
-const { clientId, clientRedirect } = require('../../../config.json');
+const discordUser = require('../models/discordUser');
+const { clientId, clientRedirect } = require('../../config.json');
 
 passport.serializeUser((user, done) => {
 	done(null, user.id);

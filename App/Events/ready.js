@@ -16,7 +16,33 @@ module.exports = {
 			dbName: 'database',
 			useNewUrlParser: true,
 			useUnifiedTopology: true,
+			family: 4,
+		})
+			.then(() => {
+				console.log('[SUCCESS]'.green + ' MongoDB connected.');
+			})
+			.catch((error) => {
+				console.error('[ERROR]'.red + ' MongoDB failed to connect:', error);
+			});
+
+		mongoose.connection.on('disconnected', () => {
+			console.log('[DC]'.red + ' MongoDB');
+
+			mongoose.connect(`mongodb+srv://ZTeria:${process.env.MONGO}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority` || '', {
+				keepAlive: true,
+				dbName: 'database',
+				useNewUrlParser: true,
+				useUnifiedTopology: true,
+				family: 4,
+			})
+				.then(() => {
+					console.log('[SUCCESS]'.green + ' MongoDB reconnected');
+				})
+				.catch((error) => {
+					console.error('[ERROR]'.red + ' MongoDB failded to reconnect:', error);
+				});
 		});
+
 
 		const activities = [
 			'Developer: ZTeria',
@@ -32,9 +58,6 @@ module.exports = {
 		}), 15000);
 
 		console.log('[ONLINE]'.green + ` ${client.user.tag} is online in ${client.guilds.cache.size} servers! `);
-		if (mongoose.connect) {
-			console.log('[SUCCESS]'.green + ' MongoDB connected.');
-		}
 
 		// Send Ready To BotLog
 		client.channels.cache.get(botLog).send(`${client.user.username} **${version}** is online`);
