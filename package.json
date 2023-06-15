@@ -6,8 +6,10 @@
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"lint": "npx eslint",
-		"start": "node --no-warnings ./App/index.js",
-		"start:dev": "nodemon ./App/index.js",
+		"start": "node --no-warnings index.js",
+		"start:app": "node --no-warnings ./App/index.js",
+		"start:web": "node --no-warnings ./Web/index.js",
+		"start:appdev": "nodemon ./App/index.js",
 		"start:webdev": "nodemon ./Web/index.js"
 	},
 	"keywords": [
