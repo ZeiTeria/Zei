@@ -76,6 +76,9 @@ module.exports = {
 		for (const file of commandFiles) {
 			const filePath = path.join(commandsPath, file);
 			const command = require(filePath);
+			if (command.isTest) {
+				continue;
+			}
 			commands.push({
 				category: command.category,
 				description: command.data.description,
