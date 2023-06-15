@@ -8,7 +8,9 @@ module.exports = {
 		'ecmaVersion': 'latest',
 		'sourceType': 'module',
 	},
-	plugins: ['sort-destructure-keys'],
+	plugins: [
+		'sort-destructure-keys',
+	],
 	'rules': {
 		'arrow-spacing': [
 			'warn',

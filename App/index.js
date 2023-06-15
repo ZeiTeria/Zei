@@ -1,7 +1,5 @@
 // Normal
 const { Client, Collection, GatewayIntentBits, Partials } = require('discord.js');
-const fs = require('fs');
-const path = require('path');
 const logs = require('discord-logs');
 require('dotenv').config();
 
@@ -13,8 +11,12 @@ const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 // Config
 const { channelId, color, emoji } = require('../config.json');
-const { changeConfig, deployCommands, status } = require('./utils');
+
+const { deployCommands, status } = require('./Handler/commands');
+const { changeConfig } = require('./Handler/config');
 const { handleLogs } = require('./Handler/logs');
+const { loadEvents } = require('./Handler/events');
+const { loadCommands } = require('./Handler/commands');
 
 // Client
 const client = new Client({
@@ -43,25 +45,6 @@ client.color = color;
 logs(client, {
 });
 
-// Events
-const eventsPath = path.join(__dirname, 'Events');
-const eventFiles = fs.readdirSync(eventsPath).filter(file => file.endsWith('.js'));
-
-for (const file of eventFiles) {
-	if (file === 'channelUpdate.js') {
-		continue;
-	}
-	const filePath = path.join(eventsPath, file);
-	const event = require(filePath);
-
-	if (event.once) {
-		client.once(event.name, (...args) => event.execute(...args));
-	}
-	else {
-		client.on(event.name, (...args) => event.execute(...args));
-	}
-}
-
 // CMD
 process.openStdin().addListener('data', res => {
 	const text = res.toString().trim();
@@ -70,27 +53,6 @@ process.openStdin().addListener('data', res => {
 		client.channels.cache.get(channelId).send(splitInput.join(' '));
 	}
 });
-
-// Commands
-const foldersPath = path.join(__dirname, 'Commands');
-const commandFolders = fs.readdirSync(foldersPath);
-
-for (const folder of commandFolders) {
-	const commandsPath = path.join(foldersPath, folder);
-	const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
-
-	for (const file of commandFiles) {
-		const filePath = path.join(commandsPath, file);
-		const command = require(filePath);
-
-		if ('data' in command && 'execute' in command) {
-			client.commands.set(command.data.name, command);
-		}
-		else {
-			console.log('[WARNING]'.red + ` The command at ${filePath} is missing a required 'data' or 'execute' property.`);
-		}
-	}
-}
 
 // Music
 client.distube
@@ -172,6 +134,8 @@ client.distube
 client.login(process.env.TOKEN)
 	.then(() => {
 		handleLogs(client);
+		loadEvents(client);
+		loadCommands(client);
 		deployCommands();
 		changeConfig('channelId', '1108324004604944395');
 	})

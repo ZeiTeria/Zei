@@ -1,31 +1,10 @@
 const { REST, Routes } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
-require('dotenv').config();
 require('colors');
 
-const { clientId } = require('../config.json');
+const { clientId } = require('../../config.json');
 // const { guildId, userId } = require('./config.json');
-
-/**
- * @param {string} channel
- * @param {number} id
-*/
-
-async function changeConfig(channel, id) {
-	const configContent = fs.readFileSync('./config.json', 'utf-8');
-	const config = JSON.parse(configContent);
-
-	config[channel] = id;
-
-	const updatedConfigContent = JSON.stringify(config, null, 2);
-
-	fs.writeFileSync('./config.json', updatedConfigContent);
-}
-
-/**
- * @param {number} channel
-*/
 
 function channelType(channel) {
 	let channelName;
@@ -87,14 +66,10 @@ function channelType(channel) {
 	return channelName;
 }
 
-/**
- * @param {number} commandId
-*/
-
 function deleteCommands(commandId) {
 	const rest = new REST().setToken(process.env.TOKEN);
 	const commands = [];
-	const foldersPath = path.join(__dirname, './Commands');
+	const foldersPath = path.join(__dirname, '../Commands');
 	const commandFolders = fs.readdirSync(foldersPath);
 
 	for (const folder of commandFolders) {
@@ -138,7 +113,7 @@ function deleteCommands(commandId) {
 function deployCommands() {
 	const rest = new REST().setToken(process.env.TOKEN);
 	const commands = [];
-	const foldersPath = path.join(__dirname, './Commands');
+	const foldersPath = path.join(__dirname, '../Commands');
 	const commandFolders = fs.readdirSync(foldersPath);
 
 	// Push Public Commands
@@ -198,9 +173,28 @@ function deployCommands() {
 	})();
 }
 
-/**
- * @param {url} url
- */
+function loadCommands(client) {
+	const foldersPath = path.join(__dirname, '../Commands');
+	const commandFolders = fs.readdirSync(foldersPath);
+
+	for (const folder of commandFolders) {
+		const commandsPath = path.join(foldersPath, folder);
+		const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
+
+		for (const file of commandFiles) {
+			const filePath = path.join(commandsPath, file);
+			const command = require(filePath);
+
+			if ('data' in command && 'execute' in command) {
+				client.commands.set(command.data.name, command);
+			}
+			else {
+				console.log('[WARNING]'.red + ` The command at ${filePath} is missing a required 'data' or 'execute' property.`);
+			}
+			continue;
+		}
+	}
+}
 
 async function makeRequest(url) {
 	try {
@@ -216,30 +210,11 @@ async function makeRequest(url) {
 	}
 }
 
-/**
- * @param {string} eventName
- */
-
-async function runEvent(eventName) {
-	const eventsPath = path.join(__dirname, './Events');
-	const eventFiles = fs.readdirSync(eventsPath).filter(file => file.endsWith('.js'));
-
-	for (const file of eventFiles) {
-		const filePath = path.join(eventsPath, file);
-		const event = require(filePath);
-
-		if (event.name.toLowerCase() === eventName.toLowerCase()) {
-			event.execute();
-			return true;
-		}
-	}
+function status(queue) {
+	return `Volume: \`${queue.volume}%\` | Filter: \`${queue.filters.names.join(', ') || 'Off'}\` | Loop: \`${queue.repeatMode ? (queue.repeatMode === 2 ? 'All Queue' : 'This Song') : 'Off'}\` | Autoplay: \`${queue.autoplay ? 'On' : 'Off'}\``;
 }
 
-/**
- * @param {string} functionName
-*/
-
-function searchFunction(functionName, folderPath = path.join(__dirname, './Commands'), visitedDirs = []) {
+function searchFunction(functionName, folderPath = path.join(__dirname, '../Commands'), visitedDirs = []) {
 	const files = fs.readdirSync(folderPath);
 	const filesUsingFunction = [];
 
@@ -264,21 +239,12 @@ function searchFunction(functionName, folderPath = path.join(__dirname, './Comma
 	return filesUsingFunction;
 }
 
-/**
- * @param {type} queue
-*/
-
-function status(queue) {
-	return `Volume: \`${queue.volume}%\` | Filter: \`${queue.filters.names.join(', ') || 'Off'}\` | Loop: \`${queue.repeatMode ? (queue.repeatMode === 2 ? 'All Queue' : 'This Song') : 'Off'}\` | Autoplay: \`${queue.autoplay ? 'On' : 'Off'}\``;
-}
-
 module.exports = {
-	changeConfig,
 	channelType,
 	deleteCommands,
 	deployCommands,
+	loadCommands,
 	makeRequest,
-	runEvent,
-	searchFunction,
 	status,
+	searchFunction,
 };

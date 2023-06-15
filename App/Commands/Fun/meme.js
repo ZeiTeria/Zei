@@ -1,5 +1,5 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
-const { makeRequest } = require('../../utils');
+const { makeRequest } = require('../../Handler/commands');
 
 module.exports = {
 	aliases: [],

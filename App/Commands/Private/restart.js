@@ -1,6 +1,6 @@
 const { SlashCommandBuilder } = require('discord.js');
 require('dotenv').config();
-const { deployCommands } = require('../../utils');
+const { deployCommands } = require('../../Handler/commands');
 const { botLog } = require('../../../config.json');
 const { version } = require('../../../package.json');
 

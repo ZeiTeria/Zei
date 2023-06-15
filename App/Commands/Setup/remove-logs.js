@@ -14,9 +14,7 @@ module.exports = {
 		.setDMPermission(false)
 		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
 
-	example: '/remove-logs logs',
-
-	usage: ['/remove-logs [channel]'],
+	usage: ['/remove-logs'],
 
 	async execute(interaction) {
 		const { client, guildId } = interaction;

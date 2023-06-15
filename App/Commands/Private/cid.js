@@ -1,5 +1,5 @@
 const { ChannelType, SlashCommandBuilder } = require('discord.js');
-const { changeConfig } = require('../../utils');
+const { changeConfig } = require('../../Handler/config');
 
 module.exports = {
 	aliases: [],

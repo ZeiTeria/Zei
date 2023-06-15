@@ -611,4 +611,6 @@ function handleLogs(client) {
 	});
 }
 
-module.exports = { handleLogs };
+module.exports = {
+	handleLogs,
+};
