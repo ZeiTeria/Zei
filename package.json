@@ -48,7 +48,8 @@
 		"qrcode": "^1.5.3",
 		"tmp": "^0.2.1",
 		"undici": "^5.22.1",
-		"urban": "^0.3.4"
+		"urban": "^0.3.4",
+		"weather-js": "^2.0.0"
 	},
 	"devDependencies": {
 		"eslint": "^8.40.0",
