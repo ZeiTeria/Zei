@@ -213,10 +213,6 @@ async function makeRequest(url) {
 	}
 }
 
-function status(queue) {
-	return `Volume: \`${queue.volume}%\` | Filter: \`${queue.filters.names.join(', ') || 'Off'}\` | Loop: \`${queue.repeatMode ? (queue.repeatMode === 2 ? 'All Queue' : 'This Song') : 'Off'}\` | Autoplay: \`${queue.autoplay ? 'On' : 'Off'}\``;
-}
-
 function searchFunction(functionName, folderPath = path.join(__dirname, '../Commands'), visitedDirs = []) {
 	const files = fs.readdirSync(folderPath);
 	const filesUsingFunction = [];
@@ -248,6 +244,5 @@ module.exports = {
 	deployCommands,
 	loadCommands,
 	makeRequest,
-	status,
 	searchFunction,
 };

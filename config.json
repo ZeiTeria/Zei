@@ -5,19 +5,18 @@
   "botLog": "581795391255740426",
   "color": {
     "black": "#000000",
-    "blue": "#0000ff",
+    "blue": "#347cd4",
     "brown": "#a52a2a",
     "beige": "f5f5dc",
     "grey": "#808080",
     "green": "#90ee90",
     "yellow": "#ffff00",
     "orange": "#ffa500",
-    "red": "#ff0000",
+    "red": "#fb440c",
     "purple": "#800080",
     "pink": "#ffc0cb",
     "gold": "#ffd700",
     "silver": "#c0c0c0",
-    "skyBlue": "#87ceeb",
     "white": "#ffffff"
   },
   "emoji": {
