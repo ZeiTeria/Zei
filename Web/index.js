@@ -25,7 +25,7 @@ function isAuthorized(req, res, next) {
 }
 
 app.use(session({
-	secret: 'SDGHWYANYHGWEDNSADUWHASDJWADW',
+	secret: '-',
 	cookie: {
 		maxAge: 60000 * 60 * 24,
 	},
