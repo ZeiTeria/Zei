@@ -1,6 +1,6 @@
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
-const { modLog } = require('../../../config.json');
+const ms = require('ms');
 
 module.exports = {
 	aliases: [],
@@ -10,33 +10,42 @@ module.exports = {
 	cooldown: 10,
 
 	data: new SlashCommandBuilder()
-		.setName('unmute')
-		.setDescription('Unmute a member.')
+		.setName('mute')
+		.setDescription('Mute a member.')
 		.addUserOption(option =>
 			option
 				.setName('target')
-				.setDescription('The member to unmute')
+				.setDescription('The member to mute')
+				.setRequired(true),
+		)
+		.addStringOption(option =>
+			option
+				.setName('duration')
+				.setDescription('Mute duration')
 				.setRequired(true),
 		)
 		.addStringOption(option =>
 			option
 				.setName('reason')
-				.setDescription('The reason for unmuting'),
+				.setDescription('The reason for muting'),
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.MuteMembers)
 		.setDMPermission(false),
 
-	example: '/unmute @World Test',
+	example: '/mute @World 1 Minute Test',
 
-	usage: ['/unmute [target] (reason)'],
+	usage: ['/mute [target] [duration] (reason)'],
 
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');
 		const reason = interaction.options.getString('reason') ?? 'No reason provided';
+		const duration = interaction.options.getString('duration');
 		const targetUser = await interaction.guild.members.fetch(target.id);
 		const targetUserRolePosition = targetUser.roles.highest.position;
 		const requestUserRolePosition = interaction.member.roles.highest.position;
 		const botRolePosition = interaction.guild.members.me.roles.highest.position;
+		const msDuration = ms(duration);
+		const { default: prettyMs } = await import('pretty-ms');
 
 		if (!targetUser) {
 			return interaction.reply({
@@ -47,28 +56,37 @@ module.exports = {
 
 		if (target.bot) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | I can't unmute a bot!`,
+				content: `${interaction.client.emotes.error} | I can't mute a bot!`,
+				ephemeral: true,
+			});
+		}
+
+		if (isNaN(msDuration)) {
+			return interaction.reply({
+				content: `${interaction.client.emotes.error} | Mute duration can't be less than 5 seconds or more than 28 days!`,
 				ephemeral: true,
 			});
 		}
 
 		if (targetUserRolePosition >= requestUserRolePosition || targetUser.permissions.has(PermissionFlagsBits.Administrator)) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | You can't unmute that user!`,
+				content: `${interaction.client.emotes.error} | You can't mute that user!`,
 				ephemeral: true,
 			});
 		}
 
 		if (targetUserRolePosition >= botRolePosition) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | I can't unmute that user!`,
+				content: `${interaction.client.emotes.error} | I can't mute that user!`,
 				ephemeral: true,
 			});
 		}
 
+		const dur = prettyMs(msDuration, { verbose: true });
+
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
-			.setLabel('Confirm Unmute')
+			.setLabel('Confirm Mute')
 			.setStyle(ButtonStyle.Danger);
 
 		const cancel = new ButtonBuilder()
@@ -80,7 +98,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
-			content: `Are you sure you want to unmute <@${target.id}>\nReason: **${reason}**`,
+			content: `Are you sure you want to mute ${target}\nDuration: **${dur}**\nReason: **${reason}**`,
 			components: [row],
 			ephemeral: true,
 		});
@@ -94,15 +112,7 @@ module.exports = {
 			});
 
 			if (confirmation.customId === 'confirm') {
-				const embed = new EmbedBuilder()
-					.setColor(interaction.client.color.green)
-					.setAuthor({ name: target.tag, iconURL: target.displayAvatarURL() })
-					.setTitle('Unmuted')
-					.addFields({ name: 'Reason', value: `**${reason}**` })
-					.setTimestamp();
-
-				await targetUser.timeout(null, reason);
-				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
+				await targetUser.timeout(msDuration, reason);
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],
@@ -114,6 +124,7 @@ module.exports = {
 					components: [],
 				});
 			}
+
 		}
 		catch (error) {
 			if (error.code === 'INTERACTION_COLLECTOR_TIME' || error.code === 'InteractionCollectorError') {

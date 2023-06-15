@@ -8,6 +8,7 @@ module.exports = {
 		'ecmaVersion': 'latest',
 		'sourceType': 'module',
 	},
+	plugins: ['sort-destructure-keys'],
 	'rules': {
 		'arrow-spacing': [
 			'warn',
@@ -42,6 +43,7 @@ module.exports = {
 		'indent': [
 			'error',
 			'tab',
+			{ 'SwitchCase': 1 },
 		],
 		'keyword-spacing': 'error',
 		'linebreak-style': [
@@ -123,6 +125,8 @@ module.exports = {
 				'memberSyntaxSortOrder': ['none', 'all', 'multiple', 'single'],
 			},
 		],
+		'sort-destructure-keys/sort-destructure-keys': 'error',
+		'sort-vars': 'error',
 		'yoda': 'error',
 	},
 };

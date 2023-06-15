@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, ChannelType } = require('discord.js');
+const { ChannelType, SlashCommandBuilder } = require('discord.js');
 const { changeConfig } = require('../../utils');
 
 module.exports = {

@@ -1,6 +1,4 @@
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-
-const { modLog } = require('../../../config.json');
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: [],
@@ -30,8 +28,6 @@ module.exports = {
 
 	usage: ['/unlock [channel] (reason)'],
 
-	isPrivate: true,
-
 	async execute(interaction) {
 		const channel = interaction.options.getChannel('channel');
 		const reason = interaction.options.getString('reason') ?? 'No reason provided';
@@ -50,7 +46,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
-			content: `Are you sure you want to unlock <#${channel.id}>\nReason: **${reason}**`,
+			content: `Are you sure you want to unlock ${channel}\nReason: **${reason}**`,
 			components: [row],
 			ephemeral: true,
 		});
@@ -64,13 +60,6 @@ module.exports = {
 			});
 
 			if (confirmation.customId === 'confirm') {
-				const embed = new EmbedBuilder()
-					.setColor(interaction.client.color.green)
-					.setTitle('Unlock a channel')
-					.setDescription(`<#${channel.id}>`)
-					.addFields({ name: 'Reason', value: `**${reason}**` })
-					.setTimestamp();
-
 				if (channel.type === ChannelType.GuildCategory) {
 					const channels = channel.guild.channels.cache.filter(c => {
 						return c && c.parentId === channel.id;
@@ -104,7 +93,6 @@ module.exports = {
 					});
 				}
 
-				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],

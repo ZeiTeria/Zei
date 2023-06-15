@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder, PermissionFlagsBits } = require('discord.js');
+const { EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
 const { userId } = require('../../../config.json');
@@ -35,6 +35,7 @@ module.exports = {
 				'Moderation',
 				'Music',
 				'Private',
+				'Setup',
 				'Utility',
 			];
 		}
@@ -54,7 +55,7 @@ module.exports = {
 				ephemeral: true,
 			});
 		}
-		else if (folder === 'Moderation' && (!interaction.member.permissions.has(PermissionFlagsBits.Administrator))) {
+		else if ((folder === 'Moderation' || folder === 'Setup') && (!interaction.member.permissions.has(PermissionFlagsBits.Administrator))) {
 			return interaction.reply({
 				content: `${interaction.client.emotes.error} | This command can only be used by admin.`,
 				ephemeral: true,

@@ -1,6 +1,4 @@
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-
-const { modLog } = require('../../../config.json');
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: [],
@@ -10,29 +8,29 @@ module.exports = {
 	cooldown: 10,
 
 	data: new SlashCommandBuilder()
-		.setName('setnick')
-		.setDescription('Change nickname.')
-		.addStringOption(option =>
-			option
-				.setName('nickname')
-				.setDescription('The new nickname / default')
-				.setRequired(true),
-		)
+		.setName('unmute')
+		.setDescription('Unmute a member.')
 		.addUserOption(option =>
 			option
 				.setName('target')
-				.setDescription('The member whose nickname will be changed'),
+				.setDescription('The member to unmute')
+				.setRequired(true),
 		)
-		.setDefaultMemberPermissions(PermissionFlagsBits.ManageNicknames)
+		.addStringOption(option =>
+			option
+				.setName('reason')
+				.setDescription('The reason for unmuting'),
+		)
+		.setDefaultMemberPermissions(PermissionFlagsBits.MuteMembers)
 		.setDMPermission(false),
 
-	example: '/setnick @World [/]World',
+	example: '/unmute @World Test',
 
-	usage: ['/setnick (target) [nickname]'],
+	usage: ['/unmute [target] (reason)'],
 
 	async execute(interaction) {
-		const target = interaction.options.getUser('target') || interaction.user;
-		const nickname = interaction.options.getString('nickname');
+		const target = interaction.options.getUser('target');
+		const reason = interaction.options.getString('reason') ?? 'No reason provided';
 		const targetUser = await interaction.guild.members.fetch(target.id);
 		const targetUserRolePosition = targetUser.roles.highest.position;
 		const requestUserRolePosition = interaction.member.roles.highest.position;
@@ -47,28 +45,28 @@ module.exports = {
 
 		if (target.bot) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | I can't change bot nickname!`,
+				content: `${interaction.client.emotes.error} | I can't unmute a bot!`,
 				ephemeral: true,
 			});
 		}
 
 		if (targetUserRolePosition >= requestUserRolePosition || targetUser.permissions.has(PermissionFlagsBits.Administrator)) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | You can't change that user nickname!`,
+				content: `${interaction.client.emotes.error} | You can't unmute that user!`,
 				ephemeral: true,
 			});
 		}
 
 		if (targetUserRolePosition >= botRolePosition) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | I can't change that user nickname!`,
+				content: `${interaction.client.emotes.error} | I can't unmute that user!`,
 				ephemeral: true,
 			});
 		}
 
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
-			.setLabel('Confirm Change Nickname')
+			.setLabel('Confirm Unmute')
 			.setStyle(ButtonStyle.Danger);
 
 		const cancel = new ButtonBuilder()
@@ -80,7 +78,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
-			content: `Are you sure you want to change nickname <@${target.id}>\nTo: **${nickname}**`,
+			content: `Are you sure you want to unmute ${target}\nReason: **${reason}**`,
 			components: [row],
 			ephemeral: true,
 		});
@@ -94,22 +92,7 @@ module.exports = {
 			});
 
 			if (confirmation.customId === 'confirm') {
-				const embed = new EmbedBuilder()
-					.setColor(interaction.client.color.blue)
-					.setAuthor({ name: target.tag, iconURL: target.displayAvatarURL() })
-					.setTitle('Change Nickname')
-					.addFields({ name: 'From:', value: `**${targetUser.guild.nickname ?? target.username}**` })
-					.addFields({ name: 'To:', value: `**${nickname}**` })
-					.setTimestamp();
-
-				if (nickname.toLowerCase() === 'default') {
-					await targetUser.setNickname(null);
-				}
-				else {
-					await targetUser.setNickname(nickname);
-				}
-
-				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
+				await targetUser.timeout(null, reason);
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],
@@ -121,7 +104,6 @@ module.exports = {
 					components: [],
 				});
 			}
-
 		}
 		catch (error) {
 			if (error.code === 'INTERACTION_COLLECTOR_TIME' || error.code === 'InteractionCollectorError') {

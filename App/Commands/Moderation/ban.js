@@ -1,6 +1,4 @@
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-
-const { modLog } = require('../../../config.json');
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: [],
@@ -73,7 +71,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
-			content: `Are you sure you want to ban ${target.username} for reason: **${reason}**?`,
+			content: `Are you sure you want to ban ${target}\nReason: **${reason}**?`,
 			components: [row],
 			ephemeral: true,
 		});
@@ -87,15 +85,7 @@ module.exports = {
 			});
 
 			if (confirmation.customId === 'confirm') {
-				const embed = new EmbedBuilder()
-					.setColor(interaction.client.color.red)
-					.setAuthor({ name: target.tag, iconURL: target.displayAvatarURL() })
-					.setTitle('Banned')
-					.addFields({ name: 'Reason', value: `**${reason}**` })
-					.setTimestamp();
-
 				await interaction.guild.members.ban(target);
-				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],

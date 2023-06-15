@@ -1,8 +1,4 @@
-const { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-
-const ms = require('ms');
-
-const { modLog } = require('../../../config.json');
+const { ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
 	aliases: [],
@@ -12,42 +8,33 @@ module.exports = {
 	cooldown: 10,
 
 	data: new SlashCommandBuilder()
-		.setName('mute')
-		.setDescription('Mute a member.')
+		.setName('setnick')
+		.setDescription('Change nickname.')
+		.addStringOption(option =>
+			option
+				.setName('nickname')
+				.setDescription('The new nickname / default')
+				.setRequired(true),
+		)
 		.addUserOption(option =>
 			option
 				.setName('target')
-				.setDescription('The member to mute')
-				.setRequired(true),
+				.setDescription('The member whose nickname will be changed'),
 		)
-		.addStringOption(option =>
-			option
-				.setName('duration')
-				.setDescription('Mute duration')
-				.setRequired(true),
-		)
-		.addStringOption(option =>
-			option
-				.setName('reason')
-				.setDescription('The reason for muting'),
-		)
-		.setDefaultMemberPermissions(PermissionFlagsBits.MuteMembers)
+		.setDefaultMemberPermissions(PermissionFlagsBits.ManageNicknames)
 		.setDMPermission(false),
 
-	example: '/mute @World 1 Minute Test',
+	example: '/setnick @World [/]World',
 
-	usage: ['/mute [target] [duration] (reason)'],
+	usage: ['/setnick (target) [nickname]'],
 
 	async execute(interaction) {
-		const target = interaction.options.getUser('target');
-		const reason = interaction.options.getString('reason') ?? 'No reason provided';
-		const duration = interaction.options.getString('duration');
+		const target = interaction.options.getUser('target') || interaction.user;
+		const nickname = interaction.options.getString('nickname');
 		const targetUser = await interaction.guild.members.fetch(target.id);
 		const targetUserRolePosition = targetUser.roles.highest.position;
 		const requestUserRolePosition = interaction.member.roles.highest.position;
 		const botRolePosition = interaction.guild.members.me.roles.highest.position;
-		const msDuration = ms(duration);
-		const { default: prettyMs } = await import('pretty-ms');
 
 		if (!targetUser) {
 			return interaction.reply({
@@ -58,37 +45,28 @@ module.exports = {
 
 		if (target.bot) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | I can't mute a bot!`,
-				ephemeral: true,
-			});
-		}
-
-		if (isNaN(msDuration)) {
-			return interaction.reply({
-				content: `${interaction.client.emotes.error} | Mute duration can't be less than 5 seconds or more than 28 days!`,
+				content: `${interaction.client.emotes.error} | I can't change bot nickname!`,
 				ephemeral: true,
 			});
 		}
 
 		if (targetUserRolePosition >= requestUserRolePosition || targetUser.permissions.has(PermissionFlagsBits.Administrator)) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | You can't mute that user!`,
+				content: `${interaction.client.emotes.error} | You can't change that user nickname!`,
 				ephemeral: true,
 			});
 		}
 
 		if (targetUserRolePosition >= botRolePosition) {
 			return interaction.reply({
-				content: `${interaction.client.emotes.error} | I can't mute that user!`,
+				content: `${interaction.client.emotes.error} | I can't change that user nickname!`,
 				ephemeral: true,
 			});
 		}
 
-		const dur = prettyMs(msDuration, { verbose: true });
-
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
-			.setLabel('Confirm Mute')
+			.setLabel('Confirm Change Nickname')
 			.setStyle(ButtonStyle.Danger);
 
 		const cancel = new ButtonBuilder()
@@ -100,7 +78,7 @@ module.exports = {
 			.addComponents(cancel, confirm);
 
 		const response = await interaction.reply({
-			content: `Are you sure you want to mute <@${target.id}>\nDuration: **${dur}**\nReason: **${reason}**`,
+			content: `Are you sure you want to change nickname ${target}\nTo: **${nickname}**`,
 			components: [row],
 			ephemeral: true,
 		});
@@ -114,16 +92,13 @@ module.exports = {
 			});
 
 			if (confirmation.customId === 'confirm') {
-				const embed = new EmbedBuilder()
-					.setColor(interaction.client.color.red)
-					.setAuthor({ name: target.tag, iconURL: target.displayAvatarURL() })
-					.setTitle('Muted')
-					.addFields({ name: 'Duration:', value: `**${dur}**` })
-					.addFields({ name: 'Reason:', value: `**${reason}**` })
-					.setTimestamp();
+				if (nickname.toLowerCase() === 'default') {
+					await targetUser.setNickname(null);
+				}
+				else {
+					await targetUser.setNickname(nickname);
+				}
 
-				await targetUser.timeout(msDuration, reason);
-				await interaction.client.channels.cache.get(modLog).send({ embeds: [embed] });
 				await confirmation.update({
 					content: `${interaction.client.emotes.success} | Done!`,
 					components: [],

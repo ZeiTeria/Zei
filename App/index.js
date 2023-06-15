@@ -1,8 +1,8 @@
 // Normal
-const { Client, Collection, GatewayIntentBits } = require('discord.js');
+const { Client, Collection, GatewayIntentBits, Partials } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
-const { status } = require('./utils');
+const logs = require('discord-logs');
 require('dotenv').config();
 
 // Music
@@ -12,16 +12,14 @@ const { SoundCloudPlugin } = require('@distube/soundcloud');
 const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 // Config
-const { color, channelId, emoji } = require('../config.json');
+const { channelId, color, emoji } = require('../config.json');
+const { changeConfig, deployCommands, status } = require('./utils');
+const { handleLogs } = require('./Handler/logs');
 
 // Client
 const client = new Client({
-	intents: [
-		GatewayIntentBits.Guilds,
-		GatewayIntentBits.GuildMessages,
-		GatewayIntentBits.GuildVoiceStates,
-		GatewayIntentBits.MessageContent,
-	],
+	intents: [Object.keys(GatewayIntentBits)],
+	partials: [Object.keys(Partials)],
 });
 client.distube = new DisTube(client, {
 	emitNewSongOnly: true,
@@ -41,6 +39,9 @@ client.commands = new Collection();
 client.cooldowns = new Collection();
 client.emotes = emoji;
 client.color = color;
+
+logs(client, {
+});
 
 // Events
 const eventsPath = path.join(__dirname, 'Events');
@@ -86,7 +87,7 @@ for (const folder of commandFolders) {
 			client.commands.set(command.data.name, command);
 		}
 		else {
-			console.log(`[WARNING] The command at ${filePath} is missing a required 'data' or 'execute' property.`);
+			console.log('[WARNING]'.red + ` The command at ${filePath} is missing a required 'data' or 'execute' property.`);
 		}
 	}
 }
@@ -109,13 +110,13 @@ client.distube
 		);
 	})
 	.on('error', (channel, e) => {
-		console.log(`error\nChannel: ${channel}\nError: ${e}`);
+		console.log('[ERROR]'.red + `\nChannel: ${channel}\nError: ${e}`);
 		if (channel) channel.send(`${client.emotes.error} | An error encountered: ${e.toString().slice(0, 1974)}`);
 		else console.error(e);
 	})
 	.on('empty', queue => {
 		const voiceChannel = queue.voiceChannel;
-		console.log(`empty\nChannel: ${voiceChannel.name}`);
+		console.log('[EMPTY]'.red + `\nChannel: ${voiceChannel.name}`);
 		if (voiceChannel && voiceChannel.guild.me.voice.channel === voiceChannel) {
 			voiceChannel.send('Voice channel is empty! Leaving the channel...');
 		}
@@ -124,7 +125,7 @@ client.distube
 		}
 	})
 	.on('searchNoResult', (interaction, query) => {
-		console.log(`searchNoResult\nQuery: ${query}`);
+		console.log('[SEARCH NO RESULT]'.red + `\nQuery: ${query}`);
 		interaction.reply({
 			content: `${client.emotes.error} | No result found for \`${query}\`!`,
 			ephemeral: true,
@@ -168,6 +169,12 @@ client.distube
 	});
 
 // Login
-client.login(process.env.TOKEN).catch(error => {
-	console.error('Error occurred while logging in:', error);
-});
+client.login(process.env.TOKEN)
+	.then(() => {
+		handleLogs(client);
+		deployCommands();
+		changeConfig('channelId', '1108324004604944395');
+	})
+	.catch(error => {
+		console.error('Error occurred while logging in:', error);
+	});
