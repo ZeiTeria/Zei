@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 const { EmbedBuilder } = require('discord.js');
-const { channelType } = require('../utils');
+const { channelType } = require('./commands');
 const { is_zero } = require('libsodium-wrappers');
 
 function handleLogs(client) {

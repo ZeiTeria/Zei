@@ -18,10 +18,6 @@ module.exports = {
 			useUnifiedTopology: true,
 		});
 
-		if (mongoose.connect) {
-			console.log('[SUCCESS]'.green + ' MongoDB connected.');
-		}
-
 		const activities = [
 			'Developer: ZTeria',
 			'Beta Test Bot',
@@ -35,8 +31,12 @@ module.exports = {
 			}],
 		}), 15000);
 
-		// Send Ready To BotLog
 		console.log('[ONLINE]'.green + ` ${client.user.tag} is online in ${client.guilds.cache.size} servers! `);
+		if (mongoose.connect) {
+			console.log('[SUCCESS]'.green + ' MongoDB connected.');
+		}
+
+		// Send Ready To BotLog
 		client.channels.cache.get(botLog).send(`${client.user.username} **${version}** is online`);
 	},
 };

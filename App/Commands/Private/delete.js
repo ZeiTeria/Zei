@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { deleteCommands } = require('../../Handler/commands');
+const { deleteCommands } = require('../../Handlers/commands');
 
 module.exports = {
 	aliases: [],

@@ -12,11 +12,11 @@ const { YtDlpPlugin } = require('@distube/yt-dlp');
 // Config
 const { channelId, color, emoji } = require('../config.json');
 
-const { deployCommands, status } = require('./Handler/commands');
-const { changeConfig } = require('./Handler/config');
-const { handleLogs } = require('./Handler/logs');
-const { loadEvents } = require('./Handler/events');
-const { loadCommands } = require('./Handler/commands');
+const { deployCommands, status } = require('./Handlers/commands');
+const { changeConfig } = require('./Handlers/config');
+const { handleLogs } = require('./Handlers/logs');
+const { loadEvents } = require('./Handlers/events');
+const { loadCommands } = require('./Handlers/commands');
 
 // Client
 const client = new Client({
