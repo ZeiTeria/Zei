@@ -1,4 +1,7 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
+const cpuStat = require('cpu-stat');
+
+const { formatBytes } = require('../../Handlers/commands');
 
 module.exports = {
 	aliases: [],
@@ -22,6 +25,11 @@ module.exports = {
 				.setName('server')
 				.setDescription('Info about the server'),
 		)
+		.addSubcommand(subcommand =>
+			subcommand
+				.setName('bot')
+				.setDescription('Info about me'),
+		)
 		.setDMPermission(false),
 
 	example: '/info user @World',
@@ -30,40 +38,24 @@ module.exports = {
 
 	async execute(interaction) {
 		if (interaction.options.getSubcommand() === 'user') {
-			const user = interaction.options.getUser('target');
-
-			if (user) {
-				const embed = new EmbedBuilder()
-					.setTitle(`${user.username} Information`)
-					.setColor(interaction.client.color.skyBlue)
-					.setThumbnail(user.displayAvatarURL())
-					.addFields({ name: 'Tag', value: user.tag, inline: true })
-					.addFields({ name: 'Id', value: user.id, inline: true })
-					.setFooter({ text: `Created at: ${user.createdAt}` });
-				await interaction.reply({
-					embeds: [embed],
-					ephemeral: false,
-				});
-			}
-			else {
-				const embed = new EmbedBuilder()
-					.setTitle(`${interaction.user.username} Information`)
-					.setColor(interaction.client.color.skyBlue)
-					.setThumbnail(interaction.user.displayAvatarURL())
-					.addFields({ name: 'Tag', value: interaction.user.tag, inline: true })
-					.addFields({ name: 'Id', value: interaction.user.id, inline: true })
-					.setFooter({ text: `Created at: ${interaction.user.createdAt}` });
-				await interaction.reply({
-					embeds: [embed],
-					ephemeral: false,
-				});
-			}
+			const user = interaction.options.getUser('target') || interaction.user;
+			const embed = new EmbedBuilder()
+				.setTitle(`${user.username} Information`)
+				.setColor(interaction.client.color.blue)
+				.setThumbnail(user.displayAvatarURL())
+				.addFields({ name: 'Tag', value: user.tag, inline: true })
+				.addFields({ name: 'Id', value: user.id, inline: true })
+				.setFooter({ text: `Created at: ${user.createdAt}` });
+			await interaction.reply({
+				embeds: [embed],
+				ephemeral: false,
+			});
 		}
 		else if (interaction.options.getSubcommand() === 'server') {
 			const embed = new EmbedBuilder()
 				.setTitle(`${interaction.guild.name} Information`)
 				.setDescription(`${interaction.guild.description}`)
-				.setColor(interaction.client.color.skyBlue)
+				.setColor(interaction.client.color.blue)
 				.setThumbnail(interaction.guild.iconURL())
 				.addFields({ name: 'Owner', value: `<@${interaction.guild.ownerId}>`, inline: true })
 				.addFields({ name: 'Guild Id', value: `${interaction.guild.id}`, inline: true })
@@ -76,6 +68,55 @@ module.exports = {
 				embeds: [embed],
 				ephemeral: false,
 			});
+		}
+		else if (interaction.options.getSubcommand() === 'bot') {
+			// const { default: prettyMs } = await import('pretty-ms');
+			import('pretty-ms')
+				.then((module) => {
+					const prettyMilliseconds = module.default;
+
+					cpuStat.usagePercent((error, percent) => {
+						if (error) {
+							return interaction.reply({
+								content: `${interaction.client.emotes.error} | There is an error when running this command.`,
+								ephemeral: true,
+							});
+						}
+
+						const memoryUsage = formatBytes(process.memoryUsage().heapUsed);
+						const node = process.version;
+						const cpu = percent.toFixed(2);
+						let formattedUptime = 'Unknown';
+						if (Number.isFinite(interaction.client.uptime)) {
+							formattedUptime = prettyMilliseconds(interaction.client.uptime);
+						}
+
+						const embed = new EmbedBuilder()
+							.setTitle('__My Information__')
+							.setColor(interaction.client.color.white)
+							.setTimestamp()
+							.addFields(
+								{ name: 'Developer:', value: 'ZTeria', inline: true },
+								{ name: 'Username:', value: `${interaction.client.user.username}`, inline: true },
+								{ name: 'ID:', value: `${interaction.client.user.id}`, inline: true },
+								{ name: 'Help Command:', value: '/help', inline: true },
+								{ name: 'Uptime:', value: `${formattedUptime}`, inline: true },
+								{ name: 'Ping:', value: `${interaction.client.ws.ping}`, inline: true },
+								{ name: 'Node Version:', value: `${node}`, inline: true },
+								{ name: 'CPU Usage:', value: `${cpu}`, inline: true },
+								{ name: 'Memory Usage:', value: `${memoryUsage}`, inline: true },
+							);
+
+						return interaction.reply({
+							embeds: [embed],
+							ephemeral: false,
+						});
+
+					});
+				})
+				.catch((error) => {
+					console.error('[ERROR]'.red + ' Loading pretty-ms module:', error);
+				});
 		}
 	},
 };

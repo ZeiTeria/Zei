@@ -127,7 +127,7 @@ function deployCommands() {
 			const command = require(filePath);
 
 			if ('data' in command && 'execute' in command) {
-				if (command.isPrivate) {
+				if (command.isTest) {
 					skippedCommands.push(command.data.name);
 					continue;
 				}
@@ -174,6 +174,15 @@ function deployCommands() {
 			console.error('[ERROR]'.red + error);
 		}
 	})();
+}
+
+function formatBytes(a, b) {
+	const c = 1024;
+	const d = b || 2;
+	const e = ['B', 'KB', 'MB', 'GB', 'TB'];
+	const f = Math.floor(Math.log(a) / Math.log(c));
+
+	return parseFloat((a / Math.pow(c, f)).toFixed(d)) + '' + e[f];
 }
 
 function loadCommands(client) {
@@ -242,6 +251,7 @@ module.exports = {
 	channelType,
 	deleteCommands,
 	deployCommands,
+	formatBytes,
 	loadCommands,
 	makeRequest,
 	searchFunction,

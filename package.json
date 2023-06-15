@@ -27,6 +27,7 @@
 		"@distube/ytdl-core": "^4.11.10",
 		"ascii-table": "^0.0.9",
 		"colors": "^1.4.0",
+		"cpu-stat": "^2.0.1",
 		"discord-logs": "^2.2.1",
 		"discord.js": "^14.11.0",
 		"distube": "^4.0.4",
