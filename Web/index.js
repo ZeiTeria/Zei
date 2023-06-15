@@ -10,6 +10,7 @@ const dashboardRoute = require('./routes/dashboard');
 
 require('dotenv').config();
 require('./stategies/discord');
+require('colors');
 
 // App
 const app = express();
@@ -48,5 +49,5 @@ app.use('/', isAuthorized, (req, res) => {
 
 // Listen
 app.listen(port, () => {
-	console.log(`Listening on http:/localhost:${port}`);
+	console.log('[SUCCESS]'.green + ` Listening on http:/localhost:${port}`);
 });

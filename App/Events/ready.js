@@ -45,8 +45,8 @@ module.exports = {
 
 
 		const activities = [
-			'Developer: ZTeria',
-			'Beta Test Bot',
+			`${client.guilds.cache.size} servers!`,
+			`ZTeria Developing ${client.user.username}`,
 		];
 		let i = 0;
 
