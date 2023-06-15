@@ -82,8 +82,6 @@ module.exports = {
 			});
 		}
 
-		const dur = prettyMs(msDuration, { verbose: true });
-
 		const confirm = new ButtonBuilder()
 			.setCustomId('confirm')
 			.setLabel('Confirm Mute')
@@ -97,6 +95,7 @@ module.exports = {
 		const row = new ActionRowBuilder()
 			.addComponents(cancel, confirm);
 
+		const dur = prettyMs(msDuration, { verbose: true });
 		const response = await interaction.reply({
 			content: `Are you sure you want to mute ${target}\nDuration: **${dur}**\nReason: **${reason}**`,
 			components: [row],

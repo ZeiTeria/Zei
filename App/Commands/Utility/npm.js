@@ -1,7 +1,5 @@
-const { SlashCommandBuilder, EmbedBuilder } = require('discord.js');
+const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
 const moment = require('moment');
-
-const { customTemplate } = require('../../utils');
 
 module.exports = {
 	aliases: [],
@@ -23,6 +21,8 @@ module.exports = {
 
 	async execute(interaction) {
 		const query = interaction.options.getString('query');
+		const { default: prettyMs } = await import('pretty-ms');
+
 		try {
 			const response = await fetch(`https://registry.npmjs.com/${query.toLowerCase()}`);
 			const body = await response.json();
@@ -44,7 +44,9 @@ module.exports = {
 			}
 
 			const updated = moment.duration(Date.now() - new Date(body.time[body['dist-tags'].latest]).getTime());
-			const formattedDuration = moment.utc(updated.asMilliseconds()).format(customTemplate(updated));
+			const formattedDuration = prettyMs(updated.asMilliseconds(), {
+				compact: true,
+			});
 
 			const embed = new EmbedBuilder()
 				.setColor(interaction.client.color.red)

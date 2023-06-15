@@ -5,7 +5,7 @@ require('dotenv').config();
 require('colors');
 
 const { clientId } = require('../config.json');
-// const { guildId, channelId, userId } = require('./config.json');
+// const { guildId, userId } = require('./config.json');
 
 /**
  * @param {string} channel
@@ -85,14 +85,6 @@ function channelType(channel) {
 	}
 
 	return channelName;
-}
-
-/**
- * @param {number} duration
- */
-
-function customTemplate(duration) {
-	return duration.asSeconds() >= 86400 ? 'w [weeks], d [days]' : 'h [hrs], m [mins], s [secs]';
 }
 
 /**
@@ -283,7 +275,6 @@ function status(queue) {
 module.exports = {
 	changeConfig,
 	channelType,
-	customTemplate,
 	deleteCommands,
 	deployCommands,
 	makeRequest,
