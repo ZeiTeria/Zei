@@ -113,6 +113,7 @@ function deleteCommands(commandId) {
 function deployCommands() {
 	const rest = new REST().setToken(process.env.TOKEN);
 	const commands = [];
+	const skippedCommands = [];
 	const foldersPath = path.join(__dirname, '../Commands');
 	const commandFolders = fs.readdirSync(foldersPath);
 
@@ -126,8 +127,8 @@ function deployCommands() {
 			const command = require(filePath);
 
 			if ('data' in command && 'execute' in command) {
-				if (command.isTest || command.isPrivate) {
-					console.log('[SKIP]'.blue + ` ${command.data.name} commands`);
+				if (command.isPrivate) {
+					skippedCommands.push(command.data.name);
 					continue;
 				}
 
@@ -149,6 +150,8 @@ function deployCommands() {
 		}
 	}
 
+	console.log('[SKIP]'.blue + ' Skipped commands:', skippedCommands);
+
 	(async () => {
 		try {
 			console.log('[START]'.blue + ` Refreshing ${commands.length} application (/) commands.`);
@@ -168,7 +171,7 @@ function deployCommands() {
 			console.log('[SUCCESS]'.green + ` Reloaded ${data.length} application (/) commands.`);
 		}
 		catch (error) {
-			console.error(error);
+			console.error('[ERROR]'.red + error);
 		}
 	})();
 }
