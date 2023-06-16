@@ -11,7 +11,7 @@ module.exports = {
 
 	async execute(client) {
 		// Connect Monggose
-		await mongoose.connect(`mongodb+srv://ZTeria:${process.env.MONGO}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority` || '', {
+		await mongoose.connect(`mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority` || '', {
 			keepAlive: true,
 			dbName: 'database',
 			useNewUrlParser: true,
@@ -28,7 +28,7 @@ module.exports = {
 		mongoose.connection.on('disconnected', () => {
 			console.log('[DC]'.red + ' MongoDB');
 
-			mongoose.connect(`mongodb+srv://ZTeria:${process.env.MONGO}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority` || '', {
+			mongoose.connect(`mongodb+srv://${process.env.USERNAME}:${process.env.MONGO}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority` || '', {
 				keepAlive: true,
 				dbName: 'database',
 				useNewUrlParser: true,
