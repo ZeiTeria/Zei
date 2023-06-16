@@ -49,5 +49,5 @@ app.use('/', isAuthorized, (req, res) => {
 
 // Listen
 app.listen(port, () => {
-	console.log('[SUCCESS]'.green + ` Listening on http:/localhost:${port}`);
+	console.log('[ONLINE]'.green + ` Listening on http:/localhost:${port}`);
 });
