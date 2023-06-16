@@ -63,7 +63,6 @@ client.login(process.env.TOKEN)
 		loadCommands(client);
 		deployCommands();
 		changeConfig('channelId', '1108324004604944395');
-		require('../Web/index');
 	})
 	.catch(error => {
 		console.error('Error occurred while logging in:', error);
