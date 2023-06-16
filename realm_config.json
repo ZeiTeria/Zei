@@ -1,0 +1,8 @@
+{
+    "app_id": "world-gjkjb",
+    "config_version": 20210101,
+    "name": "World",
+    "location": "SG",
+    "provider_region": "aws-ap-southeast-1",
+    "deployment_model": "LOCAL"
+}
