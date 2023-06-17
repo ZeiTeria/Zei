@@ -8,10 +8,10 @@
 		"lint": "npx eslint",
 		"ngrok": "ngrok http 3000",
 		"start": "node --no-warnings index.js",
-		"start:app": "node --no-warnings ./App/index.js",
-		"start:web": "node --no-warnings ./Web/index.js",
-		"start:appdev": "nodemon ./App/index.js",
-		"start:webdev": "nodemon ./Web/index.js"
+		"start:app": "node --no-warnings index.js app",
+		"start:web": "node --no-warnings index.js web",
+		"start:appdev": "nodemon --no-warnings index.js app",
+		"start:webdev": "nodemon --no-warnings index.js web"
 	},
 	"keywords": [
 		"Bot",

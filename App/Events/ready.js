@@ -22,7 +22,7 @@ module.exports = {
 			}],
 		}), 15000);
 
-		console.log('[ONLINE]'.green + ` ${client.user.tag} is online in ${client.guilds.cache.size} servers! `);
+		console.log('[ON]'.green + ` ${client.user.tag} is online in ${client.guilds.cache.size} servers! `);
 
 		// Send Ready To BotLog
 		client.channels.cache.get(botLog).send(`${client.user.username} **${version}** is online`);
