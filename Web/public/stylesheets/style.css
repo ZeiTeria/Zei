@@ -1,17 +1,51 @@
-html, body {
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-  }
+html,
+body {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background-color: #1a1a1a;
+}
 
-  .content {
-    flex: 1 0 auto;
-  }
+.box {
+	background-color: #1a1a1a;
+}
 
-  .footer {
-    flex-shrink: 0;
-  }
+.box .delete {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+}
 
-  .white-image {
-    filter: brightness(0) invert(1);
-  }
+.disabled {
+	pointer-events: none;
+}
+
+.footer {
+	flex-shrink: 0;
+	background-color: #222222;
+	padding: 1.85rem;
+}
+
+.image-row {
+	display: flex;
+	flex-wrap: wrap;
+}
+
+.navbar {
+	background-color: #222222;
+}
+
+.title {
+	color: #cccccc;
+}
+
+.text,
+.subtitle,
+.content {
+	color: #999999;
+	flex: auto;
+}
+
+.white-image {
+	filter: brightness(0) invert(1);
+}

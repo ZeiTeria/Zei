@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const guildSchema = require('../Models/Guild');
 require('colors');
 
 function loadEvents(client) {
@@ -28,6 +29,32 @@ function loadEvents(client) {
 	}
 }
 
+async function saveGuilds(client) {
+	try {
+		await guildSchema.deleteMany();
+		const guilds = client.guilds.cache;
+		const guildData = guilds.map(guild => ({
+			id: guild.id,
+			name: guild.name,
+			icon: guild.icon,
+		}));
+
+		for (const guild of guildData) {
+			await guildSchema.create({
+				id: guild.id,
+				name: guild.name,
+				icon: guild.icon,
+			});
+		}
+
+		console.log('[SUCCESS]'.green + ` ${guilds.size} Guilds saved to the database.`);
+	}
+	catch (error) {
+		console.error('[ERROR]'.red + ` ${error}`);
+	}
+}
+
 module.exports = {
 	loadEvents,
+	saveGuilds,
 };

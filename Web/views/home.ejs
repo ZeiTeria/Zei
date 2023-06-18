@@ -1,14 +1,21 @@
 <%- include('./partials/header') -%>
 
+  <br><br>
   <div class="hero-body is-responsive">
     <div class="container has-text-centered">
-      <h1 class="title">Welcome to My Website</h1>
-      <p class="subtitle">Login with Discord to get started</p>
+      <h1 class="title">
+        Welcome To World Website!
+      </h1>
+      <p class="subtitle">
+        This is a webiste for ZTeria bot
+        <br>
+        Login with Discord to get started
+      </p>
       <div class="buttons is-centered">
-        <form action="/auth">
-          <button class="button is-primary is-large is-responsive" type="submit">
-            <span class="icon">
-              <img class="white-image" src="../../image/discord.png">
+        <form action="/auth/login">
+          <button class="button is-dark is-large is-responsive" type="submit">
+            <span class="icon image">
+              <img class="white-image is-rounded" src="/image/discord.png">
             </span>
             <span>Login</span>
           </button>

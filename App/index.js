@@ -15,7 +15,7 @@ const { channelId, color, emoji } = require('../config.json');
 const { deployCommands } = require('./Handlers/commands');
 const { changeConfig } = require('./Handlers/config');
 const { handleLogs } = require('./Handlers/logs');
-const { loadEvents } = require('./Handlers/events');
+const { loadEvents, saveGuilds } = require('./Handlers/events');
 const { loadCommands } = require('./Handlers/commands');
 const { distubeEvents } = require('./Handlers/music');
 
@@ -61,6 +61,7 @@ client.login(process.env.TOKEN)
 		handleLogs(client);
 		loadEvents(client);
 		loadCommands(client);
+		saveGuilds(client);
 		deployCommands();
 		changeConfig('channelId', '1108324004604944395');
 	})

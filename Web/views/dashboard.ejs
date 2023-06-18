@@ -1,25 +1,9 @@
 <%- include('./partials/header') -%>
-<%- include('./partials/nav') -%>
+<%- include('./partials/nav', { currentPage: 'dashboard' }) -%>
+<h1 class="title">Your Server</h1>
+<%- include('./partials/guild', { guilds: guilds }) -%>
 
-		<div class="navbar-end">
-			<div class="navbar-item">
-				<div class="buttons">
-					<form action="/auth/logout">
-						<button class="button is-primary is-responsive" type="submit">
-							<span class="icon">
-								<img src="<%= avatarURL %>">
-							  </span>
-							  <span>Logout</span>
-						</button>
-					</form>
-				</div>
-			</div>
-		</div>
-	</div>
-</nav>
-
-<% guilds.forEach(guild => { %>
-	<%- include('./partials/guild', { guild: guild }) -%>
-  <% }) %>
+<h1 class="title">All Server</h1>
+<%- include('./partials/guild', { guilds: guilds }) -%>
 
 <%- include('./partials/footer') -%>

@@ -1,5 +1,6 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
 const mal = require('mal-scraper');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -54,8 +55,9 @@ module.exports = {
 					embeds: [embed],
 					ephemeral: false,
 				});
-			}).catch(err => {
-				console.error(err);
+			})
+			.catch(error => {
+				console.error('[ERROR]'.red + ` ${error}`);
 				interaction.reply({
 					content: `${interaction.client.emotes.error} | An error occurred while searching for the anime.`,
 					ephemeral: true,

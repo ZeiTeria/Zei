@@ -3,14 +3,27 @@ require('dotenv').config();
 require('colors');
 const mongoose = require('mongoose');
 
-// Connect Monggose
-mongoose.connect(`mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority` || '', {
+// Connect Monggose]
+const option = {
 	keepAlive: true,
 	dbName: 'database',
 	useNewUrlParser: true,
 	useUnifiedTopology: true,
 	family: 4,
-})
+};
+const url = `mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority`;
+
+// const connection = mongoose.createConnection(url, option);
+
+// connection.on('connected', () => {
+// 	console.log('[ON]'.green + ' MongoDB connected.');
+// });
+
+// connection.on('error', (error) => {
+// 	console.error('[ERROR]'.red + ' MongoDB failed to connect:', error);
+// });
+
+mongoose.connect(url, option)
 	.then(() => {
 		console.log('[ON]'.green + ' MongoDB connected.');
 	})
@@ -21,13 +34,7 @@ mongoose.connect(`mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@
 mongoose.connection.on('disconnected', () => {
 	console.log('[DC]'.red + ' MongoDB');
 
-	mongoose.connect(`mongodb+srv://${process.env.USERNAME}:${process.env.MONGO}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority` || '', {
-		keepAlive: true,
-		dbName: 'database',
-		useNewUrlParser: true,
-		useUnifiedTopology: true,
-		family: 4,
-	})
+	mongoose.connect(url, option)
 		.then(() => {
 			console.log('[SUCCESS]'.green + ' MongoDB reconnected');
 		})

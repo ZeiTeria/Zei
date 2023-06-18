@@ -1,17 +1,17 @@
 {
 	"name": "world",
-	"version": "2.3.0",
-	"description": "Bot For Individual Usage",
+	"version": "2.4.0",
+	"description": "Bot For Zei Family",
 	"main": "index.js",
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
 		"lint": "npx eslint",
 		"ngrok": "ngrok http 3000",
 		"start": "node --no-warnings index.js",
 		"start:app": "node --no-warnings index.js app",
 		"start:web": "node --no-warnings index.js web",
-		"start:appdev": "nodemon --no-warnings index.js app",
-		"start:webdev": "nodemon --no-warnings index.js web"
+		"test": "nodemon --no-warnings index.js",
+		"test:app": "nodemon --no-warnings index.js app",
+		"test:web": "nodemon --no-warnings index.js web"
 	},
 	"keywords": [
 		"Bot",
@@ -30,6 +30,7 @@
 		"@distube/ytdl-core": "^4.11.10",
 		"ascii-table": "^0.0.9",
 		"colors": "^1.4.0",
+		"connect-mongo": "^5.0.0",
 		"cpu-stat": "^2.0.1",
 		"discord-logs": "^2.2.1",
 		"discord.js": "^14.11.0",

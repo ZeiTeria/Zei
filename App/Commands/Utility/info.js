@@ -115,7 +115,7 @@ module.exports = {
 					});
 				})
 				.catch((error) => {
-					console.error('[ERROR]'.red + ' Loading pretty-ms module:', error);
+					console.error('[ERROR]'.red + ` ${error}`);
 				});
 		}
 	},

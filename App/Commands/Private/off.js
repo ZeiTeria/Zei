@@ -1,4 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -24,7 +25,7 @@ module.exports = {
 
 		await interaction.client.destroy();
 
-		console.log('Bot has been disconnected');
+		console.log('[OFF]'.red + ' Bot has been disconnected');
 
 		process.exit();
 	},

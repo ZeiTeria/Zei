@@ -1,5 +1,6 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
 const moment = require('moment');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -67,7 +68,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error(error);
+			console.error('[ERROR]'.red + ` ${error}`);
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | Could not find any results.`,
 				ephemeral: true,

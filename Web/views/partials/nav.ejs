@@ -1,17 +1,36 @@
-<nav class="navbar" role="navigation" aria-label="main navigation">
-    <div class="navbar-brand">
-        <a class="navbar-item" href="">
-            <h1>Halo</h1>
-        </a>
-    </div>
-
-    <div id="navbarBasicExample" class="navbar-menu">
+<nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+    <div class="navbar-menu">
         <div class="navbar-start">
-            <a class="navbar-item">
-                Home
+            <a href="/dashboard" class="navbar-item is-tab <%= currentPage === 'dashboard' ? 'is-active disabled' : '' %> text">
+                Dashboard
+            </a>
+            <a href="/support" class="navbar-item is-tab <%= currentPage === 'support' ? 'is-active disabled' : '' %> text">
+                Support
             </a>
 
-            <a class="navbar-item">
-                Documentation
+            <a href="https://discord.com/api/oauth2/authorize?client_id=1105421006270636122&permissions=8&scope=bot"
+                target="_blank" rel="noopener noreferrer" class="navbar-item is-tab text">
+                Invite
             </a>
         </div>
+
+        <div class="navbar-end">
+            <a href="/account" class="navbar-item is-tab <%= currentPage === 'account' ? 'is-active' : '' %> text">
+                <span class="image" style="margin-right: 5px;">
+                    <img src="<%= avatarURL %>" class="is-rounded">
+                </span>
+                <%= username %>
+            </a>
+
+            <div class="navbar-item">
+                <form action="/auth/logout">
+                    <button class="button is-dark is-responsive" type="submit">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="hero-body is-responsive">

@@ -1,5 +1,6 @@
 const { ChannelType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 const logSchema = require('../../Models/Logs');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -56,17 +57,18 @@ module.exports = {
 					.setDescription('Old data was successfully replaced with the new data.')
 					.setColor(client.color.green);
 			}
+
+			await interaction.reply({
+				embeds: [embed],
+				ephemeral: true,
+			});
 		}
 		catch (error) {
+			console.error('[ERROR]'.red + ` ${error}`);
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 				ephemeral: true,
 			});
 		}
-
-		await interaction.reply({
-			embeds: [embed],
-			ephemeral: true,
-		});
 	},
 };

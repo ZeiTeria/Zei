@@ -1,4 +1,5 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -62,7 +63,11 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error('Error occurred:', error);
+			console.error('[ERROR]'.red + ` ${error}`);
+			interaction.reply({
+				content: `${interaction.client.emotes.error} | An error occurred!`,
+				ephemeral: true,
+			});
 		}
 	},
 };

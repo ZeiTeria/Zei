@@ -1,4 +1,5 @@
 const { ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -113,7 +114,7 @@ module.exports = {
 				});
 			}
 			else {
-				console.error(error);
+				console.error('[ERROR]'.red + ` ${error}`);
 				await interaction.editReply({
 					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 					components: [],

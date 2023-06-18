@@ -1,4 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -46,7 +47,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error(error);
+			console.error('[ERROR]'.red + ` ${error}`);
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | There was an error while reloading a command \`${command.data.name}\`:\n\`${error.message}\``,
 				ephemeral: true,

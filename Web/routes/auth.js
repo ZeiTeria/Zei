@@ -2,7 +2,7 @@ const { Router } = require('express');
 const passport = require('passport');
 const router = Router();
 
-router.get('/', passport.authenticate('discord'));
+router.get('/login', passport.authenticate('discord'));
 
 router.get('/redirect', passport.authenticate('discord', {
 	failureRedirect: '/forbidden',
@@ -21,6 +21,10 @@ router.get('/logout', (req, res) => {
 	else {
 		res.redirect('/');
 	}
+});
+
+router.get('/', (req, res) => {
+	res.redirect('/');
 });
 
 module.exports = router;

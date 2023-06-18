@@ -3,6 +3,7 @@ require('dotenv').config();
 const { deployCommands } = require('../../Handlers/commands');
 const { botLog } = require('../../../config.json');
 const { version } = require('../../../package.json');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -29,11 +30,11 @@ module.exports = {
 		// Kill The Bot
 		await interaction.client.destroy();
 
-		console.log('Bot has been disconnected');
+		console.log('[OFF]'.red + ' Bot has been disconnected');
 
 		await interaction.client.login(process.env.TOKEN);
 
-		console.log(`Reconnecting! Logged in as ${interaction.client.user.tag}`);
+		console.log('[RECONNECTED]'.blue + ` Logged in as ${interaction.client.user.tag}`);
 
 		deployCommands();
 

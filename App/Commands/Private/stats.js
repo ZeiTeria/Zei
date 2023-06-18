@@ -1,4 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -27,6 +28,8 @@ module.exports = {
 				const totalMembers = results[1].reduce((acc, memberCount) => acc + memberCount, 0);
 				return interaction.reply(`Server count: ${totalGuilds}\nMember count: ${totalMembers}`);
 			})
-			.catch(console.error);
+			.catch(error => {
+				console.error('[ERROR]'.red + ` ${error}`);
+			});
 	},
 };

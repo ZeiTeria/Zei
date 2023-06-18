@@ -1,6 +1,7 @@
 const { SlashCommandBuilder } = require('discord.js');
 const qr = require('qrcode');
 const tmp = require('tmp');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -46,7 +47,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error(error);
+			console.error('[ERROR]'.red + ` ${error}`);
 			interaction.reply({
 				content: `${interaction.client.emotes.error} | An error occurred while generating the QR code.`,
 				ephemeral: true,

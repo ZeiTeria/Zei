@@ -19,8 +19,4 @@ router.get('/', isAuthorized, (req, res) => {
 	});
 });
 
-router.get('/settings', isAuthorized, (req, res) => {
-	res.send(200);
-});
-
 module.exports = router;

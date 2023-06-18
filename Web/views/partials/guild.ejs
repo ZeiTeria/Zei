@@ -1,27 +1,47 @@
-  <div class="box">
-    <article class="media">
-      <div class="media-left">
-        <figure class="image is-64x64">
-          <img src="https://cdn.discordapp.com/icons/<%= guild.id %>/<%= guild.icon %>" alt="Image">
-        </figure>
-      </div>
-      <div class="media-content">
-        <div class="content">
-          <p>
-            <strong>
-              <%= guild.name %>
-            </strong>
-            <small>
-              <%= guild.id %>
-            </small>
-            <% guild.features.forEach(feature=> {
-              %>
-              <li>
-                <%= feature %>
-              </li>
-              <% }) %>
-          </p>
-        </div>
-      </div>
-    </article>
-  </div>
+<div class="image-row">
+	<% guilds.forEach((guild, index)=> { %>
+		<a class="js-modal-trigger" data-target="modal-js" data-index="<%= index %>">
+			<figure class="image is-64x64" style="margin: 10px;">
+				<img src="https://cdn.discordapp.com/icons/<%= guild.id %>/<%= guild.icon %>" alt="Image">
+			</figure>
+		</a>
+		<% }) %>
+</div>
+
+<div id="modal-js" class="modal">
+	<div class="modal-background"></div>
+	<div class="modal-content">
+		<% guilds.forEach((guild, index)=> { %>
+			<div class="box is-hidden" id="<%= index %>">
+				<button class="delete is-large" aria-label="close"></button>
+				<article class="media">
+					<div class="media-left">
+						<figure class="image is-64x64">
+							<img src="https://cdn.discordapp.com/icons/<%= guild.id %>/<%= guild.icon %>" alt="Image">
+						</figure>
+					</div>
+					<div class="media-content">
+						<div class="content">
+							<p>
+								<strong class="title">
+									<%= guild.name %>
+								</strong>
+								<br>
+								<small class="subtitle">
+									<%= guild.id %>
+								</small>
+							<ul>
+								<% guild.features.forEach(feature=> { %>
+									<li>
+										<%= feature %>
+									</li>
+								<% }) %>
+							</ul>
+							</p>
+						</div>
+					</div>
+				</article>
+			</div>
+		<% }) %>
+	</div>
+</div>
