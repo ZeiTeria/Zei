@@ -1,5 +1,5 @@
 const { ChannelType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-const logSchema = require('../../Models/Logs');
+const logSchema = require('../../../Models/logs');
 require('colors');
 
 module.exports = {

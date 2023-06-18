@@ -1,10 +1,9 @@
 /* eslint-disable no-unused-vars */
 const { EmbedBuilder } = require('discord.js');
 const { channelType } = require('./commands');
-const { is_zero } = require('libsodium-wrappers');
 
 function handleLogs(client) {
-	const logSchema = require('../Models/Logs.js');
+	const logSchema = require('../../Models/logs.js');
 
 	async function send_log(guildId, embed) {
 		try {

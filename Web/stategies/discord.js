@@ -1,7 +1,7 @@
 const passport = require('passport');
 const { Strategy } = require('passport-discord');
 
-const discordUser = require('../models/discordUser');
+const discordUserSchema = require('../../Models/discordUser');
 const { clientId, clientRedirect } = require('../../config.json');
 
 passport.serializeUser((user, done) => {
@@ -9,7 +9,7 @@ passport.serializeUser((user, done) => {
 });
 
 passport.deserializeUser(async (id, done) => {
-	const user = await discordUser.findById(id);
+	const user = await discordUserSchema.findById(id);
 	if (user) {
 		done(null, user);
 	}
@@ -25,14 +25,14 @@ passport.use(new Strategy({
 	],
 }, async (accessToken, refreshToken, profile, done) => {
 	try {
-		const user = await discordUser.findOne({
+		const user = await discordUserSchema.findOne({
 			discordId: profile.id,
 		});
 		if (user) {
 			done(null, user);
 		}
 		else {
-			const newUser = await discordUser.create({
+			const newUser = await discordUserSchema.create({
 				discordId: profile.id,
 				username: profile.username,
 				guilds: profile.guilds,

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const guildSchema = require('../Models/Guild');
+const guildSchema = require('../../Models/guild');
 require('colors');
 
 function loadEvents(client) {
@@ -32,7 +32,7 @@ function loadEvents(client) {
 async function saveGuilds(client) {
 	try {
 		await guildSchema.deleteMany();
-		const guilds = client.guilds.cache;
+		const guilds = await client.guilds.cache;
 		const guildData = guilds.map(guild => ({
 			id: guild.id,
 			name: guild.name,

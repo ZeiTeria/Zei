@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const router = Router();
 
+
 function isAuthorized(req, res, next) {
 	if (req.user) {
 		next();
