@@ -1,4 +1,6 @@
 const fs = require('fs');
+const { exec } = require('child_process');
+require('colors');
 
 // Read the current version from package.json
 const packageJson = JSON.parse(fs.readFileSync('package.json'));
@@ -25,3 +27,14 @@ else {
 // Update the package.json with the new version
 packageJson.version = versionParts.join('.');
 fs.writeFileSync('package.json', JSON.stringify(packageJson, null, 2));
+
+exec('npm install', (error, stdout, stderr) => {
+	if (error) {
+		console.error('[ERROR]'.red + ` Executing 'npm install': ${error.message}`);
+		return;
+	}
+	if (stderr) {
+		console.error('[WARNING]'.red + ` NPM install: ${stderr}`);
+	}
+	console.log('[OUTPUT]'.yellow + ` : ${stdout}`);
+});

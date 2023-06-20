@@ -17,7 +17,13 @@ jobs:
     env: 
       TOKEN: ${{secrets.TOKEN}}
       SECRET: ${{secrets.SECRET}}
-      MONGO: ${{secrets.MONGO}}
+      CLIENT: ${{secrets.CLIENT}}
+      USERNAME: ${{secrets.USERNAME}}
+      PASSWORD: ${{secrets.PASSWORD}}
+      PORT: ${{secrets.PORT}}
+      LOG: ${{secrets.LOG}}
+      GUILD: ${{secrets.GUILD}}
+      USER: ${{secrets.USER}}
 
     strategy:
       matrix:
