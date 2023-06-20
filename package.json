@@ -1,6 +1,6 @@
 {
-	"name": "world",
-	"version": "2.4.0",
+	"name": "zei",
+	"version": "1.1.24",
 	"description": "Bot For Zei Family",
 	"main": "index.js",
 	"scripts": {
