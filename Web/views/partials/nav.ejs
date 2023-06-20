@@ -1,21 +1,24 @@
 <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
     <div class="navbar-menu">
         <div class="navbar-start">
-            <a href="/dashboard" class="navbar-item is-tab <%= currentPage === 'dashboard' ? 'is-active disabled' : '' %> text">
+            <a href="/dashboard"
+                class="navbar-item is-tab <%= currentPage === 'dashboard' ? 'is-active disabled' : '' %> item">
                 Dashboard
             </a>
-            <a href="/support" class="navbar-item is-tab <%= currentPage === 'support' ? 'is-active disabled' : '' %> text">
+            <a href="/support"
+                class="navbar-item is-tab <%= currentPage === 'support' ? 'is-active disabled' : '' %> item">
                 Support
-            </a>
-
-            <a href="https://discord.com/api/oauth2/authorize?client_id=1105421006270636122&permissions=8&scope=bot"
-                target="_blank" rel="noopener noreferrer" class="navbar-item is-tab text">
-                Invite
             </a>
         </div>
 
         <div class="navbar-end">
-            <a href="/account" class="navbar-item is-tab <%= currentPage === 'account' ? 'is-active' : '' %> text">
+            <a href="/auth/login" class="navbar-item is-tab item">
+                <span class="image" style="margin-right: 5px;">
+                    <img src=" /Images/refresh.png" class="is-rounded">
+                </span>
+            </a>
+
+            <a href="/account" class="navbar-item is-tab <%= currentPage === 'account' ? 'is-active' : '' %> item">
                 <span class="image" style="margin-right: 5px;">
                     <img src="<%= avatarURL %>" class="is-rounded">
                 </span>
@@ -24,13 +27,23 @@
 
             <div class="navbar-item">
                 <form action="/auth/logout">
-                    <button class="button is-dark is-responsive" type="submit">
+                    <button class="button is-responsive item" type="submit">
                         Logout
                     </button>
                 </form>
+            </div>
+
+
+            <div class="navbar-item">
+                <button class="button is-responsive item" id="toggle-button" style="padding: 0.5rem 0.5rem;">
+                    <img src="/Images/sun.png" id="light" class="is-hidden">
+                    <img src="/Images/moon.png" id="dark" class="is-hidden">
+                    Test
+                </button>
             </div>
         </div>
     </div>
 </nav>
 
 <div class="hero-body is-responsive">
+    <div class="content">

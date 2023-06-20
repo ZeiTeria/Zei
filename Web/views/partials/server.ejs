@@ -1,0 +1,36 @@
+<div class="image-row">
+	<% servers.forEach((server, index)=> { %>
+		<a class="server-trigger" data-target="server-js" data-index="server-<%= index %>">
+			<figure class="image is-64x64" style="margin: 10px;">
+				<img src="https://cdn.discordapp.com/icons/<%= server.id %>/<%= server.icon %>" alt="Image">
+			</figure>
+		</a>
+		<% }) %>
+</div>
+
+<div id="server-js" class="modal">
+	<div class="modal-background"></div>
+	<div class="modal-content">
+		<% servers.forEach((server, index)=> { %>
+			<div class="box is-hidden" id="server-<%= index %>" style="margin-bottom: 0; margin-top: 0;">
+				<article class="media">
+					<div class="media-left" style="margin-right: 0;">
+						<figure class="image is-64x64" style="margin-bottom: 5px;">
+							<img src="https://cdn.discordapp.com/icons/<%= server.id %>/<%= server.icon %>" alt="Image">
+						</figure>
+					</div>
+					<div class="media-content">
+						<h2 style="margin: 0 0;">
+							<%= server.name %>
+						</h2>
+						<h5 style="margin-bottom: 0;">
+							<%= server.id %>
+						</h5>
+						<a href="/dashboard/<%= server.id %>">Setting</a>
+					</div>
+				</article>
+			</div>
+			<% }) %>
+	</div>
+	<button class="modal-close is-large" aria-label="close"></button>
+</div>

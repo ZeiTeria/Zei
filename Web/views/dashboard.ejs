@@ -1,9 +1,14 @@
 <%- include('./partials/header') -%>
 <%- include('./partials/nav', { currentPage: 'dashboard' }) -%>
-<h1 class="title">Your Server</h1>
-<%- include('./partials/guild', { guilds: guilds }) -%>
 
-<h1 class="title">All Server</h1>
+<h1>
+	Your Server
+</h1>
+<%- include('./partials/server', { servers: server }) -%>
+
+<h1>
+	All Server
+</h1>
 <%- include('./partials/guild', { guilds: guilds }) -%>
 
 <%- include('./partials/footer') -%>

@@ -6,13 +6,13 @@ const path = require('path');
 const MongoStore = require('connect-mongo');
 
 const { port } = require('../config.json');
-const accountRoute = require('./routes/account');
-const authRoute = require('./routes/auth');
-const dashboardRoute = require('./routes/dashboard');
-const supportRoute = require('./routes/support');
+const accountRoute = require('./Routes/account');
+const authRoute = require('./Routes/auth');
+const dashboardRoute = require('./Routes/dashboard');
+const supportRoute = require('./Routes/support');
 
 require('dotenv').config();
-require('./stategies/discord');
+require('./Strategies/discord');
 require('colors');
 
 // App
@@ -56,8 +56,12 @@ app.use(passport.initialize());
 app.use(passport.session());
 
 app.set('view engine', 'ejs');
-app.set('views', path.join(__dirname, './views'));
-app.use(express.static(path.join(__dirname, './public')));
+app.set('views', path.join(__dirname, './Views'));
+app.use(express.static(path.join(__dirname, './Public')));
+
+app.use('/test', (req, res) => {
+	res.render('test');
+});
 
 app.use('/account', accountRoute);
 app.use('/auth', authRoute);

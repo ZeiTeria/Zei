@@ -1,27 +1,35 @@
 <%- include('./partials/header') -%>
+	<div class="hero-body is-responsive">
+		<div class="content has-text-centered">
+			<h1>
+				Welcome to Zei Family Website!
+			</h1>
+			<h2>
+				Hello, I'm ZTeria Zei.
+				<br>
+				This website is dedicated to the Zei Family!
+			</h2>
+			<h3>
+				Start by logging in with your Discord account.
+			</h3>
+			
+			</h3>
+			<form action="/auth/login">
+				<button class="button is-large is-responsive" type="submit">
+					<span class="icon">
+						<img src="/Images/whiteDC.png" id="light-icon" class="is-hidden">
+						<img src="/Images/blackDC.png" id="dark-icon" class="is-hidden">
+					</span>
+					<span>Login</span>
+				</button>
+			</form>
+			<button class="button is-responsive is-hidden" id="toggle-button">
+				<span class="icon">
+					<img src="/Images/sun.png" id="light" class="is-hidden">
+					<img src="/Images/moon.png" id="dark" class="is-hidden">
+				</span>
+			</button>
+		</div>
+	</div>
 
-  <br><br>
-  <div class="hero-body is-responsive">
-    <div class="container has-text-centered">
-      <h1 class="title">
-        Welcome To World Website!
-      </h1>
-      <p class="subtitle">
-        This is a webiste for ZTeria bot
-        <br>
-        Login with Discord to get started
-      </p>
-      <div class="buttons is-centered">
-        <form action="/auth/login">
-          <button class="button is-dark is-large is-responsive" type="submit">
-            <span class="icon image">
-              <img class="white-image is-rounded" src="/image/discord.png">
-            </span>
-            <span>Login</span>
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <%- include('./partials/footer') -%>
+	<%- include('./partials/footer') -%>

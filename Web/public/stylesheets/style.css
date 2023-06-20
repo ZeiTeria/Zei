@@ -1,51 +1,234 @@
-html,
-body {
-	height: 100%;
-	display: flex;
-	flex-direction: column;
-	background-color: #1a1a1a;
+:root {
+	--background-color: #1e1f22;
+	--text-color: #b5bac1;
+	--subtitle-color: #66696f;
+	--title-color: #f2f3f5;
+	--accent-color: #2b2d31;
+	--button-color: #313338;
+	--border-nav-color: #ffffff;
+
+	--button-text-color: #f2f3f5;
+	--link-color: #0015ff;
+	--button-hover-color: #4252ff;
 }
 
-.box {
-	background-color: #1a1a1a;
+.light-mode {
+	--background-color: #e3e5e8;
+	--text-color: #4e5058;
+	--subtitle-color: #97989c;
+	--title-color: #060607;
+	--accent-color: #f2f3f5;
+	--button-color: #ffffff;
+	--border-nav-color: #060607;
 }
 
-.box .delete {
-	position: absolute;
-	top: 10px;
-	right: 10px;
+.dark-mode {
+	--background-color: #1e1f22;
+	--text-color: #b5bac1;
+	--subtitle-color: #66696f;
+	--title-color: #f2f3f5;
+	--accent-color: #2b2d31;
+	--button-color: #313338;
+	--border-nav-color: #ffffff;
 }
 
 .disabled {
 	pointer-events: none;
 }
 
-.footer {
-	flex-shrink: 0;
-	background-color: #222222;
-	padding: 1.85rem;
+html,
+body {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--background-color);
+	color: var(--text-color);
+	margin: 0;
+	padding: 0;
+	font-size: 1rem;
 }
 
+.hero-body {
+	padding: 2.5rem 2.5rem;
+	padding-bottom: 1rem;
+}
+
+/* Text */
+.content {
+	color: var(--text-color);
+	font-size: 1rem;
+}
+
+.content h1 {
+	color: var(--title-color);
+	font-size: 2.5rem;
+}
+
+.content h2 {
+	color: var(--title-color);
+	font-size: 2rem;
+}
+
+.content h3 {
+	color: var(--title-color);
+	font-size: 1.75rem;
+}
+
+.content h4 {
+	color: var(--title-color);
+	font-size: 1.5rem;
+}
+
+.content h5 {
+	color: var(--title-color);
+	font-size: 1.25rem;
+}
+
+.content h6 {
+	color: var(--title-color);
+	font-size: 1rem;
+}
+
+.content pre {
+	background-color: var(--accent-color);
+	color: var(--text-color);
+}
+
+.content blockquote {
+	background-color: var(--accent-color);
+	color: var(--text-color);
+	border-left-color: var(--border-nav-color);
+}
+
+.content table thead td,
+.content table thead th {
+	color: var(--title-color);
+}
+
+.content table td,
+.content table th {
+	border-color: var(--border-nav-color);
+}
+
+.content a {
+	color: var(--link-color);
+}
+
+.content a:hover {
+	color: var(--subtitle-color);
+	text-decoration: underline;
+}
+
+.content strong {
+	color: var(--title-color);
+}
+
+.content figcaption {
+	color: var(--subtitle-color);
+}
+
+.content ul {
+	margin-left: 1em;
+}
+
+.content figure {
+	margin-left: 1em;
+	margin-right: 1em;
+	text-align: center;
+}
+
+.content label {
+	color: var(--title-color);
+}
+
+.content input {
+	color: var(--text-color);
+	background-color: var(--background-color);
+	border: none;
+}
+
+.content input:focus {
+	box-shadow: none;
+}
+
+.content input::placeholder {
+	color: var(--subtitle-color);
+}
+
+.item {
+	color: var(--title-color);
+	font-size: 1rem;
+}
+
+.file:hover {
+	cursor: pointer;
+}
+
+/* Image */
 .image-row {
 	display: flex;
 	flex-wrap: wrap;
 }
 
+
+/* Button */
+.button {
+	background-color: var(--button-color);
+	border: transparent;
+	color: var(--title-color);
+	box-shadow: none;
+}
+
+.button:hover {
+	background-color: var(--button-hover-color);
+	border: transparent;
+	color: var(--button-text-color);
+	box-shadow: none;
+}
+
+.button.is-focused:not(:active),
+.button:focus:not(:active) {
+	border: transparent;
+	color: var(--title-color);
+	box-shadow: none;
+}
+
+
+/* NavBar */
 .navbar {
-	background-color: #222222;
+	background-color: var(--accent-color);
 }
 
-.title {
-	color: #cccccc;
+.navbar-item.is-tab:focus,
+.navbar-item.is-tab:hover {
+	border-bottom-color: var(--border-nav-color);
 }
 
-.text,
-.subtitle,
-.content {
-	color: #999999;
-	flex: auto;
+.navbar-link.is-active,
+.navbar-link:focus,
+.navbar-link:focus-within,
+.navbar-link:hover,
+a.navbar-item.is-active,
+a.navbar-item:focus,
+a.navbar-item:focus-within,
+a.navbar-item:hover {
+	color: var(--title-color);
 }
 
-.white-image {
-	filter: brightness(0) invert(1);
+.navbar-item.is-tab.is-active {
+	border-bottom-color: var(--border-nav-color);
+	color: var(--title-color);
+}
+
+.footer {
+	flex-shrink: 0;
+	background-color: var(--accent-color);
+	padding: 1.5rem;
+}
+
+
+/* Box */
+.box {
+	background-color: var(--accent-color);
+	color: var(--text-color);
 }

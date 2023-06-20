@@ -29,6 +29,15 @@ passport.use(new Strategy({
 			discordId: profile.id,
 		});
 		if (user) {
+			const userDataChanged = JSON.stringify(user.toObject()) !== JSON.stringify(profile);
+
+			if (userDataChanged) {
+				user.username = profile.username;
+				user.guilds = profile.guilds;
+				user.avatar = profile.avatar;
+				await user.save();
+			}
+
 			done(null, user);
 		}
 		else {

@@ -1,0 +1,17 @@
+<%- include('./partials/header') -%>
+	<%- include('./partials/nav', { currentPage: '' }) -%>
+
+		<div class="box has-text-centered" style="display: flex; justify-content: center;">
+			<article class="media">
+				<figure class="image is-64x64" style="margin-bottom: 0; margin-top: 0;">
+					<img class="is-rounded" src="https://cdn.discordapp.com/icons/<%= guilds.id %>/<%= guilds.icon %>"
+						alt="Image">
+				</figure>
+				<h1 style="margin-top: 0.5rem;margin-bottom: 0.5rem;">
+					<%= guilds.name %>
+				</h1>
+			</article>
+		</div>
+		Hello <%= username %>
+
+			<%- include('./partials/footer') -%>
