@@ -1,8 +1,5 @@
 {
-  "clientId": "1105421006270636122",
   "channelId": "1108324004604944395",
-  "clientRedirect": "/auth/redirect",
-  "botLog": "581795391255740426",
   "color": {
     "black": "#000000",
     "blue": "#347cd4",
@@ -29,8 +26,5 @@
     "repeat": "🔁",
     "stop": "⏹️",
     "success": "☑️"
-  },
-  "guildId": "575913933278412821",
-  "port": "3000",
-  "userId": "554938879904448514"
+  }
 }

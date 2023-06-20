@@ -1,8 +1,9 @@
 const { Router } = require('express');
 const router = Router();
+require('colors');
+
 const guildSchema = require('../../Models/guild');
 const discordUserSchema = require('../../Models/discordUser');
-require('colors');
 
 function isAuthorized(req, res, next) {
 	if (req.user) {

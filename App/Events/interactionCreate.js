@@ -1,7 +1,8 @@
 const { Collection, Events } = require('discord.js');
 const wait = require('node:timers/promises').setTimeout;
+require('dotenv').config();
 
-const { userId } = require('../../config.json');
+const userId = process.env.USER;
 
 module.exports = {
 	name: Events.InteractionCreate,

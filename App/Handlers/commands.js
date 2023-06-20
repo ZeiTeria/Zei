@@ -2,9 +2,11 @@ const { REST, Routes } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
 require('colors');
+require('dotenv').config();
 
-const { clientId } = require('../../config.json');
-// const { guildId, userId } = require('./config.json');
+const clientId = process.env.CLIENT;
+// const guildId = process.env.GUILD;
+// const userId = process.env.USER;
 
 function channelType(channel) {
 	let channelName;

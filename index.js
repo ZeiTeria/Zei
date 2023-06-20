@@ -1,9 +1,9 @@
 // Databasse
+const mongoose = require('mongoose');
 require('dotenv').config();
 require('colors');
-const mongoose = require('mongoose');
 
-// Connect Monggose]
+// Connect Monggose
 const option = {
 	keepAlive: true,
 	dbName: 'database',
@@ -12,16 +12,6 @@ const option = {
 	family: 4,
 };
 const url = `mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority`;
-
-// const connection = mongoose.createConnection(url, option);
-
-// connection.on('connected', () => {
-// 	console.log('[ON]'.green + ' MongoDB connected.');
-// });
-
-// connection.on('error', (error) => {
-// 	console.error('[ERROR]'.red + ' MongoDB failed to connect:', error);
-// });
 
 mongoose.connect(url, option)
 	.then(() => {

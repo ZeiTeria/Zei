@@ -1,7 +1,10 @@
 const { ActivityType, Events } = require('discord.js');
-const { botLog } = require('../../config.json');
-const { version } = require('../../package.json');
+require('dotenv').config();
 require('colors');
+
+const botLog = process.env.LOG;
+const { version } = require('../../package.json');
+
 
 module.exports = {
 	name: Events.ClientReady,

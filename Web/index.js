@@ -5,7 +5,6 @@ const passport = require('passport');
 const path = require('path');
 const MongoStore = require('connect-mongo');
 
-const { port } = require('../config.json');
 const accountRoute = require('./Routes/account');
 const authRoute = require('./Routes/auth');
 const dashboardRoute = require('./Routes/dashboard');
@@ -14,6 +13,8 @@ const supportRoute = require('./Routes/support');
 require('dotenv').config();
 require('./Strategies/discord');
 require('colors');
+
+const port = process.env.PORT || 3001;
 
 // App
 const app = express();

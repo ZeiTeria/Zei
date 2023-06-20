@@ -1,7 +1,9 @@
 const { EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
-const { userId } = require('../../../config.json');
+require('dotenv').config();
+
+const userId = process.env.USER;
 
 module.exports = {
 	aliases: [],
