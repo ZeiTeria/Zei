@@ -3,7 +3,6 @@ const { Strategy } = require('passport-discord');
 require('dotenv').config();
 
 const discordUserSchema = require('../../Models/discordUser');
-const clientRedirect = '/auth/redirect';
 
 passport.serializeUser((user, done) => {
 	done(null, user.id);
@@ -19,7 +18,7 @@ passport.deserializeUser(async (id, done) => {
 passport.use(new Strategy({
 	clientID: process.env.CLIENT,
 	clientSecret: process.env.SECRET,
-	callbackURL: clientRedirect,
+	callbackURL: process.env.REDIRECT,
 	scope: [
 		'identify',
 		'guilds',
