@@ -202,7 +202,7 @@ body {
 	filter: var(--image-filter);
 }
 
-.button:hover .discord {
+.button:hover .logo {
 	filter: invert(0%);
 }
 
@@ -221,7 +221,7 @@ body {
 	box-shadow: none;
 }
 
-.button .is-focused:not(:active),
+.button.is-focused:not(:active),
 .button:focus:not(:active) {
 	border: transparent;
 	color: var(--title-color);
@@ -248,23 +248,23 @@ body {
 	background-color: var(--accent-color);
 }
 
-.navbar-item .is-tab:focus,
-.navbar-item .is-tab:hover {
+.navbar-item.is-tab:focus,
+.navbar-item.is-tab:hover {
 	border-bottom-color: var(--border-nav-color);
 }
 
-.navbar-link .is-active,
+.navbar-link.is-active,
 .navbar-link:focus,
 .navbar-link:focus-within,
 .navbar-link:hover,
-a .navbar-item .is-active,
-a .navbar-item:focus,
-a .navbar-item:focus-within,
-a .navbar-item:hover {
+a.navbar-item.is-active,
+a.navbar-item:focus,
+a.navbar-item:focus-within,
+a.navbar-item:hover {
 	color: var(--title-color);
 }
 
-.navbar-item .is-tab .is-active {
+.navbar-item.is-tab.is-active {
 	border-bottom-color: var(--border-nav-color);
 	color: var(--title-color);
 }

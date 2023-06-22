@@ -5,6 +5,7 @@ const userSchema = new mongoose.Schema({
 	username: { type: String, requied: true },
 	guilds: { type: Array, required: true },
 	avatar: { type: String, required: true },
+	date: { type: Date, required: true },
 });
 
 module.exports = mongoose.model('User', userSchema);

@@ -1,9 +1,28 @@
 <%- include('./partials/header') -%>
 <%- include('./partials/nav', { currentPage: 'account' }) -%>
-
-	Username: <%= username %>
-	<br>
-	Id: <%= discordId %>
-	<br>
-
+		<div class="has-text-centered">
+			<h1>
+				Account Information
+			</h1>
+		</div>
+		<h5>
+			Username: <%= username %>
+			<br>
+			Id: <%= discordId %>
+			<br>
+			Last Updated: <%= date %>
+		</h5>
+		<h6>Information Not Valid? Try:</h6>
+		<button class="button is-responsive">
+			<span class="icon">
+				<img src="/Images/refresh.png" class="logo" alt="Refresh Icon">
+			</span>
+			<span>
+				Refresh
+			</span>
+		</button>
+		<h3>
+			Admin of:
+		</h3>
+		<%- include('./partials/server', { servers: server }) -%>
 <%- include('./partials/footer') -%>

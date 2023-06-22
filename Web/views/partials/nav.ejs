@@ -1,4 +1,9 @@
 <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
+    <div class="navbar-brand">
+        <div class="navbar-item">
+          <img src="/Images/zei.png">
+        </div>
+      </div>
     <div class="navbar-menu">
         <div class="navbar-start">
             <a href="/dashboard"
@@ -12,15 +17,9 @@
         </div>
 
         <div class="navbar-end">
-            <a href="/auth/login" class="navbar-item is-tab item">
-                <span class="image" style="margin-right: 5px;">
-                    <img src=" /Images/refresh.png" class="logo">
-                </span>
-            </a>
-
             <a href="/account" class="navbar-item is-tab <%= currentPage === 'account' ? 'is-active' : '' %> item">
                 <span class="image" style="margin-right: 5px;">
-                    <img src="<%= avatarURL %>" class="is-rounded">
+                    <img src="<%= avatarURL %>" class="is-rounded" alt="Avatar">
                 </span>
                 <%= username %>
             </a>
@@ -29,7 +28,7 @@
                 <form action="/auth/logout">
                     <button class="button is-responsive item" type="submit">
                         <span class="image" style="margin-right: 5px;">
-                            <img src="/Images/discord.png" class="logo discord">
+                            <img src="/Images/discord.png" class="logo" alt="Discord Icon">
                         </span>
                         Logout
                     </button>
@@ -39,8 +38,8 @@
 
             <div class="navbar-item">
                 <button class="button is-responsive item" id="toggle-button" style="padding: 0.5rem 0.5rem;">
-                    <img src="/Images/sun.png" id="light" class="is-hidden">
-                    <img src="/Images/moon.png" id="dark" class="is-hidden">
+                    <img src="/Images/sun.png" id="light" class="is-hidden" alt="Sun Icon">
+                    <img src="/Images/moon.png" id="dark" class="is-hidden" alt="Moon Icon">
                 </button>
             </div>
         </div>

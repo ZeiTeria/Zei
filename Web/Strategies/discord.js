@@ -36,6 +36,7 @@ passport.use(new Strategy({
 				user.username = profile.username;
 				user.guilds = profile.guilds;
 				user.avatar = profile.avatar;
+				user.date = new Date();
 				await user.save();
 			}
 
@@ -47,6 +48,7 @@ passport.use(new Strategy({
 				username: profile.username,
 				guilds: profile.guilds,
 				avatar: profile.avatar,
+				date: new Date(),
 			});
 			const savedUser = await newUser.save();
 			done(null, savedUser);
