@@ -7,7 +7,7 @@
     "lint": "npx eslint",
     "ngrok": "ngrok http 3000",
     "package": "node package.js",
-    "start": "node --no-warnings index.js",
+    "start": "node index.js web",
     "start:app": "node --no-warnings index.js app",
     "start:web": "node --no-warnings index.js web",
     "test": "nodemon --no-warnings index.js",
