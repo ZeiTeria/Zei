@@ -68,7 +68,6 @@ module.exports = {
 			.setTitle(`**${folder}** Commands`)
 			.setDescription(`Display a list of available ${folder} commands and their usage.`)
 			.setColor(interaction.client.color.yellow)
-			.setThumbnail('https://cdn.dribbble.com/users/3571186/screenshots/6979987/_1.gif')
 			.setTimestamp();
 
 		const commands = [];
