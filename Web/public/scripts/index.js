@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			closeModal($modal);
 		});
 	}
+
 	function openBox($el) {
 		$el.classList.remove('is-hidden');
 	}
@@ -29,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			});
 		});
 	}
+
 	(document.querySelectorAll('.guild-trigger') || []).forEach(($trigger) => {
 		const modal = $trigger.dataset.target;
 		const box = $trigger.dataset.index;
@@ -56,7 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
 			closeAllBox();
 		});
 	});
-
 	document.addEventListener('keydown', (event) => {
 		const e = event || window.event;
 		if (e.keyCode === 27) {
@@ -81,4 +82,15 @@ document.addEventListener('DOMContentLoaded', () => {
 		light.classList.toggle('is-hidden', !isLightModes);
 		dark.classList.toggle('is-hidden', isLightModes);
 	}
+
+	const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+	$navbarBurgers.forEach(el => {
+		el.addEventListener('click', () => {
+			const target = el.dataset.target;
+			const $target = document.getElementById(target);
+			el.classList.toggle('is-active');
+			$target.classList.toggle('is-active');
+		});
+	});
 });

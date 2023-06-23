@@ -8,6 +8,7 @@
 	--border-nav-color: #ffffff;
 	--image-filter: invert(0%);
 
+	--hover-color: #5db4d1;
 	--button-text-color: #f2f3f5;
 	--link-color: #0015ff;
 	--button-hover-color: #4252ff;
@@ -244,8 +245,18 @@ body {
 
 
 /* Navbar Footer */
-.navbar {
+.navbar,
+.navbar-menu {
 	background-color: var(--accent-color);
+}
+
+.navbar-burger,
+a:hover.navbar-burger {
+	color: var(--title-color)
+}
+
+.navbar-end {
+	display: flex;
 }
 
 .navbar-item.is-tab:focus,

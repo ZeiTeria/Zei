@@ -1,10 +1,15 @@
 <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
-    <!-- <div class="navbar-brand">
+    <div class="navbar-brand">
         <div class="navbar-item">
-          <img src="/Images/zei.png">
+          <img src="/Images/whiteZei.png">
         </div>
-      </div> -->
-    <div class="navbar-menu">
+        <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </a>
+    </div>
+    <div class="navbar-menu" id="navMenu">
         <div class="navbar-start">
             <a href="/dashboard"
                 class="navbar-item is-tab <%= currentPage === 'dashboard' ? 'is-active disabled' : '' %> item">
@@ -15,18 +20,21 @@
                 Support
             </a>
         </div>
-
         <div class="navbar-end">
-            <a href="/account" class="navbar-item is-tab <%= currentPage === 'account' ? 'is-active' : '' %> item">
-                <span class="image" style="margin-right: 5px;">
-                    <img src="<%= avatarURL %>" class="is-rounded" alt="Avatar">
-                </span>
-                <%= username %>
-            </a>
+            <div class="navbar-item <%= currentPage === 'account' ? 'disabled' : '' %> item">
+                <form action="/account" method="get">
+                    <button class="button item" type="submit">
+                        <span class="image" style="margin-right: 5px;">
+                            <img src="<%= avatarURL %>" class="is-rounded" alt="Avatar">
+                        </span>
+                        <%= username %>
+                    </button>
+                </form>
+            </div>
 
-            <div class="navbar-item">
+            <div class="navbar-item item">
                 <form action="/auth/logout">
-                    <button class="button is-responsive item" type="submit">
+                    <button class="button item" type="submit">
                         <span class="image" style="margin-right: 5px;">
                             <img src="/Images/discord.png" class="logo" alt="Discord Icon">
                         </span>
@@ -36,10 +44,10 @@
             </div>
 
 
-            <div class="navbar-item">
-                <button class="button is-responsive item" id="toggle-button" style="padding: 0.5rem 0.5rem;">
-                    <img src="/Images/sun.png" id="light" class="is-hidden" alt="Sun Icon">
-                    <img src="/Images/moon.png" id="dark" class="is-hidden" alt="Moon Icon">
+            <div class="navbar-item item">
+                <button class="button item" id="toggle-button" style="padding: 0.5rem 0.5rem;">
+                    <img src="/Images/sun.png" id="light" class="is-hidden logo" alt="Sun Icon">
+                    <img src="/Images/moon.png" id="dark" class="is-hidden logo" alt="Moon Icon">
                 </button>
             </div>
         </div>

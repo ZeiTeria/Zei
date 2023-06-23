@@ -16,7 +16,7 @@ require('dotenv').config();
 require('./Strategies/discord');
 require('colors');
 
-// const httpPort = process.env.PORT;
+const httpPort = process.env.PORT;
 const httpsPort = process.env.SPORT;
 let ports = 3000;
 
@@ -69,10 +69,6 @@ app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, './Views'));
 app.use(express.static(path.join(__dirname, './Public')));
 
-app.use('/test', (req, res) => {
-	res.render('test');
-});
-
 app.use('/account', accountRoute);
 app.use('/auth', authRoute);
 app.use('/dashboard', dashboardRoute);
@@ -95,16 +91,16 @@ function startServer(port) {
 	});
 
 
-	server.listen(port, () => {
-		if (port === '443') {
-			console.log('[ON]'.green + ` Listening on  https://localhost or https://localhost:${port}`);
-		}
-		else {
-			console.log('[ON]'.green + ` Listening on https://localhost:${port}`);
-		}
-	});
-
-	// app.listen(httpPort, () => {
-	// 	console.log('[ON]'.green + ` Listening on http:/localhost:${httpPort}`);
+	// server.listen(port, () => {
+	// 	if (port === '443') {
+	// 		console.log('[ON]'.green + ` Listening on  https://localhost or https://localhost:${port}`);
+	// 	}
+	// 	else {
+	// 		console.log('[ON]'.green + ` Listening on https://localhost:${port}`);
+	// 	}
 	// });
+
+	app.listen(httpPort, () => {
+		console.log('[ON]'.green + ` Listening on http:/localhost:${httpPort}`);
+	});
 }
