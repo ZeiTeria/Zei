@@ -1,2 +1,47 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Build output
+dist/
+build/
+out/
+tmp/
+*.tsbuildinfo
+
+# Environment variables
 .env
-node_modules
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Testing
+coverage/
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Compiled binary addons
+**/*.node
+
+# Debugging in Chrome
+node_modules/
