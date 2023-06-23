@@ -28,13 +28,22 @@ passport.use(new Strategy({
 		const user = await discordUserSchema.findOne({
 			discordId: profile.id,
 		});
+		let avatarUrl;
+
+		if (!profile.avatar) {
+			avatarUrl = 'https://cdn.discordapp.com/embed/avatars/0.png';
+		}
+		else {
+			avatarUrl = `https://cdn.discordapp.com/avatars/${profile.id}/${profile.avatar}.webp`;
+		}
+
 		if (user) {
 			const userDataChanged = JSON.stringify(user.toObject()) !== JSON.stringify(profile);
 
 			if (userDataChanged) {
 				user.username = profile.username;
 				user.guilds = profile.guilds;
-				user.avatar = profile.avatar;
+				user.avatarURL = avatarUrl;
 				user.date = new Date();
 				await user.save();
 			}
@@ -46,7 +55,7 @@ passport.use(new Strategy({
 				discordId: profile.id,
 				username: profile.username,
 				guilds: profile.guilds,
-				avatar: profile.avatar,
+				avatarURL: avatarUrl,
 				date: new Date(),
 			});
 			const savedUser = await newUser.save();

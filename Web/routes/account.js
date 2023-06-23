@@ -48,7 +48,7 @@ router.get('/', isAuthorized, async (req, res) => {
 		discordId: req.user.discordId,
 		guilds: userGuilds,
 		server: mutualGuilds,
-		avatarURL: `https://cdn.discordapp.com/avatars/${req.user.discordId}/${req.user.avatar}.webp`,
+		avatarURL: req.user.avatarURL,
 		date: formatDate(req.user.date),
 	});
 });

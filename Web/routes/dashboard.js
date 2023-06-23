@@ -37,7 +37,7 @@ router.get('/', isAuthorized, async (req, res) => {
 		discordId: req.user.discordId,
 		guilds: userGuilds,
 		server: mutualGuilds,
-		avatarURL: `https://cdn.discordapp.com/avatars/${req.user.discordId}/${req.user.avatar}.webp`,
+		avatarURL: req.user.avatarURL,
 	});
 });
 
@@ -55,7 +55,7 @@ router.get('/:guildId', isAuthorized, async (req, res) => {
 				username: req.user.username,
 				discordId: req.user.discordId,
 				guilds: userGuild,
-				avatarURL: `https://cdn.discordapp.com/avatars/${req.user.discordId}/${req.user.avatar}.webp`,
+				avatarURL: req.user.avatarURL,
 			});
 		}
 		else {

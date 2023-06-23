@@ -28,6 +28,8 @@ else {
 packageJson.version = versionParts.join('.');
 fs.writeFileSync('package.json', JSON.stringify(packageJson, null, 2));
 
+console.log(`[${packageJson.version}]`.green + ' Version updated');
+
 exec('npm install', (error, stdout, stderr) => {
 	if (error) {
 		console.error('[ERROR]'.red + ` Executing 'npm install': ${error.message}`);

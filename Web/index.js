@@ -4,6 +4,8 @@ const session = require('express-session');
 const passport = require('passport');
 const path = require('path');
 const MongoStore = require('connect-mongo');
+const fs = require('fs');
+const https = require('https');
 
 const accountRoute = require('./Routes/account');
 const authRoute = require('./Routes/auth');
@@ -14,10 +16,17 @@ require('dotenv').config();
 require('./Strategies/discord');
 require('colors');
 
-const port = process.env.PORT || 3001;
+// const httpPort = process.env.PORT;
+const httpsPort = process.env.SPORT;
+let ports = 3000;
 
 // App
 const app = express();
+
+const options = {
+	key: fs.readFileSync('./Certificates/localhost-key.pem'),
+	cert: fs.readFileSync('./Certificates/localhost.pem'),
+};
 
 function isAuthorized(req, res, next) {
 	if (req.user) {
@@ -74,6 +83,28 @@ app.use('/', isAuthorized, (req, res) => {
 });
 
 // Listen
-app.listen(port, () => {
-	console.log('[ON]'.green + ` Listening on http:/localhost:${port}`);
-});
+startServer(httpsPort);
+
+function startServer(port) {
+	const server = https.createServer(options, app);
+	server.once('error', (err) => {
+		if (err.code === 'EADDRINUSE') {
+			ports++;
+			startServer(ports, true);
+		}
+	});
+
+
+	server.listen(port, () => {
+		if (port === '443') {
+			console.log('[ON]'.green + ` Listening on  https://localhost or https://localhost:${port}`);
+		}
+		else {
+			console.log('[ON]'.green + ` Listening on https://localhost:${port}`);
+		}
+	});
+
+	// app.listen(httpPort, () => {
+	// 	console.log('[ON]'.green + ` Listening on http:/localhost:${httpPort}`);
+	// });
+}

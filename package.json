@@ -1,13 +1,13 @@
 {
   "name": "zei",
-  "version": "1.1.38",
+  "version": "1.1.40",
   "description": "Bot For Zei Family",
   "main": "index.js",
   "scripts": {
     "lint": "npx eslint",
-    "ngrok": "ngrok http 3000",
+    "ngrok": "ngrok http 443",
     "package": "node package.js",
-    "start": "node index.js web",
+    "start": "node --no-warnings index.js",
     "start:app": "node --no-warnings index.js app",
     "start:web": "node --no-warnings index.js web",
     "test": "nodemon --no-warnings index.js",
