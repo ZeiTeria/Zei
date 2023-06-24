@@ -25,7 +25,7 @@
                     Gmail: <a href="mailto:zteriazei@gmail.com" rel="noopener noreferrer">zteriazei@gmail.com</a>
                 </h5>
             </div>
-            <div class="media-content" style="margin-left: 1rem;">
+            <div class="media-content">
                 <form class="box"
                     onsubmit="sendBugReport(event, '<%= discordId %>', '<%= avatarURL %>', '<%= username %>', '<%= webhookURL %>')">
                     <div class="field">
@@ -39,11 +39,11 @@
                         <label class="label">Bug Screenshot/File</label>
                         <div class="control">
                           <input type="file" class="is-hidden" accept="image/*,video/*,.zip,.rar,.7z,.doc,.docx,.pdf,.txt" id="fileInput" multiple>
-                          <label class="button is-responsive" for="fileInput" id="fileButton">Upload</label>
+                          <label class="button" for="fileInput" id="fileButton">Upload</label>
                         </div>
                         <div id="filePreview" class="file-preview is-hidden"></div>
                       </div>                      
-                    <button class="button is-responsive" type="submit" id="submitButton">Submit</button>
+                    <button class="button" type="submit" id="submitButton">Submit</button>
                 </form>
             </div>
         </div>

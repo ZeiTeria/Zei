@@ -1,9 +1,14 @@
 const fs = require('fs');
-const { exec } = require('child_process');
+// const { exec } = require('child_process');
 require('colors');
 
 // Read the current version from package.json
-const packageJson = JSON.parse(fs.readFileSync('package.json'));
+const packageJsonPath = 'package.json';
+const packageLockJsonPath = 'package-lock.json';
+
+const packageJson = JSON.parse(fs.readFileSync(packageJsonPath));
+const packageLockJson = JSON.parse(fs.readFileSync(packageLockJsonPath));
+
 const currentVersion = packageJson.version;
 
 // Increment the version
@@ -24,19 +29,24 @@ else {
 	versionParts[2] = (patch + 1).toString();
 }
 
-// Update the package.json with the new version
-packageJson.version = versionParts.join('.');
-fs.writeFileSync('package.json', JSON.stringify(packageJson, null, 2));
+const newVersion = versionParts.join('.');
 
-console.log(`[${packageJson.version}]`.green + ' Version updated');
+packageJson.version = newVersion;
+packageLockJson.version = newVersion;
+packageLockJson.packages['']['version'] = newVersion;
 
-exec('npm install', (error, stdout, stderr) => {
-	if (error) {
-		console.error('[ERROR]'.red + ` Executing 'npm install': ${error.message}`);
-		return;
-	}
-	if (stderr) {
-		console.error('[WARNING]'.red + ` NPM install: ${stderr}`);
-	}
-	console.log('[OUTPUT]'.yellow + ` : ${stdout}`);
-});
+fs.writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2));
+fs.writeFileSync(packageLockJsonPath, JSON.stringify(packageLockJson, null, 2));
+
+console.log(`[${newVersion}]`.green + ' Version updated');
+
+// exec('npm install', (error, stdout, stderr) => {
+// 	if (error) {
+// 		console.error('[ERROR]'.red + ` Executing 'npm install': ${error.message}`);
+// 		return;
+// 	}
+// 	if (stderr) {
+// 		console.error('[WARNING]'.red + ` NPM install: ${stderr}`);
+// 	}
+// 	console.log('[OUTPUT]'.yellow + ` : ${stdout}`);
+// });
