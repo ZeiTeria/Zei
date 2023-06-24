@@ -1,8 +1,10 @@
 <nav class="navbar is-fixed-top" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
-        <div class="navbar-item">
-          <img src="/Images/whiteZei.png">
-        </div>
+        <a class="navbar-item" href="/">
+            <span class="icon">
+                <i class="fas fa-home"></i>
+            </span>
+        </a>
         <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
             <span aria-hidden="true"></span>
             <span aria-hidden="true"></span>
@@ -11,31 +13,24 @@
     </div>
     <div class="navbar-menu" id="navMenu">
         <div class="navbar-start">
-            <a href="/dashboard"
-                class="navbar-item is-tab <%= currentPage === 'dashboard' ? 'is-active disabled' : '' %> item">
+            <a href="/dashboard" class="navbar-item <%= currentPage === 'dashboard' ? 'disabled' : '' %> item">
                 Dashboard
             </a>
-            <a href="/support"
-                class="navbar-item is-tab <%= currentPage === 'support' ? 'is-active disabled' : '' %> item">
+            <a href="/support" class="navbar-item <%= currentPage === 'support' ? 'disabled' : '' %> item">
                 Support
             </a>
         </div>
         <div class="navbar-end">
-            <div class="navbar-item <%= currentPage === 'account' ? 'disabled' : '' %> item">
-                <form action="/account" method="get">
-                    <button class="button item" type="submit">
-                        <span class="image" style="margin-right: 5px;">
-                            <img src="<%= avatarURL %>" class="is-rounded" alt="Avatar">
-                        </span>
-                        <%= username %>
-                    </button>
-                </form>
-            </div>
+            <a href="/account" class="navbar-item <%= currentPage === 'account' ? 'disabled' : '' %>">
+                <span class="image border">
+                    <img src="<%= avatarURL %>" class="is-rounded" alt="Avatar">
+                </span>
+            </a>
 
-            <div class="navbar-item item">
+            <div class="navbar-item">
                 <form action="/auth/logout">
-                    <button class="button item" type="submit">
-                        <span class="image" style="margin-right: 5px;">
+                    <button class="button" type="submit">
+                        <span class="icon image" style="margin-right: 5px;">
                             <img src="/Images/discord.png" class="logo" alt="Discord Icon">
                         </span>
                         Logout
@@ -44,10 +39,13 @@
             </div>
 
 
-            <div class="navbar-item item">
-                <button class="button item" id="toggle-button" style="padding: 0.5rem 0.5rem;">
-                    <img src="/Images/sun.png" id="light" class="is-hidden logo" alt="Sun Icon">
-                    <img src="/Images/moon.png" id="dark" class="is-hidden logo" alt="Moon Icon">
+            <div class="navbar-item">
+                <button class="button" id="toggle-button">
+                    <span class="icon image">
+                        <img src="/Images/sun.png" id="light" class="is-hidden logo" alt="Sun Icon">
+                        <img src="/Images/moon.png" id="dark" class="is-hidden logo" alt="Moon Icon">
+                    </span>
+
                 </button>
             </div>
         </div>

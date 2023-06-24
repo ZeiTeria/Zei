@@ -10,6 +10,7 @@ const https = require('https');
 const accountRoute = require('./Routes/account');
 const authRoute = require('./Routes/auth');
 const dashboardRoute = require('./Routes/dashboard');
+const homeRoute = require('./Routes/home');
 const supportRoute = require('./Routes/support');
 
 require('dotenv').config();
@@ -27,15 +28,6 @@ const options = {
 	key: fs.readFileSync('./Certificates/localhost-key.pem'),
 	cert: fs.readFileSync('./Certificates/localhost.pem'),
 };
-
-function isAuthorized(req, res, next) {
-	if (req.user) {
-		res.redirect('/dashboard');
-	}
-	else {
-		next();
-	}
-}
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -73,10 +65,7 @@ app.use('/account', accountRoute);
 app.use('/auth', authRoute);
 app.use('/dashboard', dashboardRoute);
 app.use('/support', supportRoute);
-
-app.use('/', isAuthorized, (req, res) => {
-	res.render('home');
-});
+app.use('/', homeRoute);
 
 // Listen
 startServer(httpsPort);

@@ -8,9 +8,17 @@
 	--border-nav-color: #ffffff;
 	--image-filter: invert(0%);
 
+	--transition-type: 0.175s ease-in-out;
+	--transition:
+	background-color var(--transition-type),
+	border var(--transition-type),
+	color var(--transition-type),
+	filter var(--transition-type);
+	
 	--hover-color: #5db4d1;
-	--button-text-color: #f2f3f5;
 	--link-color: #0015ff;
+
+	--button-text-color: #f2f3f5;
 	--button-hover-color: #4252ff;
 }
 
@@ -50,26 +58,31 @@ body {
 	margin: 0;
 	padding: 0;
 	font-size: 1rem;
+	transition: var(--transition);
 }
 
 .hero-body {
 	padding: 2.5rem 2.5rem;
 	padding-bottom: 1rem;
+	transition: var(--transition);
 }
 
 /* Text */
 .content {
 	color: var(--text-color);
 	font-size: 1rem;
+	transition: var(--transition);
 }
 
 .item {
 	color: var(--title-color);
 	font-size: 1rem;
+	transition: var(--transition);
 }
 
 .content a {
 	color: var(--link-color);
+	transition: var(--transition);
 }
 
 .content a:hover {
@@ -79,44 +92,53 @@ body {
 
 .content figcaption {
 	color: var(--subtitle-color);
+	transition: var(--transition);
 }
 
 .content h1 {
 	color: var(--title-color);
 	font-size: 2.5rem;
+	transition: var(--transition);
 }
 
 .content h2 {
 	color: var(--title-color);
 	font-size: 2rem;
+	transition: var(--transition);
 }
 
 .content h3 {
 	color: var(--title-color);
 	font-size: 1.75rem;
+	transition: var(--transition);
 }
 
 .content h4 {
 	color: var(--title-color);
 	font-size: 1.5rem;
+	transition: var(--transition);
 }
 
 .content h5 {
 	color: var(--title-color);
 	font-size: 1.25rem;
+	transition: var(--transition);
 }
 
 .content h6 {
 	color: var(--title-color);
 	font-size: 1rem;
+	transition: var(--transition);
 }
 
 .content label {
 	color: var(--title-color);
+	transition: var(--transition);
 }
 
 .content strong {
 	color: var(--title-color);
+	transition: var(--transition);
 }
 
 /* Box */
@@ -128,18 +150,17 @@ body {
 	background-color: var(--accent-color);
 	color: var(--text-color);
 	border: none;
+	transition: var(--transition);
 }
 
 .content blockquote {
 	border-left-color: var(--border-nav-color);
 }
 
-.content input::placeholder {
-	color: var(--text-color);
-}
-
+.content input::placeholder,
 .content textarea::placeholder {
 	color: var(--text-color);
+	transition: var(--transition);
 }
 
 .content .box input,
@@ -147,6 +168,7 @@ body {
 	color: var(--text-color);
 	background-color: var(--background-color);
 	border: none;
+	transition: var(--transition);
 }
 
 .content .box input:focus,
@@ -157,6 +179,7 @@ body {
 .content .box input::placeholder,
 .content .box textarea::placeholder {
 	color: var(--subtitle-color);
+	transition: var(--transition);
 }
 
 
@@ -164,29 +187,44 @@ body {
 .content table thead td,
 .content table thead th {
 	color: var(--title-color);
+	transition: var(--transition);
 }
 
 .content table td,
 .content table th {
 	border-color: var(--border-nav-color);
+	transition: var(--transition);
 }
 
 /* Allign */
 .content ul {
 	margin-left: 1em;
+	transition: var(--transition);
 }
 
 .content figure {
 	margin-left: 1em;
 	margin-right: 1em;
 	text-align: center;
+	transition: var(--transition);
 }
 
 
 /* Image */
-.image-row {
-	display: flex;
-	flex-wrap: wrap;
+.border {
+	border: 2px solid var(--title-color);
+	border-radius: 50%;
+	transition: var(--transition);
+}
+
+.navbar-item:hover .border {
+	border-color: var(--button-hover-color);
+}
+
+.fa,
+.fas {
+	color: var(--title-color);
+	transition: var(--transition);
 }
 
 .file-preview {
@@ -194,17 +232,23 @@ body {
 	margin-top: 0.75em;
 }
 
-.preview-icon {
-	width: 64px;
-	margin-right: 0.5em;
+.image-row {
+	display: flex;
+	flex-wrap: wrap;
 }
 
 .logo {
 	filter: var(--image-filter);
+	transition: var(--transition);
 }
 
 .button:hover .logo {
 	filter: invert(0%);
+}
+
+.preview-icon {
+	width: 64px;
+	margin-right: 0.5em;
 }
 
 /* Button */
@@ -213,6 +257,7 @@ body {
 	border: transparent;
 	color: var(--title-color);
 	box-shadow: none;
+	transition: var(--transition);
 }
 
 .button:hover {
@@ -248,11 +293,13 @@ body {
 .navbar,
 .navbar-menu {
 	background-color: var(--accent-color);
+	transition: var(--transition);
 }
 
 .navbar-burger,
 a:hover.navbar-burger {
-	color: var(--title-color)
+	color: var(--title-color);
+	transition: var(--transition);
 }
 
 .navbar-end {
@@ -272,16 +319,18 @@ a.navbar-item.is-active,
 a.navbar-item:focus,
 a.navbar-item:focus-within,
 a.navbar-item:hover {
-	color: var(--title-color);
+	color: var(--button-hover-color);
+	background-color: var(--accent-color);
 }
 
 .navbar-item.is-tab.is-active {
 	border-bottom-color: var(--border-nav-color);
-	color: var(--title-color);
+	color: var(--button-hover-color);
 }
 
 .footer {
 	flex-shrink: 0;
 	background-color: var(--accent-color);
 	padding: 1.5rem;
+	transition: var(--transition);
 }
