@@ -12,13 +12,18 @@
 	Server Statistics
 </h2>
 <ul>
-    <li>Total Servers: test</li>
-    <li>Total Users: test</li>
+    <li>Total Servers: <%= serverCount %></li>
+    <li>Total Users: <%= userCount %></li>
 </ul>
 
 <h2>
 	Bot Features
 </h2>
+<ul>
+    <% for (let i = 0; i < features.length; i++) { %>
+      <li><%= features[i].name %>: <%= features[i].description %></li>
+    <% } %>
+</ul>
 
 
 <h2>
@@ -27,6 +32,15 @@
 <p>
 	To invite <strong>Zei</strong> to your server, simply click <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&scope=bot&permissions=8">here</a>.
 </p>
+
+<p>
+	Once the bot is in your server, you can use the following commands to interact with it:
+</p>
+  <ul>
+    <% for (let i = 0; i < commands.length; i++) { %>
+      <li><%= commands[i].name %>: <%= commands[i].description %></li>
+    <% } %>
+  </ul>
 
 <p>
 	If you need any assistance or have questions, feel free to join our <a href="https://discord.gg/BZG8Na9gkP">support server</a> for help.

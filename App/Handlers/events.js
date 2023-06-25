@@ -33,10 +33,12 @@ async function saveGuilds(client) {
 	try {
 		await guildSchema.deleteMany();
 		const guilds = await client.guilds.cache;
+
 		const guildData = guilds.map(guild => ({
 			id: guild.id,
 			name: guild.name,
 			icon: guild.icon,
+			users: guild.memberCount,
 		}));
 
 		for (const guild of guildData) {
@@ -44,6 +46,7 @@ async function saveGuilds(client) {
 				id: guild.id,
 				name: guild.name,
 				icon: guild.icon,
+				users: guild.users,
 			});
 		}
 
