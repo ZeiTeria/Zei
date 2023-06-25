@@ -13,15 +13,18 @@
     </div>
     <div class="navbar-menu" id="navMenu">
         <div class="navbar-start">
-            <a href="/dashboard" class="navbar-item <%= currentPage === 'dashboard' ? 'disabled' : '' %> item">
+            <a href="/dashboard" class="navbar-item <%= currentPage === 'dashboard' ? '' : '' %> item">
                 Dashboard
             </a>
-            <a href="/support" class="navbar-item <%= currentPage === 'support' ? 'disabled' : '' %> item">
+            <a href="/support" class="navbar-item <%= currentPage === 'support' ? '' : '' %> item">
                 Support
+            </a>
+            <a href="/game" class="navbar-item <%= currentPage === 'game' ? '' : '' %> item">
+                Games
             </a>
         </div>
         <div class="navbar-end">
-            <a href="/account" class="navbar-item <%= currentPage === 'account' ? 'disabled' : '' %>">
+            <a href="/account" class="navbar-item <%= currentPage === 'account' ? '' : '' %>">
                 <span class="image border">
                     <img src="<%= avatarURL %>" class="is-rounded" alt="Avatar">
                 </span>
