@@ -65,14 +65,22 @@ app.use(compression());
 
 app.enable('trust proxy');
 
+// Error handling middleware
+app.use(function(err, req, res, next) {
+	const statusCode = err.status || 500;
+
+	res.status(statusCode).render(`error/${statusCode}`, { error: err });
+});
+
 app.use('/account', accountRoute);
 app.use('/auth', authRoute);
 app.use('/dashboard', dashboardRoute);
 app.use('/game', gameRoute);
 app.use('/support', supportRoute);
 app.use('/', homeRoute);
-app.use(function(req, res) {
-	res.status(404).render('404');
+
+app.use(function(req, res, next) {
+	res.status(404).render('error/404');
 });
 
 // Listen

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 const { Router } = require('express');
 require('dotenv').config();
 const router = Router();
@@ -13,6 +14,12 @@ function isAuthorized(req, res, next) {
 		res.render('main');
 	}
 }
+
+router.use(function(err, req, res, next) {
+	const statusCode = err.status || 500;
+
+	res.status(statusCode).render(`error/${statusCode}`, { error: err });
+});
 
 router.get('/', isAuthorized, async (req, res) => {
 	try {
@@ -55,6 +62,10 @@ router.get('/', isAuthorized, async (req, res) => {
 		console.error('[ERROR]'.red + ` ${error}`);
 		res.status(500).render('500');
 	}
+});
+
+router.use(function(req, res, next) {
+	res.status(404).render('error/404');
 });
 
 module.exports = router;

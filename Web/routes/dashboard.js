@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 const { Router } = require('express');
 const router = Router();
 require('colors');
@@ -18,6 +19,12 @@ async function getGuildData() {
 	const guildData = await guildSchema.find();
 	return guildData;
 }
+
+router.use(function(err, req, res, next) {
+	const statusCode = err.status || 500;
+
+	res.status(statusCode).render(`error/${statusCode}`, { error: err });
+});
 
 router.get('/', isAuthorized, async (req, res) => {
 	const servers = await getGuildData();
@@ -76,5 +83,8 @@ router.get('/:guildId', isAuthorized, async (req, res) => {
 	}
 });
 
+router.use(function(req, res, next) {
+	res.status(404).render('error/404');
+});
 
 module.exports = router;

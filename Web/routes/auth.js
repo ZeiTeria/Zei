@@ -1,6 +1,13 @@
+/* eslint-disable no-unused-vars */
 const { Router } = require('express');
 const passport = require('passport');
 const router = Router();
+
+router.use(function(err, req, res, next) {
+	const statusCode = err.status || 500;
+
+	res.status(statusCode).render(`error/${statusCode}`, { error: err });
+});
 
 router.get('/login', passport.authenticate('discord'));
 
@@ -25,6 +32,10 @@ router.get('/logout', (req, res) => {
 
 router.get('/', (req, res) => {
 	res.redirect('/');
+});
+
+router.use(function(req, res, next) {
+	res.status(404).render('error/404');
 });
 
 module.exports = router;

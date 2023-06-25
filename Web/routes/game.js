@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 const { Router } = require('express');
 const fs = require('fs');
 require('dotenv').config();
@@ -11,6 +12,12 @@ function isAuthorized(req, res, next) {
 		res.redirect('/');
 	}
 }
+
+router.use(function(err, req, res, next) {
+	const statusCode = err.status || 500;
+
+	res.status(statusCode).render(`error/${statusCode}`, { error: err });
+});
 
 router.get('/', isAuthorized, (req, res) => {
 	const option = {
@@ -31,7 +38,7 @@ router.get('/:name', isAuthorized, (req, res) => {
 
 	fs.access(viewPath, fs.constants.F_OK, (err) => {
 		if (err) {
-			res.status(404).render('404');
+			res.status(404).render('error/404');
 		}
 		else {
 			const option = {
@@ -46,6 +53,10 @@ router.get('/:name', isAuthorized, (req, res) => {
 			res.render(`games/${name}`, option);
 		}
 	});
+});
+
+router.use(function(req, res, next) {
+	res.status(404).render('error/404');
 });
 
 module.exports = router;
