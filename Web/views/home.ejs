@@ -1,26 +1,39 @@
-<%- include('./partials/header') -%>
-<%- include('./partials/nav', { currentPage: 'home' }) -%>
-<div class="content has-text-centered">
-		<h1>
-			Welcome to Zei Family Website!
-		</h1>
-		<h2>
-			Hello, I'm ZTeria Zei.
-			<br>
-			This website is dedicated to the Zei Family!
-		</h2>
-		<h3>
-			Start by logging in with your Discord account.
-		</h3>
+<%- include('./partials/header', { currentPage: 'Home' }) -%>
+<%- include('./partials/nav', { currentPage: 'Home' }) -%>
 
-		</h3>
-		<form action="/auth/login">
-			<button class="button is-large" type="submit">
-				<span class="icon">
-					<img src="/Images/discord.png" class="logo">
-				</span>
-				<span>Login</span>
-			</button>
-		</form>
-	</div>
+<h1>
+	Welcome to Zei Family Website!
+</h1>
+<p>
+	Zei is a powerful Discord bot that offers a range of features to enhance your server experience. Here's a quick overview of what our bot can do:
+</p>
+
+<h2>
+	Server Statistics
+</h2>
+<ul>
+    <li>Total Servers: test</li>
+    <li>Total Users: test</li>
+</ul>
+
+<h2>
+	Bot Features
+</h2>
+
+
+<h2>
+	Getting Started
+</h2>
+<p>
+	To invite <strong>Zei</strong> to your server, simply click <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&scope=bot&permissions=8">here</a>.
+</p>
+
+<p>
+	If you need any assistance or have questions, feel free to join our <a href="https://discord.gg/BZG8Na9gkP">support server</a> for help.
+</p>
+
+<p>
+	Thank you for choosing <strong>Zei</strong>!
+</p>
+
 <%- include('./partials/footer') -%>

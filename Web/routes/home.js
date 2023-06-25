@@ -7,18 +7,20 @@ function isAuthorized(req, res, next) {
 		next();
 	}
 	else {
-		res.render('unauthorized');
+		res.render('main');
 	}
 }
 
 router.get('/', isAuthorized, (req, res) => {
-	res.render('home', {
+	const option = {
 		username: req.user.username,
 		discordId: req.user.discordId,
 		guilds: req.user.guilds,
 		avatarURL: req.user.avatarURL,
 		webhookURL: process.env.WEBHOOK,
-	});
+		clientId: process.env.CLIENT,
+	};
+	res.render('home', option);
 });
 
 module.exports = router;

@@ -1,28 +1,32 @@
-<%- include('./partials/header') -%>
-<%- include('./partials/nav', { currentPage: 'account' }) -%>
-		<div class="has-text-centered">
-			<h1>
-				Account Information
-			</h1>
-		</div>
-		<h5>
-			Username: <%= username %>
-			<br>
-			Id: <%= discordId %>
+<%- include('./partials/header', { currentPage: 'Account' }) -%>
+<%- include('./partials/nav', { currentPage: 'Account' }) -%>
+
+<div class="has-text-centered">
+	<h1>
+		Account Information
+	</h1>
+</div>
+<h5>
+	Username: <%= username %>
+		<br>
+		Id: <%= discordId %>
 			<br>
 			Last Updated: <%= date %>
-		</h5>
-		<h6>Information Not Valid? Try:</h6>
-		<button class="button">
-			<span class="icon">
-				<img src="/Images/refresh.png" class="logo" alt="Refresh Icon">
-			</span>
-			<span>
-				Refresh
-			</span>
-		</button>
-		<h3>
-			Admin of:
-		</h3>
-		<%- include('./partials/server', { servers: server }) -%>
-<%- include('./partials/footer') -%>
+</h5>
+<h6>Information Not Valid? Try:</h6>
+<form action="/auth/login">
+	<button class="button">
+		<span class="icon">
+			<img src="/Images/refresh.png" class="logo" alt="Refresh Icon">
+		</span>
+		<span>
+			Refresh
+		</span>
+	</button>
+</form>
+<h3>
+	Admin of:
+</h3>
+<%- include('./modules/server', { servers: server }) -%>
+
+	<%- include('./partials/footer') -%>

@@ -43,14 +43,18 @@ router.get('/', isAuthorized, async (req, res) => {
 		}
 	}
 
-	res.render('account', {
+	const option = {
 		username: req.user.username,
 		discordId: req.user.discordId,
 		guilds: userGuilds,
 		server: mutualGuilds,
 		avatarURL: req.user.avatarURL,
+		webhookURL: process.env.WEBHOOK,
+		clientId: process.env.CLIENT,
 		date: formatDate(req.user.date),
-	});
+	};
+
+	res.render('account', option);
 });
 
 module.exports = router;

@@ -1,14 +1,14 @@
-<%- include('./partials/header') -%>
-<%- include('./partials/nav', { currentPage: 'dashboard' }) -%>
+<%- include('./partials/header', { currentPage: 'Dashboard' }) -%>
+<%- include('./partials/nav', { currentPage: 'Dashboard' }) -%>
 
 <h1>
 	Manageable Server
 </h1>
-<%- include('./partials/server', { servers: server }) -%>
+<%- include('./modules/server', { servers: server }) -%>
 
 <h1>
 	Server Joined
 </h1>
-<%- include('./partials/guild', { guilds: guilds }) -%>
+<%- include('./modules/guild', { guilds: guilds }) -%>
 
 <%- include('./partials/footer') -%>

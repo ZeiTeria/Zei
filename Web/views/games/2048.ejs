@@ -1,0 +1,43 @@
+<%- include('../partials/header', { currentPage: 'Game | 2048' }) -%>
+<%- include('../partials/nav', { currentPage: 'Game | 2048' }) -%>
+
+<style>
+	#board {
+		width: 240px;
+		height: 240px;
+		margin: 0 auto;
+		position: relative;
+	}
+
+	.tile {
+		position: absolute;
+		width: 54px;
+		height: 54px;
+		font-size: 24px;
+		text-align: center;
+		justify-content: center;
+		background-color: var(--accent-color);
+		color: var(--title-color);
+		border-radius: 6px;
+		transition: all 0.1s;
+		line-height: 54px;
+		font-weight: bold;
+	}
+</style>
+
+<div class="game has-text-centered">
+	<h1>
+		2048 Game
+	</h1>
+	<div class="game-container">
+		<h3 id="score">Score: 0</h3>
+		<div id="board"></div>
+		<div id="game-over" class="is-hidden">
+			<h3>Game Over!</h3>
+			<button class="button" id="restart-btn">Restart</button>
+		</div>
+	</div>
+	<script src="/Scripts/2048.js"></script>
+</div>
+
+<%- include('../partials/footer') -%>

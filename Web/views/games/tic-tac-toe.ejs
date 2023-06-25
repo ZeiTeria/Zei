@@ -1,0 +1,48 @@
+<%- include('../partials/header', { currentPage: 'Game | Tic Tac Toe' }) -%>
+<%- include('../partials/nav', { currentPage: 'Game | Tic Tac Toe' }) -%>
+
+<style>
+	.content .table-container {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.content .table-container .table td {
+		width: 50px;
+		height: 50px;
+		text-align: center;
+		font-size: 19px;
+		cursor: pointer;
+	}
+</style>
+
+<div class="game has-text-centered">
+	<h1>
+		Tic Tac Toe
+	</h1>
+	<div class="table-container">
+		<table class="table is-bordered" style="width: auto;">
+			<tr>
+				<td onclick="makeMove(0, 0)"></td>
+				<td onclick="makeMove(0, 1)"></td>
+				<td onclick="makeMove(0, 2)"></td>
+			</tr>
+			<tr>
+				<td onclick="makeMove(1, 0)"></td>
+				<td onclick="makeMove(1, 1)"></td>
+				<td onclick="makeMove(1, 2)"></td>
+			</tr>
+			<tr>
+				<td onclick="makeMove(2, 0)"></td>
+				<td onclick="makeMove(2, 1)"></td>
+				<td onclick="makeMove(2, 2)"></td>
+			</tr>
+		</table>
+	</div>
+	<p id="message"></p>
+	<button class="button" onclick="resetGame()">Restart</button>
+	<script src="/Scripts/tic-tac-toe.js"></script>
+</div>
+
+<%- include('../partials/footer') -%>

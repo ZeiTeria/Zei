@@ -32,13 +32,17 @@ router.get('/', isAuthorized, async (req, res) => {
 		}
 	}
 
-	res.render('dashboard', {
+	const option = {
 		username: req.user.username,
 		discordId: req.user.discordId,
 		guilds: userGuilds,
 		server: mutualGuilds,
 		avatarURL: req.user.avatarURL,
-	});
+		webhookURL: process.env.WEBHOOK,
+		clientId: process.env.CLIENT,
+	};
+
+	res.render('dashboard', option);
 });
 
 router.get('/:guildId', isAuthorized, async (req, res) => {
@@ -51,12 +55,16 @@ router.get('/:guildId', isAuthorized, async (req, res) => {
 
 		if (user) {
 			const userGuild = user.guilds.find((g) => g.id === guildId);
-			res.render('setting', {
+			const option = {
 				username: req.user.username,
 				discordId: req.user.discordId,
 				guilds: userGuild,
 				avatarURL: req.user.avatarURL,
-			});
+				webhookURL: process.env.WEBHOOK,
+				clientId: process.env.CLIENT,
+			};
+
+			res.render('setting', option);
 		}
 		else {
 			res.render('error', { message: 'Guild not found' });

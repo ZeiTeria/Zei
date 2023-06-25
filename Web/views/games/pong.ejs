@@ -1,0 +1,29 @@
+<%- include('../partials/header', { currentPage: 'Game | Pong' }) -%>
+	<%- include('../partials/nav', { currentPage: 'Game | Pong' }) -%>
+
+		<style>
+			canvas {
+				background: var(--accent-color);
+				display: block;
+				margin: 20px auto;
+			}
+		</style>
+
+		<div class="game has-text-centered">
+			<h1>
+				Pong Game
+			</h1>
+			<div>
+				<label for="difficulty">Difficulty:</label>
+				<select id="difficulty">
+					<option value="easy">Easy</option>
+					<option value="normal" selected>Normal</option>
+					<option value="hard">Hard</option>
+				</select>
+				<button onclick="startGame()">Start Game</button>
+			</div>
+			<canvas id="pong" width="800" height="400"></canvas>
+			<script src="/Scripts/pong.js"></script>
+		</div>
+
+		<%- include('../partials/footer') -%>

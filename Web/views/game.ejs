@@ -1,4 +1,60 @@
-<%- include('./partials/header') -%>
-<%- include('./partials/nav', { currentPage: 'game' }) -%>
-Test
+<%- include('./partials/header', { currentPage: 'Game' }) -%>
+<%- include('./partials/nav', { currentPage: 'Game' }) -%>
+
+<div class="has-text-centered">
+	<h1>
+		Games
+	</h1>
+</div>
+<div class="table-container">
+	<table class="table is-bordered">
+		<tr>
+			<th>
+				Code By: ZTeria
+			</th>
+			<td>
+				<a href="/game/tic-tac-toe">
+					Tic Tac Toe
+				</a>
+			</td>
+			<td>
+				<a href="/game/2048">
+					2048
+				</a>
+			</td>
+			<td>
+				<a href="/game/pong">
+					Pong
+				</a>
+			</td>
+			<td>
+				-
+			</td>
+		</tr>
+		<tr>
+			<th>
+				Code By: -
+			</th>
+			<td>
+				<a href="/game/menja">
+					Menja
+				</a>
+			</td>
+			<td>
+				<a href="/game/snake">
+					Snake
+				</a>
+			</td>
+			<td>
+				<a href="/game/color-blast">
+					Color Blast
+				</a>
+			</td>
+			<td>
+				-
+			</td>
+		</tr>
+	</table>
+</div>
+
 <%- include('./partials/footer') -%>

@@ -4,12 +4,14 @@ const session = require('express-session');
 const passport = require('passport');
 const path = require('path');
 const MongoStore = require('connect-mongo');
+const compression = require('compression');
 const fs = require('fs');
 const https = require('https');
 
 const accountRoute = require('./Routes/account');
 const authRoute = require('./Routes/auth');
 const dashboardRoute = require('./Routes/dashboard');
+const gameRoute = require('./Routes/game');
 const homeRoute = require('./Routes/home');
 const supportRoute = require('./Routes/support');
 
@@ -29,11 +31,8 @@ const options = {
 	cert: fs.readFileSync('./Certificates/localhost.pem'),
 };
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
 app.use(session({
-	name: 'discord.oath',
+	name: 'discord.oath2',
 	secret: `${process.env.SECRET}`,
 	resave: false,
 	saveUninitialized: false,
@@ -54,18 +53,27 @@ app.use(session({
 	}),
 }));
 
-app.use(passport.initialize());
-app.use(passport.session());
-
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, './Views'));
 app.use(express.static(path.join(__dirname, './Public')));
 
+app.use(passport.initialize());
+app.use(passport.session());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(compression());
+
+app.enable('trust proxy');
+
 app.use('/account', accountRoute);
 app.use('/auth', authRoute);
 app.use('/dashboard', dashboardRoute);
+app.use('/game', gameRoute);
 app.use('/support', supportRoute);
 app.use('/', homeRoute);
+app.use(function(req, res) {
+	res.status(404).render('404');
+});
 
 // Listen
 startServer(httpsPort);

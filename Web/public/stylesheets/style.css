@@ -10,11 +10,11 @@
 
 	--transition-type: 0.175s ease-in-out;
 	--transition:
-	background-color var(--transition-type),
-	border var(--transition-type),
-	color var(--transition-type),
-	filter var(--transition-type);
-	
+		background-color var(--transition-type),
+		border var(--transition-type),
+		color var(--transition-type),
+		filter var(--transition-type);
+
 	--hover-color: #5db4d1;
 	--link-color: #0015ff;
 
@@ -187,13 +187,19 @@ body {
 .content table thead td,
 .content table thead th {
 	color: var(--title-color);
+	background-color: var(--accent-color);
+	border-color: var(--title-color);
 	transition: var(--transition);
+	text-align: center;
 }
 
 .content table td,
 .content table th {
-	border-color: var(--border-nav-color);
+	color: var(--title-color);
+	background-color: var(--accent-color);
+	border-color: var(--title-color);
 	transition: var(--transition);
+	text-align: center;
 }
 
 /* Allign */
@@ -225,6 +231,11 @@ body {
 .fas {
 	color: var(--title-color);
 	transition: var(--transition);
+}
+
+a:hover .fa,
+a:hover .fas {
+	color: var(--button-hover-color);
 }
 
 .file-preview {
