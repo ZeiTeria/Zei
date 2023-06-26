@@ -1,0 +1,3 @@
+# Set CRLF line endings for specific files
+package.json text eol=crlf
+package-lock.json text eol=crlf
