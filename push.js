@@ -48,13 +48,18 @@ exec(`git add . && git commit -m "${newVersion}" && git push`, (error, stdout, s
 	}
 	if (stderr) {
 		if (stderr.includes('warning:')) {
-			console.error('[WARNING]'.yellow + ` Command execution: ${stderr}`);
+			console.error('[WARNING]'.yellow + ' Command execution:');
+			console.error(stderr);
 		}
 		else {
-			console.error('[ERROR]'.red + ` Command execution: ${stderr}`);
+			console.error('[ERROR]'.red + ' Command execution:');
+			console.error(stderr);
+			return;
 		}
 	}
-	console.log('[SUCCESS]'.green + 'Changes pushed to GitHub\n' + '[OUTPUT]'.yellow + ` : ${stdout}`);
+	console.log('[SUCCESS]'.green + ' Changes pushed to GitHub');
+	console.log('[OUTPUT]'.yellow);
+	console.log(stdout);
 });
 
 // Install NPM
