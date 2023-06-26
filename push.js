@@ -1,5 +1,5 @@
 const fs = require('fs');
-// const { exec } = require('child_process');
+const { exec } = require('child_process');
 require('colors');
 
 // Read the current version from package.json
@@ -40,6 +40,20 @@ fs.writeFileSync(packageLockJsonPath, JSON.stringify(packageLockJson, null, 2));
 
 console.log(`[${newVersion}]`.green + ' Version updated');
 
+// Github
+exec(`git add . && git commit -m "${newVersion}" && git push`, (error, stdout, stderr) => {
+	if (error) {
+		console.error('[ERROR]'.red + ` ${error.message}`);
+		return;
+	}
+	if (stderr) {
+		console.error('[ERROR]'.red + ` Command execution: ${stderr}`);
+		return;
+	}
+	console.log('[SUCCESS]'.green + 'Changes pushed to GitHub\n' + '[OUTPUT]'.yellow + ` : ${stdout}`);
+});
+
+// Install NPM
 // exec('npm install', (error, stdout, stderr) => {
 // 	if (error) {
 // 		console.error('[ERROR]'.red + ` Executing 'npm install': ${error.message}`);
