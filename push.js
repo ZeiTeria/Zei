@@ -47,8 +47,12 @@ exec(`git add . && git commit -m "${newVersion}" && git push`, (error, stdout, s
 		return;
 	}
 	if (stderr) {
-		console.error('[ERROR]'.red + ` Command execution: ${stderr}`);
-		return;
+		if (stderr.includes('warning:')) {
+			console.error('[WARNING]'.yellow + ` Command execution: ${stderr}`);
+		}
+		else {
+			console.error('[ERROR]'.red + ` Command execution: ${stderr}`);
+		}
 	}
 	console.log('[SUCCESS]'.green + 'Changes pushed to GitHub\n' + '[OUTPUT]'.yellow + ` : ${stdout}`);
 });
