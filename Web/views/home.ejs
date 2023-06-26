@@ -2,10 +2,13 @@
 <%- include('./partials/nav', { currentPage: 'Home' }) -%>
 
 <h1>
-	Welcome to Zei Family Website!
+	Welcome to Zei Website!
 </h1>
 <p>
-	Zei is a powerful Discord bot that offers a range of features to enhance your server experience. Here's a quick overview of what our bot can do:
+	This website is used for some usefull utility 
+	like <a href="/game">games</a> and <a href="/dashboard">dashboard</a> for server setting.
+	<strong>Zei</strong> is a powerful Discord bot that offers a range of features to enhance your server experience. 
+	Here's a quick overview of what our bot can do:
 </p>
 
 <h2>
@@ -21,7 +24,7 @@
 </h2>
 <ul>
     <% for (let i = 0; i < features.length; i++) { %>
-      <li><%= features[i].name %>: <%= features[i].description %></li>
+      	<li><%= features[i].name %>: <%= features[i].description %></li>
     <% } %>
 </ul>
 
@@ -38,7 +41,7 @@
 </p>
   <ul>
     <% for (let i = 0; i < commands.length; i++) { %>
-      <li><%= commands[i].name %>: <%= commands[i].description %></li>
+      	<li><%= commands[i].name %>: <%= commands[i].description %></li>
     <% } %>
   </ul>
 
