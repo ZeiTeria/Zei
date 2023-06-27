@@ -6,23 +6,29 @@
         Movie
     </h1>
 </div>
-<div class="box">
-    <div class="field">
-        <label for="videoLink" class="label">
-            Video Link:
-        </label>
-        <textarea id="videoLink" rows="2" class="textarea" placeholder="Enter the video url here"></textarea>
+<div class="movie">
+    <div class="box">
+        <div class="field">
+            <label for="videoLink" class="label">
+                Video Link:
+            </label>
+            <textarea id="videoLink" rows="2" class="textarea" placeholder="Enter the video url here"></textarea>
+        </div>
+        <div class="field">
+            <label for="subtitleLink">Subtitle Link:</label>
+            <textarea id="subtitleLink" rows="2" class="textarea"
+                placeholder="Enter the video subtitle here"></textarea>
+        </div>
+        <button class="button" onclick="playVideo()">Play Video</button>
+        <button class="button disabled" onclick="">Download Video</button>
     </div>
-    <div class="field">
-        <label for="subtitleLink">Subtitle Link:</label>
-        <textarea id="subtitleLink" rows="2" class="textarea" placeholder="Enter the video subtitle here"></textarea>
-    </div>
-    <button class="button" onclick="playVideo()">Play Video</button>
-    <button class="button disabled" onclick="">Download Video</button>
+
+    <div id="videoContainer"></div>
+
+    <script src="/Scripts/movie.js"></script>
 </div>
 
-<div id="videoContainer"></div>
 
-<script src="/Scripts/movie.js"></script>
+
 
 <%- include('./partials/footer') -%>
