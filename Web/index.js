@@ -6,12 +6,15 @@ const passport = require('passport');
 const path = require('path');
 const MongoStore = require('connect-mongo');
 const compression = require('compression');
+const cors = require('cors');
 const fs = require('fs');
 const https = require('https');
 
 const accountRoute = require('./Routes/account');
 const authRoute = require('./Routes/auth');
+const birthdayRoute = require('./Routes/birthday');
 const dashboardRoute = require('./Routes/dashboard');
+const downloadRoute = require('./Routes/download');
 const gameRoute = require('./Routes/game');
 const homeRoute = require('./Routes/home');
 const movieRoute = require('./Routes/movie');
@@ -64,6 +67,7 @@ app.use(passport.session());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(compression());
+app.use(cors());
 
 app.enable('trust proxy');
 
@@ -76,7 +80,9 @@ app.use(function(err, req, res, next) {
 
 app.use('/account', accountRoute);
 app.use('/auth', authRoute);
+app.use('/birthday', birthdayRoute);
 app.use('/dashboard', dashboardRoute);
+app.use('/download', downloadRoute);
 app.use('/game', gameRoute);
 app.use('/movie', movieRoute);
 app.use('/support', supportRoute);

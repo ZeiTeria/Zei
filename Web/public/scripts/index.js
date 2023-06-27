@@ -95,30 +95,4 @@ document.addEventListener('DOMContentLoaded', () => {
 			$target.classList.toggle('is-active');
 		});
 	});
-
-	// Slider
-	const slider = document.querySelector('.slider');
-	let slideIndex = 0;
-	function slideNext() {
-		slideIndex++;
-		if (slideIndex >= slider.children.length) {
-			slideIndex = 0;
-		}
-		updateSlider();
-	}
-	function slidePrevious() {
-		slideIndex--;
-		if (slideIndex < 0) {
-			slideIndex = slider.children.length - 1;
-		}
-		updateSlider();
-	}
-	function updateSlider() {
-		slider.style.transform = `translateX(-${slideIndex * 100}%)`;
-	}
-
-	const nextButton = document.getElementById('next-button');
-	const previousButton = document.getElementById('previous-button');
-	nextButton.addEventListener('click', slideNext);
-	previousButton.addEventListener('click', slidePrevious);
 });
