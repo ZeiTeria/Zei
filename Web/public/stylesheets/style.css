@@ -182,6 +182,35 @@ body {
 	transition: var(--transition);
 }
 
+.content .slider-container {
+	width: 100%;
+	overflow: hidden;
+	position: relative;
+}
+
+.content .slider {
+	display: flex;
+	transition: transform 0.5s ease-in-out;
+	min-height: 1rem;
+}
+
+.content .slide {
+	flex: 0 0 100%;
+	padding: 2em;
+}
+
+.content .slide-header {
+	text-align: center;
+}
+
+.content .slide-content {
+	text-align: left;
+}
+
+.content .slider-navigation {
+	text-align: center;
+	margin-top: 10px;
+}
 
 /* Table */
 .content table thead td,

@@ -1,56 +1,94 @@
 <%- include('./partials/header', { currentPage: 'Home' }) -%>
 <%- include('./partials/nav', { currentPage: 'Home' }) -%>
 
-<h1>
-	Welcome to Zei Website!
-</h1>
-<p>
-	This website is used for some usefull utility 
-	like <a href="/game">games</a> and <a href="/dashboard">dashboard</a> for server setting.
-	<strong>Zei</strong> is a powerful Discord bot that offers a range of features to enhance your server experience. 
-	Here's a quick overview of what our bot can do:
-</p>
+<div class="slider-container">
+	<div class="slider">
+		<div class="slide">
+			<div class="slide-header">
+				<h2>Welcome to Zei Website!</h2>
+			</div>
+			<div class="slide-content">
+				<p>
+					This website is used for some useful utilities
+					like <a href="/dashboard">dashboard</a> for server settings.
+					But there are some hidden utilities.
+					<strong>Zei</strong> is a powerful Discord bot that offers a range of features to enhance
+					your server experience.
+					Here's a quick overview of what our bot can do:
+				</p>
+			</div>
+		</div>
+		<div class="slide">
+			<div class="slide-header">
+				<h2>Server Statistics</h2>
 
-<h2>
-	Server Statistics
-</h2>
-<ul>
-    <li>Total Servers: <%= serverCount %></li>
-    <li>Total Users: <%= userCount %></li>
-</ul>
-
-<h2>
-	Bot Features
-</h2>
-<ul>
-    <% for (let i = 0; i < features.length; i++) { %>
-      	<li><%= features[i].name %>: <%= features[i].description %></li>
-    <% } %>
-</ul>
-
-
-<h2>
-	Getting Started
-</h2>
-<p>
-	To invite <strong>Zei</strong> to your server, simply click <a href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&scope=bot&permissions=8">here</a>.
-</p>
-
-<p>
-	Once the bot is in your server, you can use the following commands to interact with it:
-</p>
-  <ul>
-    <% for (let i = 0; i < commands.length; i++) { %>
-      	<li><%= commands[i].name %>: <%= commands[i].description %></li>
-    <% } %>
-  </ul>
-
-<p>
-	If you need any assistance or have questions, feel free to join our <a href="https://discord.gg/BZG8Na9gkP">support server</a> for help.
-</p>
-
-<p>
-	Thank you for choosing <strong>Zei</strong>!
-</p>
+			</div>
+			<div class="slide-content">
+				<p>
+					Now <strong>Zei</strong> is watching:
+				<ul>
+					<li><%= serverCount %> Servers</li>
+					<li><%= userCount %> Users</li>
+					<li>0 Shards</li>
+				</ul>
+					<strong>Zei</strong> status now is Online
+				</p>
+			</div>
+		</div>
+		<div class="slide">
+			<div class="slide-header">
+				<h2>Bot Features</h2>
+			</div>
+			<div class="slide-content">
+				<p>
+				<ul>
+					<% for (let i=0; i < features.length; i++) { %>
+						<li>
+							<%= features[i].name %>: <%= features[i].description %>
+						</li>
+						<% } %>
+				</ul>
+				</p>
+			</div>
+		</div>
+		<div class="slide">
+			<div class="slide-header">
+				<h2>Getting Started</h2>
+			</div>
+			<div class="slide-content">
+				<p>
+					To invite <strong>Zei</strong> to your server, simply click
+					<a
+						href="https://discord.com/oauth2/authorize?client_id=<%= clientId %>&scope=bot&permissions=8">here</a>.
+				</p>
+				<p>
+					Once the bot is in your server, you can use the following commands to interact with it:
+				</p>
+				<ul>
+					<% for (let i=0; i < commands.length; i++) { %>
+						<li>
+							<%= commands[i].name %>: <%= commands[i].description %>
+						</li>
+						<% } %>
+				</ul>
+				<p>
+					If you need any assistance or have questions, feel free to join our
+					<a href="https://discord.gg/BZG8Na9gkP">support server</a> for help.
+				</p>
+				<p>
+					Thank you for choosing <strong>Zei</strong>!
+				</p>
+			</div>
+		</div>
+	</div>
+	<div class="slider-navigation">
+		<button id="previous-button" class="button">
+			<i class="fas fa-arrow-left"></i>
+		</button>
+		<button id="next-button" class="button">
+			<i class="fas fa-arrow-right"></i>
+		</button>
+	</div>
+</div>
 
 <%- include('./partials/footer') -%>

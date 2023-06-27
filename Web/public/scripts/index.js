@@ -2,6 +2,7 @@
 /* eslint-disable no-undef */
 
 document.addEventListener('DOMContentLoaded', () => {
+	// Modal
 	function openModal($el) {
 		$el.classList.add('is-active');
 	}
@@ -66,6 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		}
 	});
 
+	// Light / Dark Mode
 	const toggleButton = document.getElementById('toggle-button');
 	toggleButton.addEventListener('click', () => {
 		document.body.classList.toggle('light-mode');
@@ -83,8 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
 		dark.classList.toggle('is-hidden', isLightModes);
 	}
 
+	// Navbar Menu
 	const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
-
 	$navbarBurgers.forEach(el => {
 		el.addEventListener('click', () => {
 			const target = el.dataset.target;
@@ -93,4 +95,30 @@ document.addEventListener('DOMContentLoaded', () => {
 			$target.classList.toggle('is-active');
 		});
 	});
+
+	// Slider
+	const slider = document.querySelector('.slider');
+	let slideIndex = 0;
+	function slideNext() {
+		slideIndex++;
+		if (slideIndex >= slider.children.length) {
+			slideIndex = 0;
+		}
+		updateSlider();
+	}
+	function slidePrevious() {
+		slideIndex--;
+		if (slideIndex < 0) {
+			slideIndex = slider.children.length - 1;
+		}
+		updateSlider();
+	}
+	function updateSlider() {
+		slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+	}
+
+	const nextButton = document.getElementById('next-button');
+	const previousButton = document.getElementById('previous-button');
+	nextButton.addEventListener('click', slideNext);
+	previousButton.addEventListener('click', slidePrevious);
 });

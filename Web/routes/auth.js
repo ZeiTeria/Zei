@@ -12,8 +12,8 @@ router.use(function(err, req, res, next) {
 router.get('/login', passport.authenticate('discord'));
 
 router.get('/redirect', passport.authenticate('discord', {
-	failureRedirect: '/forbidden',
-	successRedirect: '/dashboard',
+	failureRedirect: '/',
+	successRedirect: '/',
 }));
 
 router.get('/logout', (req, res) => {

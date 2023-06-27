@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 // Const
 const express = require('express');
 const session = require('express-session');
@@ -13,6 +14,7 @@ const authRoute = require('./Routes/auth');
 const dashboardRoute = require('./Routes/dashboard');
 const gameRoute = require('./Routes/game');
 const homeRoute = require('./Routes/home');
+const movieRoute = require('./Routes/movie');
 const supportRoute = require('./Routes/support');
 
 require('dotenv').config();
@@ -76,6 +78,7 @@ app.use('/account', accountRoute);
 app.use('/auth', authRoute);
 app.use('/dashboard', dashboardRoute);
 app.use('/game', gameRoute);
+app.use('/movie', movieRoute);
 app.use('/support', supportRoute);
 app.use('/', homeRoute);
 
