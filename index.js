@@ -14,7 +14,7 @@ const option = {
 };
 const url = `mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority`;
 
-const numCPUs = 0 || os.cpus().length;
+const numCPUs = os.cpus().length;
 
 
 if (cluster.isMaster) {
