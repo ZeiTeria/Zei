@@ -14,11 +14,13 @@ module.exports = {
 	async execute(client) {
 		const activities = [
 			`${client.guilds.cache.size} servers!`,
-			`ZTeria Developing ${client.user.username}`,
+			'Zei Family',
 		];
 		let i = 0;
 
 		setInterval(() => client.user.setPresence({
+			// online idle dnd invisible
+			status: 'online',
 			activities: [{
 				name: activities[i++ % activities.length],
 				type: ActivityType.Watching,
