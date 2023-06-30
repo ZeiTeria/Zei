@@ -1,6 +1,6 @@
 {
   "name": "zei",
-  "version": "1.1.62",
+  "version": "1.1.63",
   "description": "Bot For Zei Family",
   "main": "index.js",
   "scripts": {
@@ -60,10 +60,5 @@
     "undici": "^5.22.1",
     "urban": "^0.3.4",
     "weather-js": "^2.0.0"
-  },
-  "devDependencies": {
-    "eslint": "^8.40.0",
-    "eslint-plugin-sort-destructure-keys": "^1.5.0",
-    "nodemon": "^2.0.22"
   }
 }
