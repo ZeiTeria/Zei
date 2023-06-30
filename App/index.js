@@ -1,70 +1,30 @@
-// Normal
-const { Client, Collection, GatewayIntentBits, Partials } = require('discord.js');
-const logs = require('discord-logs');
+const { ShardingManager } = require('discord.js');
 require('dotenv').config();
+require('colors');
 
-// Music
-const { DisTube } = require('distube');
-const { SpotifyPlugin } = require('@distube/spotify');
-const { SoundCloudPlugin } = require('@distube/soundcloud');
-const { YtDlpPlugin } = require('@distube/yt-dlp');
-
-// Config
-const { channelId, color, emoji } = require('../config.json');
-
-const { deployCommands } = require('./Handlers/commands');
-const { changeConfig } = require('./Handlers/config');
-const { handleLogs } = require('./Handlers/logs');
-const { loadEvents, saveGuilds } = require('./Handlers/events');
-const { loadCommands } = require('./Handlers/commands');
-const { distubeEvents } = require('./Handlers/music');
-
-// Client
-const client = new Client({
-	intents: [Object.keys(GatewayIntentBits)],
-	partials: [Object.keys(Partials)],
-});
-client.distube = new DisTube(client, {
-	emitNewSongOnly: true,
-	emitAddSongWhenCreatingQueue: false,
-	emitAddListWhenCreatingQueue: false,
-	leaveOnStop: false,
-	plugins: [
-		new SpotifyPlugin({
-			emitEventsAfterFetching: true,
-		}),
-		new SoundCloudPlugin(),
-		new YtDlpPlugin(),
-	],
-	searchSongs: 1,
-});
-client.commands = new Collection();
-client.cooldowns = new Collection();
-client.emotes = emoji;
-client.color = color;
-distubeEvents(client);
-logs(client, {
+const manager = new ShardingManager('./app.js', {
+	execArgv: ['--trace-warnings'],
+	shardArgs: ['--ansi', '--color'],
+	token: process.env.TOKEN,
+	totalShards: 'auto',
 });
 
-// CMD
-process.openStdin().addListener('data', res => {
-	const text = res.toString().trim();
-	if (text !== '') {
-		const splitInput = text.split(/ +/g);
-		client.channels.cache.get(channelId).send(splitInput.join(' '));
-	}
+manager.on('shardCreate', shard => {
+	console.log('[ON]'.green + ` Launched shard ${shard.id}`);
 });
 
-// Login
-client.login(process.env.TOKEN)
-	.then(() => {
-		handleLogs(client);
-		loadEvents(client);
-		loadCommands(client);
-		saveGuilds(client);
-		deployCommands();
-		changeConfig('channelId', '1108324004604944395');
+manager.on('shardError', (error, shardID) => {
+	console.error('[ERROR]'.red + ` In shard ${shardID}:`, error);
+});
+
+manager.spawn()
+	.then(shards => {
+		shards.forEach(shard => {
+			shard.on('message', message => {
+				console.log(`Shard[${shard.id}] : ${message._eval} : ${message._result}`);
+			});
+		});
 	})
 	.catch(error => {
-		console.error('Error occurred while logging in:', error);
+		console.error('[ERROR]'.red + ' While spawning shards:', error);
 	});
