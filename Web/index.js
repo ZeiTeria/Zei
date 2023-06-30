@@ -105,14 +105,14 @@ function startServer(port) {
 	});
 
 
-	// server.listen(port, () => {
-	// 	if (port === '443') {
-	// 		console.log('[ON]'.green + ` Listening on  https://localhost or https://localhost:${port}`);
-	// 	}
-	// 	else {
-	// 		console.log('[ON]'.green + ` Listening on https://localhost:${port}`);
-	// 	}
-	// });
+	server.listen(port, () => {
+		if (port === '443') {
+			console.log('[ON]'.green + ` Listening on  https://localhost or https://localhost:${port}`);
+		}
+		else {
+			console.log('[ON]'.green + ` Listening on https://localhost:${port}`);
+		}
+	});
 
 	app.listen(httpPort, () => {
 		console.log('[ON]'.green + ` Listening on http:/localhost:${httpPort}`);
