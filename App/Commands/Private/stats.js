@@ -14,7 +14,7 @@ module.exports = {
 
 	isPrivate: true,
 
-	// isShard: true,
+	isShard: true,
 
 	async execute(interaction) {
 		const promises = [

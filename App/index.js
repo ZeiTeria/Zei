@@ -2,7 +2,7 @@ const { ShardingManager } = require('discord.js');
 require('dotenv').config();
 require('colors');
 
-const manager = new ShardingManager('./app.js', {
+const manager = new ShardingManager('./App/app.js', {
 	execArgv: ['--trace-warnings'],
 	shardArgs: ['--ansi', '--color'],
 	token: process.env.TOKEN,
@@ -18,13 +18,6 @@ manager.on('shardError', (error, shardID) => {
 });
 
 manager.spawn()
-	.then(shards => {
-		shards.forEach(shard => {
-			shard.on('message', message => {
-				console.log(`Shard[${shard.id}] : ${message._eval} : ${message._result}`);
-			});
-		});
-	})
 	.catch(error => {
 		console.error('[ERROR]'.red + ' While spawning shards:', error);
 	});

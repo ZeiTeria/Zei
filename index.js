@@ -18,7 +18,8 @@ const numCPUs = 0 || os.cpus().length;
 
 
 if (cluster.isMaster) {
-	// console.log('[ON]'.green + ` Master process ${process.pid}`);
+	console.log('[ON]'.green + ` Master process ${process.pid}`);
+
 	// for (let i = 0; i < numCPUs; i++) {
 	// 	cluster.fork();
 	// }
