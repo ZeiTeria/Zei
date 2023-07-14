@@ -38,5 +38,9 @@ jobs:
         cache: 'npm'
     - name: Install dependencies
       run: npm install
-    - name : Starting The bot
-      run: npm start
+    - name : Starting bot
+      run: npm start:app
+    - name : Starting website
+      run: npm start:web
+    - name : Starting redirect
+      run : npm run ngrok
