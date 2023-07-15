@@ -6,49 +6,43 @@
         Support
     </h1>
 </div>
-<div class="media">
-    <div class="media-left">
-        <h3 style="margin-top: 0;" class="has-text-centered">
-            Contact Me
-        </h3>
-        <h5>
-            Discord: ZTeria (
-            <a href="discord:/users/554938879904448514" rel="noopener noreferrer">Chat</a>
-            )<br>
-            Discord Server: Zei
-            (
-            <a href="https://discord.com/invite/BZG8Na9gkP" target="_blank" rel="noopener noreferrer">Join</a>
-            )<br>
-            Discord Bot: Worl D Zei (
-            <a href="https://discord.com/api/oauth2/authorize?client_id=1105421006270636122&permissions=8&scope=bot"
-                target="_blank" rel="noopener noreferrer">Invite</a>
-            )<br>
-            Gmail: <a href="mailto:zteriazei@gmail.com" rel="noopener noreferrer">zteriazei@gmail.com</a>
-        </h5>
+<form class="box"
+    onsubmit="sendBugReport(event, '<%= discordId %>', '<%= avatarURL %>', '<%= username %>', '<%= webhookURL %>')">
+    <div class="field">
+        <label class="label">Bug Description</label>
+        <div class="control">
+            <textarea id="bugDescriptionInput" class="textarea" rows="3"
+                placeholder="Enter a description of the bug"></textarea>
+        </div>
     </div>
-    <div class="media-content">
-        <form class="box"
-            onsubmit="sendBugReport(event, '<%= discordId %>', '<%= avatarURL %>', '<%= username %>', '<%= webhookURL %>')">
-            <div class="field">
-                <label class="label">Bug Description</label>
-                <div class="control">
-                    <textarea id="bugDescriptionInput" class="textarea" rows="3"
-                        placeholder="Enter a description of the bug"></textarea>
-                </div>
-            </div>
-            <div class="field">
-                <label class="label">Bug Screenshot/File</label>
-                <div class="control">
-                    <input type="file" class="is-hidden" accept="image/*,video/*,.zip,.rar,.7z,.doc,.docx,.pdf,.txt"
-                        id="fileInput" multiple>
-                    <label class="button" for="fileInput" id="fileButton">Upload</label>
-                </div>
-                <div id="filePreview" class="file-preview is-hidden"></div>
-            </div>
-            <button class="button" type="submit" id="submitButton">Submit</button>
-        </form>
+    <div class="field">
+        <label class="label">Bug Screenshot/File</label>
+        <div class="control">
+            <input type="file" class="is-hidden" accept="image/*,video/*,.zip,.rar,.7z,.doc,.docx,.pdf,.txt"
+                id="fileInput" multiple>
+            <label class="button" for="fileInput" id="fileButton">Upload</label>
+        </div>
+        <div id="filePreview" class="file-preview is-hidden"></div>
     </div>
-</div>
-<script src="/Scripts/support.js"></script>
+    <button class="button" type="submit" id="submitButton">Submit</button>
+</form>
 
+    <h4>
+        Contact Me
+    </h4>
+<p>
+    Discord: ZTeria (
+        <a href="discord:/users/554938879904448514" rel="noopener noreferrer">Chat</a>
+        )<br>
+        Discord Server: Zei
+        (
+        <a href="https://discord.com/invite/BZG8Na9gkP" target="_blank" rel="noopener noreferrer">Join</a>
+        )<br>
+        Discord Bot: Worl D Zei (
+        <a href="https://discord.com/api/oauth2/authorize?client_id=1105421006270636122&permissions=8&scope=bot"
+            target="_blank" rel="noopener noreferrer">Invite</a>
+        )<br>
+        Gmail: <a href="mailto:zteriazei@gmail.com" rel="noopener noreferrer">zteriazei@gmail.com</a>
+</p>
+<script src="/Scripts/support.js"></script>
 <%- include('./partials/footer') -%>
