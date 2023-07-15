@@ -1,4 +1,5 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
+const langDetector = require();
 require('colors');
 require('dotenv').config();
 
