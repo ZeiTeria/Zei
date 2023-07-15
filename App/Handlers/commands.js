@@ -152,7 +152,7 @@ function deployCommands() {
 		}
 	}
 
-	if (skippedCommands.size > 0) console.log('[SKIP]'.blue + ' Skipped commands:', skippedCommands);
+	console.log('[SKIP]'.blue + ' Skipped commands:', skippedCommands);
 
 	(async () => {
 		try {

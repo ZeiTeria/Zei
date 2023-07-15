@@ -11,6 +11,8 @@ module.exports = {
 		.setType(ApplicationCommandType.Message)
 		.setDMPermission(false),
 
+	isTest: true,
+
 	async execute(interaction) {
 		const target = interaction.targetMessage;
 
