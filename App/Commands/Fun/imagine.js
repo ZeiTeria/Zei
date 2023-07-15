@@ -24,6 +24,8 @@ module.exports = {
 				.setRequired(false),
 		),
 
+	example: '/imagine A dog sitting on the bench',
+
 	usage: ['/imagine [prompt] (model)'],
 
 	async autocomplete(interaction) {

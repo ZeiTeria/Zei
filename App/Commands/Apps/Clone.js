@@ -7,8 +7,6 @@ module.exports = {
 
 	category: 'Apps',
 
-	cooldown: 0,
-
 	data: new ContextMenuCommandBuilder()
 		.setName('Clone')
 		.setType(ApplicationCommandType.Message)

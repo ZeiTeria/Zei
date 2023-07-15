@@ -6,8 +6,6 @@ module.exports = {
 
 	category: 'Apps',
 
-	cooldown: 0,
-
 	data: new ContextMenuCommandBuilder()
 		.setName('Translate Message')
 		.setType(ApplicationCommandType.Message)
