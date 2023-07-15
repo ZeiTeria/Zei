@@ -19,6 +19,8 @@ module.exports = {
 		)
 		.setDMPermission(false),
 
+	example: '/badge Staff',
+
 	usage: ['/badge [name]'],
 
 	async autocomplete(interaction) {
@@ -30,7 +32,7 @@ module.exports = {
 				{ name: 'Staff', value: 'Staff' },
 				{ name: 'Partner', value: 'Partner' },
 				{ name: 'Certified Moderator', value: 'CertifiedModerator' },
-				{ name: 'Hypesquad', value: 'Hypesquad' },
+				{ name: 'Hypesquad', value: 'Hypequad' },
 				{ name: 'Verified Bot', value: 'VerifiedBot' },
 				{ name: 'Early Supporter', value: 'PremiumEarlySupporter' },
 				{ name: 'Verified Bot Deveploper', value: 'VerifiedDeveloper' },

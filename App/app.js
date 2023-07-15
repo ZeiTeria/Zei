@@ -56,6 +56,19 @@ process.openStdin().addListener('data', res => {
 	}
 });
 
+// Node Anti Crash
+process.on('unhandledRejection', (reason, promise) => {
+	console.log('[WARNING]'.red, `Unhandled Rejection: ${promise}`, `Reason: ${reason}`);
+});
+
+process.on('uncaughtException', (error) => {
+	console.log('[WARNING]'.red + 'Uncaught Exception:', error);
+});
+
+process.on('uncaughtExceptionMonitor', (error, origin) => {
+	console.log('[WARNING]'.red + 'Uncaught Exception Monitor:', error, origin);
+});
+
 // Login
 client.login(process.env.TOKEN)
 	.then(() => {
