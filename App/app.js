@@ -10,7 +10,7 @@ const { SoundCloudPlugin } = require('@distube/soundcloud');
 const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 // Config
-const { channelId, color, emoji } = require('../config.json');
+const { color, emoji, promptChannelId } = require('../config.json');
 
 const { deployCommands } = require('./Handlers/commands');
 const { changeConfig } = require('./Handlers/config');
@@ -51,7 +51,7 @@ process.openStdin().addListener('data', res => {
 	const text = res.toString().trim();
 	if (text !== '') {
 		const splitInput = text.split(/ +/g);
-		client.channels.cache.get(channelId).send(splitInput.join(' '));
+		client.channels.cache.get(promptChannelId).send(splitInput.join(' '));
 	}
 });
 
@@ -63,7 +63,7 @@ client.login(process.env.TOKEN)
 		loadCommands(client);
 		saveGuilds(client);
 		deployCommands();
-		changeConfig('channelId', '1108324004604944395');
+		changeConfig('promptChannelId', '1108324004604944395');
 	})
 	.catch(error => {
 		console.error('[ERROR]'.red + ` Error occurred while logging: ${error}`);
