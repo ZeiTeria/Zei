@@ -2,6 +2,8 @@ const mongoose = require('mongoose');
 require('dotenv').config();
 require('colors');
 
+const processType = process.env.PROCESS;
+
 const url = `mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority`;
 
 const option = {
@@ -13,10 +15,10 @@ const option = {
 
 mongoose.connect(url, option)
 	.then(() => {
-		console.log('[ON]'.green + ' MongoDB connected.');
+		console.log('[ON]'.green + ` MongoDB for ${processType} connected.`);
 	})
 	.catch((error) => {
-		console.error('[ERROR]'.red + ' MongoDB failed to connect: ', error);
+		console.error('[ERROR]'.red + ` MongoDB for ${processType} failed to connect: `, error);
 	});
 
 mongoose.connection.on('disconnected', () => {
@@ -24,9 +26,9 @@ mongoose.connection.on('disconnected', () => {
 
 	mongoose.connect(url, option)
 		.then(() => {
-			console.log('[SUCCESS]'.green + ' MongoDB reconnected');
+			console.log('[SUCCESS]'.green + ` MongoDB for ${processType} reconnected`);
 		})
 		.catch((error) => {
-			console.error('[ERROR]'.red + ' MongoDB failed to reconnect: ', error);
+			console.error('[ERROR]'.red + ` MongoDB for ${processType} failed to reconnect: `, error);
 		});
 });

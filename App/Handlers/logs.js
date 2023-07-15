@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 const { EmbedBuilder } = require('discord.js');
 const { channelType } = require('./commands');
+require('colors');
 
 function handleLogs(client) {
 	const logSchema = require('../../Models/logs.js');
@@ -19,8 +20,8 @@ function handleLogs(client) {
 
 			await LogChannel.send({ embeds: [embed] });
 		}
-		catch (err) {
-			console.log(err);
+		catch (error) {
+			console.error('[ERROR]'.red + ` ${error}`);
 		}
 	}
 

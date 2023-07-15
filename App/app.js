@@ -1,6 +1,7 @@
 // Normal
 const { Client, Collection, GatewayIntentBits, Partials } = require('discord.js');
 const logs = require('discord-logs');
+require('../mongo');
 require('dotenv').config();
 
 // Music
