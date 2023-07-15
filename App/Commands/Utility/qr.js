@@ -22,9 +22,8 @@ module.exports = {
 	usage: ['/qr [text]'],
 
 	async execute(interaction) {
-		const text = interaction.options.getString('text');
-
 		try {
+			const text = interaction.options.getString('text');
 			const qrOutput = tmp.tmpNameSync({ postfix: '.png' });
 
 			qr.toFile(qrOutput, text, { margin: 1 }, (error) => {
@@ -49,7 +48,7 @@ module.exports = {
 		catch (error) {
 			console.error('[ERROR]'.red + ` ${error}`);
 			interaction.reply({
-				content: `${interaction.client.emotes.error} | An error occurred while generating the QR code.`,
+				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 				ephemeral: true,
 			});
 		}

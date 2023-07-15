@@ -1,21 +1,10 @@
 /* eslint-disable no-unused-vars */
 const cluster = require('cluster');
 const os = require('os');
-const mongoose = require('mongoose');
 require('dotenv').config();
 require('colors');
 
-const option = {
-	keepAlive: true,
-	dbName: 'database',
-	useNewUrlParser: true,
-	useUnifiedTopology: true,
-	family: 4,
-};
-const url = `mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority`;
-
 const numCPUs = os.cpus().length;
-
 
 if (cluster.isMaster) {
 	console.log('[ON]'.green + ` Master process ${process.pid}`);
@@ -44,26 +33,6 @@ if (cluster.isMaster) {
 }
 else {
 	const processType = process.env.PROCESS;
-
-	mongoose.connect(url, option)
-		.then(() => {
-			console.log('[ON]'.green + ` MongoDB for ${processType} connected.`);
-		})
-		.catch((error) => {
-			console.error('[ERROR]'.red + ` MongoDB for ${processType} failed to connect: `, error);
-		});
-
-	mongoose.connection.on('disconnected', () => {
-		console.log('[DC]'.red + ' MongoDB');
-
-		mongoose.connect(url, option)
-			.then(() => {
-				console.log('[SUCCESS]'.green + ` MongoDB for ${processType} reconnected`);
-			})
-			.catch((error) => {
-				console.error('[ERROR]'.red + ` MongoDB for ${processType} failed to reconnect: `, error);
-			});
-	});
 
 	if (processType === 'app') {
 		require('./App/index');

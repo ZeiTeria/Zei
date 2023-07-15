@@ -39,8 +39,8 @@ jobs:
     - name: Install dependencies
       run: npm install
     - name : Starting bot
-      run: npm start:app
+      run: npm run start:app
     - name : Starting website
-      run: npm start:web
+      run: npm run start:web
     - name : Starting redirect
       run : npm run ngrok

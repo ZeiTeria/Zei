@@ -1,4 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
+require('colors');
 
 module.exports = {
 	aliases: ['ms', 'latency'],
@@ -12,14 +13,23 @@ module.exports = {
 	usage: ['latency', '/ms', '/ping'],
 
 	async execute(interaction) {
-		await interaction.reply({
-			content: 'Pinging...',
-			ephemeral: false,
-		});
-		const latency = Math.round(interaction.client.ws.ping);
-		return interaction.editReply({
-			content: `My Latency is ${latency}ms`,
-			ephemeral: false,
-		});
+		try {
+			await interaction.deferReply();
+
+			const latency = Math.round(interaction.client.ws.ping);
+
+			await interaction.editReply({
+				content: `My Latency is ${latency}ms`,
+				ephemeral: false,
+			});
+		}
+		catch (error) {
+			console.error('[ERROR]'.red + ` ${error}`);
+			await interaction.deleteReply();
+			await interaction.followUp({
+				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+				ephemeral: true,
+			});
+		}
 	},
 };

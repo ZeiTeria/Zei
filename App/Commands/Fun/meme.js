@@ -1,5 +1,6 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
 const { makeRequest } = require('../../Handlers/commands');
+require('colors');
 
 module.exports = {
 	aliases: [],
@@ -16,23 +17,35 @@ module.exports = {
 	usage: ['/meme'],
 
 	async execute(interaction) {
-		const urls = [
-			'https://meme-api.com/gimme',
-		];
+		try {
+			await interaction.deferReply();
 
-		const url = urls[Math.floor(Math.random() * urls.length)];
+			const urls = [
+				'https://meme-api.com/gimme',
+			];
 
-		const response = await makeRequest(url);
-		const image = response.url;
+			const url = urls[Math.floor(Math.random() * urls.length)];
 
-		const embed = new EmbedBuilder()
-			.setColor(interaction.client.color.beige)
-			.setTitle('MEMES')
-			.setImage(image);
+			const response = await makeRequest(url);
+			const image = response.url;
 
-		await interaction.reply({
-			embeds: [embed],
-			ephemeral: false,
-		});
+			const embed = new EmbedBuilder()
+				.setColor(interaction.client.color.beige)
+				.setTitle('MEMES')
+				.setImage(image);
+
+			await interaction.editReply({
+				embeds: [embed],
+				ephemeral: false,
+			});
+		}
+		catch (error) {
+			console.error('[ERROR]'.red + ` ${error}`);
+			await interaction.deleteReply();
+			await interaction.followUp({
+				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+				ephemeral: true,
+			});
+		}
 	},
 };

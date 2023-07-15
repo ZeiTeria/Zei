@@ -20,10 +20,9 @@ module.exports = {
 	usage: ['/urban [term]'],
 
 	async execute(interaction) {
-		const term = interaction.options.getString('term');
-		const query = new URLSearchParams({ term });
-
 		try {
+			const term = interaction.options.getString('term');
+			const query = new URLSearchParams({ term });
 			const response = await fetch(`https://api.urbandictionary.com/v0/define?${query}`);
 			const data = await response.json();
 
@@ -65,7 +64,7 @@ module.exports = {
 		catch (error) {
 			console.error('[ERROR]'.red + ` ${error}`);
 			interaction.reply({
-				content: `${interaction.client.emotes.error} | An error occurred!`,
+				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 				ephemeral: true,
 			});
 		}

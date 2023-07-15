@@ -23,6 +23,7 @@ const supportRoute = require('./Routes/support');
 require('dotenv').config();
 require('./Strategies/discord');
 require('colors');
+require('../mongo');
 
 const httpPort = process.env.PORT;
 const httpsPort = process.env.SPORT;

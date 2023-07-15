@@ -21,10 +21,11 @@ module.exports = {
 	usage: ['/npm [query]'],
 
 	async execute(interaction) {
-		const query = interaction.options.getString('query');
-		const { default: prettyMs } = await import('pretty-ms');
-
 		try {
+			await interaction.deferReply();
+
+			const query = interaction.options.getString('query');
+			const { default: prettyMs } = await import('pretty-ms');
 			const response = await fetch(`https://registry.npmjs.com/${query.toLowerCase()}`);
 			const body = await response.json();
 
@@ -62,15 +63,16 @@ module.exports = {
 				.addFields({ name: 'NPMjs Package', value: `[https://www.npmjs.com/package/${query.toLowerCase()}](https://www.npmjs.com/package/${query.toLowerCase()})`, inline: true })
 				.addFields({ name: 'Github Repository', value: `[https://www.github.com/${gitshort}](https://www.github.com/${gitshort})`, inline: true });
 
-			await interaction.reply({
+			await interaction.editReply({
 				embeds: [embed],
 				ephemeral: false,
 			});
 		}
 		catch (error) {
 			console.error('[ERROR]'.red + ` ${error}`);
-			await interaction.reply({
-				content: `${interaction.client.emotes.error} | Could not find any results.`,
+			await interaction.deleteReply();
+			await interaction.followUp({
+				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 				ephemeral: true,
 			});
 		}

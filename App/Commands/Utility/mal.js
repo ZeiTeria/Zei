@@ -21,47 +21,52 @@ module.exports = {
 	usage: ['/mal [query]'],
 
 	async execute(interaction) {
-		const query = interaction.options.getString('query');
-		mal.getInfoFromName(query)
-			.then((data) => {
-				const embed = new EmbedBuilder()
-					.setColor(interaction.client.color.blue)
-					.setTitle(`MyAnimeList search result for ${query}`)
-					.setURL(data.url)
-					.setThumbnail(data.picture)
-					.addFields({
-						name: 'TITLE',
-						value: `**English Title:** ${data.englishTitle}
+		try {
+			await interaction.deferReply();
+
+			const query = interaction.options.getString('query');
+			mal.getInfoFromName(query)
+				.then((data) => {
+					const embed = new EmbedBuilder()
+						.setColor(interaction.client.color.blue)
+						.setTitle(`MyAnimeList search result for ${query}`)
+						.setURL(data.url)
+						.setThumbnail(data.picture)
+						.addFields({
+							name: 'TITLE',
+							value: `**English Title:** ${data.englishTitle}
                     **Japanese Title:** ${data.japaneseTitle}`,
-					})
-					.addFields({
-						name: 'INFORMATION',
-						value: `**Type:** ${data.type}
+						})
+						.addFields({
+							name: 'INFORMATION',
+							value: `**Type:** ${data.type}
                     **Episodes:** ${data.episodes}
                     **Aired:** ${data.aired}
                     **Rating:** ${data.rating}
                     **Genres:** ${data.genres}
                     **Status:** ${data.status}`,
-					})
-					.addFields({
-						name: 'SCORE',
-						value: `**Score:** ${data.score}
+						})
+						.addFields({
+							name: 'SCORE',
+							value: `**Score:** ${data.score}
                     **Score Stats:** ${data.scoreStats}
                     **Rank:** ${data.ranked}
                     **Popularity:** ${data.popularity}`,
-					});
+						});
 
-				interaction.reply({
-					embeds: [embed],
-					ephemeral: false,
+					interaction.editReply({
+						embeds: [embed],
+						ephemeral: false,
+					});
 				});
-			})
-			.catch(error => {
-				console.error('[ERROR]'.red + ` ${error}`);
-				interaction.reply({
-					content: `${interaction.client.emotes.error} | An error occurred while searching for the anime.`,
-					ephemeral: true,
-				});
+		}
+		catch (error) {
+			console.error('[ERROR]'.red + ` ${error}`);
+			await interaction.deleteReply();
+			await interaction.followUp({
+				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+				ephemeral: true,
 			});
+		}
 	},
 };

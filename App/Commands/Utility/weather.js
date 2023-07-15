@@ -28,8 +28,6 @@ module.exports = {
 
 	usage: ['/weather [location] (degreeType)'],
 
-	isTest: true,
-
 	async autocomplete(interaction) {
 		const focusedOption = interaction.options.getFocused(true);
 		let choices;
@@ -49,56 +47,69 @@ module.exports = {
 	},
 
 	async execute(interaction) {
-		const location = interaction.options.getString('location');
-		const degreeType = interaction.options.getString('degree') || 'Celcius';
+		try {
+			await interaction.deferReply();
 
-		const degree = degreeType.charAt(0);
+			const location = interaction.options.getString('location');
+			const degreeType = interaction.options.getString('degree') || 'Celcius';
 
-		await weather.find({ search: `${location}`, degreeType: `${degree}` }, async (error, result) => {
-			setTimeout(() => {
-				if (error) {
-					console.error(error);
-					return interaction.reply({
-						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
-						ephemeral: true,
+			const degree = degreeType.charAt(0);
+
+			await weather.find({ search: `${location}`, degreeType: `${degree}` }, async (error, result) => {
+				setTimeout(() => {
+					if (error) {
+						interaction.deleteReply();
+						return interaction.followUp({
+							content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+							ephemeral: true,
+						});
+					}
+
+					if (result.length === 0) {
+						interaction.deleteReply();
+						return interaction.followUp({
+							content: `${interaction.client.emotes.error} | I couldn't find the weather of ${location}.`,
+							ephemeral: true,
+						});
+					}
+
+					const temp = result[0].current.temperature;
+					const type = result[0].current.skytext;
+					const name = result[0].location.name;
+					const feel = result[0].current.feelslike;
+					const icon = result[0].current.imageUrl;
+					const wind = result[0].current.winddisplay;
+					const day = result[0].current.day;
+					const alert = result[0].location.alert || 'None';
+
+					const embed = new EmbedBuilder()
+						.setColor(interaction.client.color.blue)
+						.setTitle(`Current Weather Of ${name}`)
+						.setThumbnail(icon)
+						.setTimestamp()
+						.addFields(
+							{ name: 'Temperature', value: `${temp} ${degree}`, inline: true },
+							{ name: 'Feels Like', value: `${feel} ${degree}`, inline: true },
+							{ name: 'Weather', value: `${type}`, inline: true },
+							{ name: 'Current Alerts', value: `${alert}`, inline: true },
+							{ name: 'Week Day', value: `${day}`, inline: true },
+							{ name: 'Wind Speed & Direction', value: `${wind}`, inline: true },
+						);
+
+					return interaction.editReply({
+						embeds: [embed],
+						ephemeral: false,
 					});
-				}
-
-				if (result.length === 0) {
-					return interaction.reply({
-						content: `${interaction.client.emotes.error} | I couldn't find the weather of ${location}.`,
-						ephemeral: true,
-					});
-				}
-
-				const temp = result[0].current.temperature;
-				const type = result[0].current.skytext;
-				const name = result[0].location.name;
-				const feel = result[0].current.feelslike;
-				const icon = result[0].current.imageUrl;
-				const wind = result[0].current.winddisplay;
-				const day = result[0].current.day;
-				const alert = result[0].location.alert || 'None';
-
-				const embed = new EmbedBuilder()
-					.setColor(interaction.client.color.blue)
-					.setTitle(`Current Weather Of ${name}`)
-					.setThumbnail(icon)
-					.setTimestamp()
-					.addFields(
-						{ name: 'Temperature', value: `${temp} ${degree}`, inline: true },
-						{ name: 'Feels Like', value: `${feel} ${degree}`, inline: true },
-						{ name: 'Weather', value: `${type}`, inline: true },
-						{ name: 'Current Alerts', value: `${alert}`, inline: true },
-						{ name: 'Week Day', value: `${day}`, inline: true },
-						{ name: 'Wind Speed & Direction', value: `${wind}`, inline: true },
-					);
-
-				return interaction.reply({
-					embeds: [embed],
-					ephemeral: false,
-				});
-			}, 5000);
-		});
+				}, 5000);
+			});
+		}
+		catch (error) {
+			console.error('[ERROR]'.red + ` ${error}`);
+			await interaction.deleteReply();
+			await interaction.followUp({
+				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+				ephemeral: true,
+			});
+		}
 	},
 };

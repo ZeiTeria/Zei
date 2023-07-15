@@ -66,5 +66,5 @@ client.login(process.env.TOKEN)
 		changeConfig('channelId', '1108324004604944395');
 	})
 	.catch(error => {
-		console.error('Error occurred while logging in:', error);
+		console.error('[ERROR]'.red + ` Error occurred while logging: ${error}`);
 	});

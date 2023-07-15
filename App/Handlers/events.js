@@ -32,7 +32,8 @@ function loadEvents(client) {
 async function saveGuilds(client) {
 	try {
 		await guildSchema.deleteMany();
-		const guilds = await client.guilds.cache;
+
+		const guilds = client.guilds.cache;
 
 		const guildData = guilds.map(guild => ({
 			id: guild.id,
@@ -56,6 +57,7 @@ async function saveGuilds(client) {
 		console.error('[ERROR]'.red + ` ${error}`);
 	}
 }
+
 
 module.exports = {
 	loadEvents,
