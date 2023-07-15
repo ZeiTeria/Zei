@@ -17,7 +17,9 @@ module.exports = {
 				.setDescription('Info about a user')
 				.addUserOption(option =>
 					option
-						.setName('target').setDescription('The user'),
+						.setName('target')
+						.setDescription('The user')
+						.setRequired(false),
 				),
 		)
 		.addSubcommand(subcommand =>

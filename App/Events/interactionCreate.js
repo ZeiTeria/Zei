@@ -68,6 +68,19 @@ module.exports = {
 			}
 		}
 
+		// Apps
+		if (interaction.isContextMenuCommand()) {
+			const command = interaction.client.commands.get(interaction.commandName) || interaction.client.commands.find(cmd => cmd.aliases && cmd.aliases.includes(interaction.commandName));
+
+			try {
+				await command.execute(interaction);
+			}
+			catch (error) {
+				console.error(`Error executing ${interaction.commandName}`);
+				console.error(error);
+			}
+		}
+
 		// Button Commands
 		// else if (interaction.isButton()) {}
 
