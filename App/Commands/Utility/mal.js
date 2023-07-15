@@ -9,7 +9,7 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('mal')
-		.setDescription('Searches for anime information on MyAnimeList.')
+		.setDescription('Search for anime information on MyAnimeList.')
 		.addStringOption(option =>
 			option.setName('query')
 				.setDescription('The anime title to search for.')

@@ -10,7 +10,8 @@ module.exports = {
 
 	data: new ContextMenuCommandBuilder()
 		.setName('User Information')
-		.setType(ApplicationCommandType.User),
+		.setType(ApplicationCommandType.User)
+		.setDMPermission(false),
 
 	async execute(interaction) {
 		const user = interaction.targetMember;

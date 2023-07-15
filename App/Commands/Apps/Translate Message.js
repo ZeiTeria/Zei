@@ -10,7 +10,8 @@ module.exports = {
 
 	data: new ContextMenuCommandBuilder()
 		.setName('Translate Message')
-		.setType(ApplicationCommandType.Message),
+		.setType(ApplicationCommandType.Message)
+		.setDMPermission(false),
 
 	async execute(interaction) {
 		const target = interaction.targetMessage;
