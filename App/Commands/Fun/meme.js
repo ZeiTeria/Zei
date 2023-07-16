@@ -22,17 +22,22 @@ module.exports = {
 
 			const urls = [
 				'https://meme-api.com/gimme',
+				// 'https://www.reddit.com/r/memes/random/.json',
 			];
 
 			const url = urls[Math.floor(Math.random() * urls.length)];
 
 			const response = await makeRequest(url);
-			const image = response.url;
+			const link = response.url ?? response[0].data.children[0].data.url;
+			const title = response.title ?? response[0].data.children[0].data.title;
+			const author = response.author ?? response[0].data.children[0].data.author;
 
 			const embed = new EmbedBuilder()
 				.setColor(interaction.client.color.beige)
-				.setTitle('MEMES')
-				.setImage(image);
+				.setTitle(`${title}`)
+				.setURL(link)
+				.setFooter({ text: `Meme From: ${author}` })
+				.setImage(link);
 
 			await interaction.editReply({
 				embeds: [embed],

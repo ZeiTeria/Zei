@@ -42,8 +42,22 @@ module.exports = {
 			];
 		}
 
-		const filtered = choices.filter(choice => choice.name.includes(focusedOption.value));
-		await interaction.respond(filtered);
+		const filtered = choices.filter(choice => choice.name.toLowerCase().includes(focusedOption.value.toLowerCase()));
+
+		let options;
+		if (filtered.length > 25) {
+			options = filtered.slice(0, 25);
+		}
+		else {
+			options = filtered;
+		}
+
+		const mappedChoices = options.map(choice => ({
+			name: choice.name,
+			value: choice.value,
+		}));
+
+		await interaction.respond(mappedChoices);
 	},
 
 	async execute(interaction) {

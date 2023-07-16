@@ -54,6 +54,14 @@ module.exports = {
 			});
 		}
 		else if (interaction.options.getSubcommand() === 'server') {
+			let verification = interaction.guild.verificationLevel;
+
+			if (verification === 0) verification = 'None';
+			if (verification === 1) verification = 'Low';
+			if (verification === 2) verification = 'Medium';
+			if (verification === 3) verification = 'High';
+			if (verification === 4) verification = 'Very High';
+
 			const embed = new EmbedBuilder()
 				.setTitle(`${interaction.guild.name} Information`)
 				.setDescription(`${interaction.guild.description}`)
@@ -62,9 +70,12 @@ module.exports = {
 				.addFields({ name: 'Owner', value: `<@${interaction.guild.ownerId}>`, inline: true })
 				.addFields({ name: 'Guild Id', value: `${interaction.guild.id}`, inline: true })
 				.addFields({ name: '\u200B', value: '\u200B' })
-				.addFields({ name: 'Total Members', value: `${interaction.guild.memberCount}`, inline: true })
-				.addFields({ name: 'Total Roles', value: `${interaction.guild.roles.cache.size}`, inline: true })
-				.addFields({ name: 'Total Channels', value: `${interaction.guild.channels.cache.size}`, inline: true })
+				.addFields({ name: 'Total Members', value: `\`${interaction.guild.memberCount}\``, inline: true })
+				.addFields({ name: 'Total Roles', value: `\`${interaction.guild.roles.cache.size}\``, inline: true })
+				.addFields({ name: 'Total Channels', value: `\`${interaction.guild.channels.cache.size}\``, inline: true })
+				.addFields({ name: 'Total Emojis', value: `\`${interaction.guild.emojis.cache.size}\``, inline: true })
+				.addFields({ name: 'Server Boosts', value: `\`${interaction.guild.premiumSubscriptionCount}\``, inline: true })
+				.addFields({ name: 'Verification Level', value: `\`${verification}\``, inline: true })
 				.setFooter({ text: `Created at: ${interaction.guild.createdAt}` });
 			await interaction.reply({
 				embeds: [embed],

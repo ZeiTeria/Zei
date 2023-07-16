@@ -129,7 +129,7 @@ function deployCommands() {
 			const command = require(filePath);
 
 			if ('data' in command && 'execute' in command) {
-				if (command.isTest) {
+				if ((command.isTest) || (command.isDeveloper && process.env.CLIENT === '1130008571548012585')) {
 					skippedCommands.push(command.data.name);
 					continue;
 				}
