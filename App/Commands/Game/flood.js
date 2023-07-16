@@ -15,9 +15,9 @@ module.exports = {
 				.setName('difficulty')
 				.setDescription('Game Difficulty')
 				.addChoices(
-					{ name: 'Easy', value: '8' },
-					{ name: 'Normal', value: '13' },
-					{ name: 'Hard', value: '18' },
+					{ name: 'Easy', value: 'Easy' },
+					{ name: 'Normal', value: 'Normal' },
+					{ name: 'Hard', value: 'Hard' },
 				),
 		),
 
@@ -26,14 +26,18 @@ module.exports = {
 	usage: ['/flood (difficulty)'],
 
 	async execute(interaction) {
-		const diff = interaction.options.getString('difficulty') || '13';
-		const difficulty = parseInt(diff, 10);
+		const diff = interaction.options.getString('difficulty') || 'Normal';
+		let difficulty;
+		if (diff === 'Easy') difficulty = 8;
+		else if (diff === 'Normal') difficulty = 13;
+		else if (diff === 'Hard') difficulty = 18;
+
 
 		const Game = new Flood({
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Flood Game',
+				title: `Flood Game (${diff})`,
 				color: `${interaction.client.color.black}`,
 			},
 			timeoutTime: 1 * 60 * 1000,

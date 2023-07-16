@@ -31,7 +31,7 @@ module.exports = {
 				right: '➡️',
 			},
 			snake: { head: '🟢', body: '🟩', tail: '🟢', skull: '💀' },
-			foods: ['🍎', '🍇', '🍊', '🫐', '🥕', '🥝', '🌽'],
+			foods: ['🍎', '🍇', '🍊', '🍅', '🥕', '🥝', '🌽'],
 			stopButton: 'Stop',
 			timeoutTime: 1 * 60 * 1000,
 			playerOnlyMessage: 'Only {player} can use this buttons.',

@@ -8,10 +8,10 @@ module.exports = {
 	category: 'Game',
 
 	data: new SlashCommandBuilder()
-		.setName('pokemon')
+		.setName('guess-pokemon')
 		.setDescription('Play Guess The Pokemon game.'),
 
-	usage: ['/pokemon'],
+	usage: ['/guess-pokemon'],
 
 	async execute(interaction) {
 		const Game = new GuessThePokemon({

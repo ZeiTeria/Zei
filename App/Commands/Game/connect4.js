@@ -8,7 +8,7 @@ module.exports = {
 	category: 'Game',
 
 	data: new SlashCommandBuilder()
-		.setName('connect-4')
+		.setName('connect4')
 		.setDescription('Play Connect 4 game.')
 		.addUserOption(option =>
 			option
@@ -17,9 +17,9 @@ module.exports = {
 				.setRequired(true),
 		),
 
-	example: '/connect-4 @ZTeria',
+	example: '/connect4 @ZTeria',
 
-	usage: ['/connect-4 [target]'],
+	usage: ['/connect4 [target]'],
 
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');
