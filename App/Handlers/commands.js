@@ -173,7 +173,7 @@ function deployCommands() {
 			console.log('[SUCCESS]'.green + ` Reloaded ${data.length} application (/) commands.`);
 		}
 		catch (error) {
-			console.error('[ERROR]'.red + error);
+			console.error('[ERROR]'.red, error);
 		}
 	})();
 }

@@ -2,6 +2,8 @@ const { Collection, Events } = require('discord.js');
 const wait = require('node:timers/promises').setTimeout;
 require('dotenv').config();
 
+const { bugReport } = require('../Handlers/modal');
+
 const userId = process.env.USER;
 
 module.exports = {
@@ -69,7 +71,7 @@ module.exports = {
 		}
 
 		// Apps
-		if (interaction.isContextMenuCommand()) {
+		else if (interaction.isContextMenuCommand()) {
 			const command = interaction.client.commands.get(interaction.commandName) || interaction.client.commands.find(cmd => cmd.aliases && cmd.aliases.includes(interaction.commandName));
 
 			try {
@@ -79,6 +81,10 @@ module.exports = {
 				console.error(`Error executing ${interaction.commandName}`);
 				console.error(error);
 			}
+		}
+
+		else if (interaction.isModalSubmit()) {
+			if (interaction.customId === 'bugreport') bugReport(interaction);
 		}
 
 		// Button Commands

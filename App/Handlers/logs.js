@@ -21,7 +21,7 @@ function handleLogs(client) {
 			await LogChannel.send({ embeds: [embed] });
 		}
 		catch (error) {
-			console.error('[ERROR]'.red + ` ${error}`);
+			console.error('[ERROR]'.red, error);
 		}
 	}
 

@@ -64,7 +64,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error('[ERROR]'.red + ` ${error}`);
+			console.error('[ERROR]'.red, error);
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 				ephemeral: true,

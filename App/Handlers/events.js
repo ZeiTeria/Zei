@@ -54,7 +54,7 @@ async function saveGuilds(client) {
 		console.log('[SUCCESS]'.green + ` ${guilds.size} Guilds saved to the database.`);
 	}
 	catch (error) {
-		console.error('[ERROR]'.red + ` ${error}`);
+		console.error('[ERROR]'.red, error);
 	}
 }
 

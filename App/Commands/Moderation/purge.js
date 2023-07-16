@@ -96,7 +96,7 @@ module.exports = {
 				});
 			}
 			else {
-				console.error('[ERROR]'.red + ` ${error}`);
+				console.error('[ERROR]'.red, error);
 				await interaction.editReply({
 					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 					components: [],

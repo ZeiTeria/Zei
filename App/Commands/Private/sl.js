@@ -41,7 +41,7 @@ module.exports = {
 				});
 			})
 			.catch((error) => {
-				console.error('[ERROR]'.red + ` ${error}`);
+				console.error('[ERROR]'.red, error);
 				return interaction.reply({
 					content: `${interaction.client.emotes.error} | An error occurred while leaving the server.`,
 					ephemeral: true,

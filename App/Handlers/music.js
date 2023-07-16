@@ -20,7 +20,7 @@ function distubeEvents(client) {
 			);
 		})
 		.on('error', (channel, e) => {
-			console.log('[ERROR]'.red + `\nChannel: ${channel}\nError: ${e}`);
+			console.log('[ERROR]'.red + ` Channel: ${channel}\nError:`, e);
 			if (channel) channel.send(`${client.emotes.error} | An error encountered: ${e.toString().slice(0, 1974)}`);
 			else console.error(e);
 		})

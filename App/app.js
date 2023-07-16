@@ -80,5 +80,5 @@ client.login(process.env.TOKEN)
 		changeConfig('promptChannelId', '1108324004604944395');
 	})
 	.catch(error => {
-		console.error('[ERROR]'.red + ` Error occurred while logging: ${error}`);
+		console.error('[ERROR]'.red + ' Error occurred while logging:', error);
 	});

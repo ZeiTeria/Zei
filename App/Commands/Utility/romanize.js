@@ -1,5 +1,5 @@
 const { EmbedBuilder, SlashCommandBuilder } = require('discord.js');
-const langDetector = require();
+const langDetector = require('discord.js');
 require('colors');
 require('dotenv').config();
 
@@ -46,7 +46,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error('[ERROR]'.red + ` ${error}`);
+			console.error('[ERROR]'.red, error);
 			await interaction.deleteReply();
 			await interaction.followUp({
 				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
