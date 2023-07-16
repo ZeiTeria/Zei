@@ -21,42 +21,17 @@ module.exports = {
 			option
 				.setName('degree')
 				.setDescription('Select what degree type you would like')
-				.setAutocomplete(true),
+				.addChoices(
+					{ name: 'Celcius', value: 'Celcius' },
+					{ name: 'Fahrenheit', value: 'Fahrenheit' },
+					{ name: 'Kelvin', value: 'Kelvin' },
+				),
+
 		),
 
 	example: '/weather London Celcius',
 
 	usage: ['/weather [location] (degreeType)'],
-
-	async autocomplete(interaction) {
-		const focusedOption = interaction.options.getFocused(true);
-		let choices;
-
-		if (focusedOption.name === 'degree') {
-			choices = [
-				'Celcius',
-				'Fahrenheit',
-				'Kelvin',
-			];
-		}
-
-		const filtered = choices.filter(choice => choice.toLowerCase().includes(focusedOption.value.toLowerCase()));
-
-		let options;
-		if (filtered.length > 25) {
-			options = filtered.slice(0, 25);
-		}
-		else {
-			options = filtered;
-		}
-
-		const mappedChoices = options.map(choice => ({
-			name: choice,
-			value: choice,
-		}));
-
-		await interaction.respond(mappedChoices);
-	},
 
 	async execute(interaction) {
 		try {

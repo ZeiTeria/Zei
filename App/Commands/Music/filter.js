@@ -13,7 +13,21 @@ module.exports = {
 				.setName('filter')
 				.setDescription('The name of the filter to apply.')
 				.setRequired(true)
-				.setAutocomplete(true),
+				.addChoices(
+					{ name: 'off', value: 'off' },
+					{ name: '3d', value: '3d' },
+					{ name: 'bassboost', value: 'bassboost' },
+					{ name: 'echo', value: 'echo' },
+					{ name: 'karaoke', value: 'karaoke' },
+					{ name: 'nightcore', value: 'nightcore' },
+					{ name: 'vaporwave', value: 'vaporwave' },
+					{ name: 'flanger', value: 'flanger' },
+					{ name: 'gate', value: 'gate' },
+					{ name: 'haas', value: 'haas' },
+					{ name: 'reverse', value: 'reverse' },
+					{ name: 'surround', value: 'surround' },
+					{ name: 'mcompand', value: 'mcompand' },
+				),
 		)
 		.setDMPermission(false),
 
@@ -22,34 +36,6 @@ module.exports = {
 	inVoiceChannel: true,
 
 	usage: ['/filter [filter name]'],
-
-	async autocomplete(interaction) {
-		const focusedOption = interaction.options.getFocused(true);
-		let choices;
-
-		if (focusedOption.name === 'filter') {
-			choices = [
-				'off', '3d', 'bassboost', 'echo', 'karaoke', 'nightcore', 'vaporwave', 'flanger', 'gate', 'haas', 'reverse', 'surround', 'mcompand',
-			];
-		}
-
-		const filtered = choices.filter(choice => choice.toLowerCase().includes(focusedOption.value.toLowerCase()));
-
-		let options;
-		if (filtered.length > 25) {
-			options = filtered.slice(0, 25);
-		}
-		else {
-			options = filtered;
-		}
-
-		const mappedChoices = options.map(choice => ({
-			name: choice,
-			value: choice,
-		}));
-
-		await interaction.respond(mappedChoices);
-	},
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

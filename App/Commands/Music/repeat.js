@@ -13,7 +13,12 @@ module.exports = {
 				.setName('mode')
 				.setDescription('Repeat Mode')
 				.setRequired(true)
-				.setAutocomplete(true),
+				.addChoices(
+					{ name: 'off', value: 'off' },
+					{ name: 'song', value: 'song' },
+					{ name: 'queue', value: 'queue' },
+				),
+
 		)
 		.setDMPermission(false),
 
@@ -22,34 +27,6 @@ module.exports = {
 	inVoiceChannel: true,
 
 	usage: ['/repeat [mode]'],
-
-	async autocomplete(interaction) {
-		const focusedOption = interaction.options.getFocused(true);
-		let choices;
-
-		if (focusedOption.name === 'mode') {
-			choices = [
-				'off', 'song', 'queue',
-			];
-		}
-
-		const filtered = choices.filter(choice => choice.toLowerCase().includes(focusedOption.value.toLowerCase()));
-
-		let options;
-		if (filtered.length > 25) {
-			options = filtered.slice(0, 25);
-		}
-		else {
-			options = filtered;
-		}
-
-		const mappedChoices = options.map(choice => ({
-			name: choice,
-			value: choice,
-		}));
-
-		await interaction.respond(mappedChoices);
-	},
 
 	async execute(interaction) {
 		const queue = interaction.client.distube.getQueue(interaction);

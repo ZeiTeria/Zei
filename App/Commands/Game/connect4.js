@@ -24,7 +24,7 @@ module.exports = {
 	async execute(interaction) {
 		const target = interaction.options.getUser('target');
 
-		const game = new Connect4({
+		const Game = new Connect4({
 			message: interaction,
 			opponent: target,
 			isSlashGame: true,
@@ -47,8 +47,8 @@ module.exports = {
 			playerOnlyMessage: 'Only {player} and {opponent} can use this buttons.',
 		});
 
-		game.startGame();
-		game.on('gameOver', () => {
+		Game.startGame();
+		Game.on('gameOver', () => {
 			return;
 		});
 	},

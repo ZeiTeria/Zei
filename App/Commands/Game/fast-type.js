@@ -22,7 +22,7 @@ module.exports = {
 
 		const sentence = sentences[Math.floor(Math.random() * sentences.length)];
 
-		const game = new FastType({
+		const Game = new FastType({
 			message: interaction,
 			isSlashGame: true,
 			embed: {
@@ -36,8 +36,8 @@ module.exports = {
 			loseMessage: 'You lost! You didn`t type the correct sentence in time.',
 		});
 
-		game.startGame();
-		game.on('gameOver', () => {
+		Game.startGame();
+		Game.on('gameOver', () => {
 			return;
 		});
 	},

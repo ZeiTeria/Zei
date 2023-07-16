@@ -14,48 +14,22 @@ module.exports = {
 			option
 				.setName('difficulty')
 				.setDescription('Game Difficulty')
-				.setAutocomplete(true),
+				.addChoices(
+					{ name: 'Easy', value: '8' },
+					{ name: 'Normal', value: '13' },
+					{ name: 'Hard', value: '18' },
+				),
 		),
 
 	example: '/flood Normal',
 
 	usage: ['/flood (difficulty)'],
 
-	async autocomplete(interaction) {
-		const focusedOption = interaction.options.getFocused(true);
-		let choices;
-
-		if (focusedOption.name === 'difficulty') {
-			choices = [
-				{ name: 'Easy', value: '8' },
-				{ name: 'Normal', value: '13' },
-				{ name: 'Hard', value: '18' },
-			];
-		}
-
-		const filtered = choices.filter(choice => choice.name.toLowerCase().includes(focusedOption.value.toLowerCase()));
-
-		let options;
-		if (filtered.length > 25) {
-			options = filtered.slice(0, 25);
-		}
-		else {
-			options = filtered;
-		}
-
-		const mappedChoices = options.map(choice => ({
-			name: choice.name,
-			value: choice.value,
-		}));
-
-		await interaction.respond(mappedChoices);
-	},
-
 	async execute(interaction) {
 		const diff = interaction.options.getString('difficulty') || '13';
 		const difficulty = parseInt(diff, 10);
 
-		const game = new Flood({
+		const Game = new Flood({
 			message: interaction,
 			isSlashGame: true,
 			embed: {
@@ -69,8 +43,8 @@ module.exports = {
 			playerOnlyMessage: 'Only {player} can use these buttons.',
 		});
 
-		game.startGame();
-		game.on('gameOver', () => {
+		Game.startGame();
+		Game.on('gameOver', () => {
 			return;
 		});
 	},

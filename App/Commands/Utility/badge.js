@@ -14,7 +14,16 @@ module.exports = {
 			option
 				.setName('name')
 				.setDescription('The rare badge to index.')
-				.setAutocomplete(true)
+				.addChoices(
+					{ name: 'Staff', value: 'Staff' },
+					{ name: 'Partner', value: 'Partner' },
+					{ name: 'Certified Moderator', value: 'CertifiedModerator' },
+					{ name: 'Hypesquad', value: 'Hypequad' },
+					{ name: 'Verified Bot', value: 'VerifiedBot' },
+					{ name: 'Early Supporter', value: 'PremiumEarlySupporter' },
+					{ name: 'Verified Bot Deveploper', value: 'VerifiedDeveloper' },
+					{ name: 'Active Developer', value: 'ActiveDeveloper' },
+				)
 				.setRequired(true),
 		)
 		.setDMPermission(false),
@@ -22,41 +31,6 @@ module.exports = {
 	example: '/badge Staff',
 
 	usage: ['/badge [name]'],
-
-	async autocomplete(interaction) {
-		const focusedOption = interaction.options.getFocused(true);
-		let choices;
-
-		if (focusedOption.name === 'name') {
-			choices = [
-				{ name: 'Staff', value: 'Staff' },
-				{ name: 'Partner', value: 'Partner' },
-				{ name: 'Certified Moderator', value: 'CertifiedModerator' },
-				{ name: 'Hypesquad', value: 'Hypequad' },
-				{ name: 'Verified Bot', value: 'VerifiedBot' },
-				{ name: 'Early Supporter', value: 'PremiumEarlySupporter' },
-				{ name: 'Verified Bot Deveploper', value: 'VerifiedDeveloper' },
-				{ name: 'Active Developer', value: 'ActiveDeveloper' },
-			];
-		}
-
-		const filtered = choices.filter(choice => choice.name.toLowerCase().includes(focusedOption.value.toLowerCase()));
-
-		let options;
-		if (filtered.length > 25) {
-			options = filtered.slice(0, 25);
-		}
-		else {
-			options = filtered;
-		}
-
-		const mappedChoices = options.map(choice => ({
-			name: choice.name,
-			value: choice.value,
-		}));
-
-		await interaction.respond(mappedChoices);
-	},
 
 	async execute(interaction) {
 		try {

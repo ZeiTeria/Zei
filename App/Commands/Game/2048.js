@@ -14,7 +14,7 @@ module.exports = {
 	usage: ['/2048'],
 
 	async execute(interaction) {
-		const game = new TwoZeroFourEight({
+		const Game = new TwoZeroFourEight({
 			message: interaction,
 			isSlashGame: true,
 			embed: {
@@ -32,8 +32,8 @@ module.exports = {
 			playerOnlyMessage: 'Only {player} can use this buttons.',
 		});
 
-		game.startGame();
-		game.on('gameOver', () => {
+		Game.startGame();
+		Game.on('gameOver', () => {
 			return;
 		});
 	},

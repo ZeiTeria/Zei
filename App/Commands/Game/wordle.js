@@ -14,7 +14,7 @@ module.exports = {
 	usage: ['/wordle'],
 
 	async execute(interaction) {
-		const game = new Wordle({
+		const Game = new Wordle({
 			message: interaction,
 			isSlashGame: true,
 			embed: {
@@ -28,8 +28,8 @@ module.exports = {
 			playerOnlyMessage: 'Only {player} can use this buttons.',
 		});
 
-		game.startGame();
-		game.on('gameOver', () => {
+		Game.startGame();
+		Game.on('gameOver', () => {
 			return;
 		});
 	},
