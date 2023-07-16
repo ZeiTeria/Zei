@@ -50,7 +50,7 @@ module.exports = {
 	usage: ['/automod [amount] [word]'],
 
 	async execute(interaction) {
-		const sub = interaction.options.getSubCommand();
+		const sub = interaction.options.getSubcommand();
 		let rule;
 		let word;
 		let number;
@@ -65,7 +65,7 @@ module.exports = {
 					enabled: true,
 					eventType: 1,
 					triggerType: 4,
-					triggerMetaData: {
+					triggerMetadata: {
 						presets: [1, 2, 3],
 					},
 					actions: [
@@ -111,7 +111,7 @@ module.exports = {
 					enabled: true,
 					eventType: 1,
 					triggerType: 1,
-					triggerMetaData: {
+					triggerMetadata: {
 						keywordFilter: [`${word}`],
 					},
 					actions: [
@@ -155,7 +155,7 @@ module.exports = {
 					enabled: true,
 					eventType: 1,
 					triggerType: 3,
-					triggerMetaData: {},
+					triggerMetadata: {},
 					actions: [
 						{
 							type: 1,
@@ -199,7 +199,7 @@ module.exports = {
 					enabled: true,
 					eventType: 1,
 					triggerType: 5,
-					triggerMetaData: {
+					triggerMetadata: {
 						mentionTotalLimit: number,
 					},
 					actions: [

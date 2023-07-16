@@ -19,7 +19,7 @@ module.exports = {
 			const latency = Math.round(interaction.client.ws.ping);
 
 			await interaction.editReply({
-				content: `My Latency is ${latency}ms`,
+				content: `My Latency is ${latency}ms!`,
 				ephemeral: false,
 			});
 		}

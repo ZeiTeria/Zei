@@ -75,6 +75,8 @@ function deleteCommands(commandId) {
 	const commandFolders = fs.readdirSync(foldersPath);
 
 	for (const folder of commandFolders) {
+		if (folder === 'Prefix') continue;
+
 		const commandsPath = path.join(foldersPath, folder);
 		const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 
@@ -121,6 +123,8 @@ function deployCommands() {
 
 	// Push Public Commands
 	for (const folder of commandFolders) {
+		if (folder === 'Prefix') continue;
+
 		const commandsPath = path.join(foldersPath, folder);
 		const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 
@@ -178,6 +182,19 @@ function deployCommands() {
 	})();
 }
 
+function deployPrefixCommands(client) {
+	const filesPath = path.join(__dirname, '../Commands/Prefix');
+	const files = fs.readdirSync(filesPath).filter(file => file.endsWith('.js'));
+	console.log('[START]'.blue + ` Refreshing ${files.length} prefix commands.`);
+	for (const file of files) {
+		const commandName = file.split('.')[0];
+		const command = require(`${filesPath}/${file}`);
+
+		client.prefixCommands.set(commandName, command);
+	}
+	console.log('[SUCCESS]'.green + ` Reloaded ${files.length} prefix commands.`);
+}
+
 function formatBytes(a, b) {
 	const c = 1024;
 	const d = b || 2;
@@ -192,6 +209,8 @@ function loadCommands(client) {
 	const commandFolders = fs.readdirSync(foldersPath);
 
 	for (const folder of commandFolders) {
+		if (folder === 'Prefix') continue;
+
 		const commandsPath = path.join(foldersPath, folder);
 		const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 
@@ -253,6 +272,7 @@ module.exports = {
 	channelType,
 	deleteCommands,
 	deployCommands,
+	deployPrefixCommands,
 	formatBytes,
 	loadCommands,
 	makeRequest,

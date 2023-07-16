@@ -27,5 +27,6 @@
     "repeat": "🔁",
     "stop": "⏹️",
     "success": "☑️"
-  }
+  },
+  "prefix": ">"
 }

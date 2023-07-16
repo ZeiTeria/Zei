@@ -13,7 +13,7 @@ const { YtDlpPlugin } = require('@distube/yt-dlp');
 // Config
 const { color, emoji, promptChannelId } = require('../config.json');
 
-const { deployCommands } = require('./Handlers/commands');
+const { deployCommands, deployPrefixCommands } = require('./Handlers/commands');
 const { changeConfig } = require('./Handlers/config');
 const { handleLogs } = require('./Handlers/logs');
 const { loadEvents, saveGuilds } = require('./Handlers/events');
@@ -40,6 +40,7 @@ client.distube = new DisTube(client, {
 	searchSongs: 1,
 });
 client.commands = new Collection();
+client.prefixCommands = new Collection();
 client.cooldowns = new Collection();
 client.emotes = emoji;
 client.color = color;
@@ -77,6 +78,7 @@ client.login(process.env.TOKEN)
 		loadCommands(client);
 		saveGuilds(client);
 		deployCommands();
+		deployPrefixCommands(client);
 		changeConfig('promptChannelId', '1108324004604944395');
 	})
 	.catch(error => {

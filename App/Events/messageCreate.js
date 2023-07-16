@@ -2,7 +2,7 @@ const { Events } = require('discord.js');
 const { Configuration, OpenAIApi } = require('openai');
 require('dotenv').config();
 
-const { openAIChannelId } = require('../../config.json');
+const { openAIChannelId, prefix } = require('../../config.json');
 
 module.exports = {
 	name: Events.MessageCreate,
@@ -13,9 +13,7 @@ module.exports = {
 		const { client } = message;
 
 		// Open Ai
-		{
-			if (message.channel.id !== openAIChannelId) return;
-
+		if (message.channel.id === openAIChannelId) {
 			const configuration = new Configuration({
 				apiKey: process.env.AI,
 			});
@@ -66,6 +64,18 @@ module.exports = {
 			catch (error) {
 				console.log(`ERR: ${error}`);
 			}
+		}
+
+		// Prefix
+		if (message.content.indexOf(prefix) === 0) {
+			const args = message.content.slice(prefix.length).trim().split(/ +/g);
+			const command = args.shift().toLowerCase();
+
+			const cmd = client.prefixCommands.get(command);
+
+			if (!cmd) return;
+
+			cmd.run(client, message, args);
 		}
 
 	},
