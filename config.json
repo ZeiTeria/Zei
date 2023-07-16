@@ -1,6 +1,4 @@
 {
-  "promptChannelId": "1108324004604944395",
-  "openAIChannelId": "1129719769990447185",
   "color": {
     "black": "#000000",
     "blue": "#347cd4",
@@ -28,5 +26,7 @@
     "stop": "⏹️",
     "success": "☑️"
   },
-  "prefix": ">"
+  "openAIChannelId": "1129719769990447185",
+  "prefix": ">",
+  "promptChannelId": "1108324004604944395"
 }
