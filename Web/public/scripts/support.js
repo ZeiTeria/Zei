@@ -166,7 +166,7 @@ function sendBugReport(event, discordId, avatarURL, username, webhookURL) {
 			description: `${bugDescription.value}`,
 			color: 16742156,
 			footer: {
-				text: `ID: ${discordId}`,
+				text: `User Id: ${discordId}`,
 			},
 			timestamp: new Date().toISOString(),
 		}],

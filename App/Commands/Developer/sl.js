@@ -4,7 +4,7 @@ require('colors');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -19,7 +19,7 @@ module.exports = {
 
 	usage: ['/restart'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async execute(interaction) {
 		const id = interaction.options.getString('id');

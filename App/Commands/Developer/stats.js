@@ -4,7 +4,7 @@ require('colors');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	data: new SlashCommandBuilder()
 		.setName('stats')
@@ -12,7 +12,7 @@ module.exports = {
 
 	usage: ['/stats'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	isShard: true,
 

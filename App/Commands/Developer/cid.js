@@ -4,7 +4,7 @@ const { changeConfig } = require('../../Handlers/config');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -24,7 +24,7 @@ module.exports = {
 
 	usage: ['/cid [channel]'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async execute(interaction) {
 		const channel = interaction.options.getChannel('channel').id;

@@ -4,7 +4,7 @@ require('colors');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -14,7 +14,7 @@ module.exports = {
 
 	usage: ['/off'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async execute(interaction) {
 

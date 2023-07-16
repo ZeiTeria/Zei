@@ -9,7 +9,7 @@ const { version } = require('../../../package.json');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -19,7 +19,7 @@ module.exports = {
 
 	usage: ['/restart'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async execute(interaction) {
 

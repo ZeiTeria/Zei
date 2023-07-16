@@ -16,8 +16,7 @@ module.exports = {
 				.setName('message')
 				.setDescription('Text to be romanized.')
 				.setRequired(true),
-		)
-		.setDMPermission(false),
+		),
 
 	example: '/romanize こんにちは',
 

@@ -4,7 +4,7 @@ const { searchFunction } = require('../../Handlers/commands');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -23,7 +23,7 @@ module.exports = {
 
 	usage: ['/sf [name]'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async autocomplete(interaction) {
 		const focusedOption = interaction.options.getFocused(true);
@@ -62,7 +62,7 @@ module.exports = {
 
 		const fields = [];
 		for (const file of filesUsingFunction) {
-			if (file === 'Commands\\Private\\function.js') continue;
+			if (file === 'Commands\\Developer\\function.js') continue;
 			fields.push(`${file}`);
 		}
 

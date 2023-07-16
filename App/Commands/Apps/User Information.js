@@ -25,7 +25,7 @@ module.exports = {
 			.setFooter({ text: `Created at: ${user.user.createdAt}` });
 		await interaction.reply({
 			embeds: [embed],
-			ephemeral: false,
+			ephemeral: true,
 		});
 	},
 };

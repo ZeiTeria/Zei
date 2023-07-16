@@ -23,8 +23,7 @@ module.exports = {
 				.setDescription('Translate to:')
 				.setAutocomplete(true)
 				.setRequired(true),
-		)
-		.setDMPermission(false),
+		),
 
 	example: '/translate Hello Latin',
 

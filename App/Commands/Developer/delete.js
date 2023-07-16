@@ -4,7 +4,7 @@ const { deleteCommands } = require('../../Handlers/commands');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -22,7 +22,7 @@ module.exports = {
 
 	usage: ['/delete [command id]'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async execute(interaction) {
 		const command = interaction.options.getString('id');

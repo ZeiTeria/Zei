@@ -4,7 +4,7 @@ require('colors');
 const ms = require('ms');
 
 module.exports = {
-	aliases: [],
+	aliases: ['timeout'],
 
 	category: 'Moderation',
 

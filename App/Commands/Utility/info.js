@@ -72,7 +72,6 @@ module.exports = {
 			});
 		}
 		else if (interaction.options.getSubcommand() === 'bot') {
-			// const { default: prettyMs } = await import('pretty-ms');
 			import('pretty-ms')
 				.then((module) => {
 					const prettyMilliseconds = module.default;

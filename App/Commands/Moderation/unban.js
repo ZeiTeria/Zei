@@ -13,7 +13,7 @@ module.exports = {
 		.setDescription('Unban a member from the server.')
 		.addStringOption(option =>
 			option
-				.setName('target_id')
+				.setName('target-id')
 				.setDescription('The member id to unban')
 				.setRequired(true),
 		)
@@ -27,10 +27,10 @@ module.exports = {
 
 	example: '/unban 1105421006270636122 Test',
 
-	usage: ['/unban [target_id] (reason)'],
+	usage: ['/unban [target-id] (reason)'],
 
 	async execute(interaction) {
-		const target = interaction.options.getString('target_id');
+		const target = interaction.options.getString('target-id');
 		const reason = interaction.options.getString('reason') ?? 'No reason provided';
 
 		const confirm = new ButtonBuilder()

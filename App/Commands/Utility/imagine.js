@@ -5,7 +5,7 @@ require('dotenv').config();
 module.exports = {
 	aliases: [],
 
-	category: 'Fun',
+	category: 'Utility',
 
 	data: new SlashCommandBuilder()
 		.setName('imagine')
@@ -24,7 +24,7 @@ module.exports = {
 				.setRequired(false),
 		),
 
-	example: '/imagine A dog sitting on the bench',
+	example: '/imagine A dog sitting on the bench Erlich',
 
 	usage: ['/imagine [prompt] (model)'],
 

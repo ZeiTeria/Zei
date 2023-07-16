@@ -4,7 +4,7 @@ require('colors');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -22,7 +22,7 @@ module.exports = {
 
 	usage: ['/reload [command name]'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async execute(interaction) {
 		const commandName = interaction.options.getString('name', true).toLowerCase();

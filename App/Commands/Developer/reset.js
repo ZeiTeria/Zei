@@ -4,7 +4,7 @@ const { deployCommands } = require('../../Handlers/commands');
 module.exports = {
 	aliases: [],
 
-	category: 'Private',
+	category: 'Developer',
 
 	cooldown: 0,
 
@@ -14,7 +14,7 @@ module.exports = {
 
 	usage: ['/reset'],
 
-	isPrivate: true,
+	isDeveloper: true,
 
 	async execute(interaction) {
 		deployCommands();

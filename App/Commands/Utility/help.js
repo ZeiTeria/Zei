@@ -36,7 +36,7 @@ module.exports = {
 				'Fun',
 				'Moderation',
 				'Music',
-				'Private',
+				'Developer',
 				'Setup',
 				'Utility',
 			];
@@ -51,7 +51,7 @@ module.exports = {
 	async execute(interaction) {
 		const folder = interaction.options.getString('category');
 
-		if (folder === 'Private' && interaction.user.id !== userId) {
+		if (folder === 'Developer' && interaction.user.id !== userId) {
 			return interaction.reply({
 				content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
 				ephemeral: true,

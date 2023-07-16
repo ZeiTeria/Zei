@@ -29,7 +29,7 @@ async function bugReport(interaction) {
 			],
 			color: 16742156,
 			footer: {
-				text: `ID: ${interaction.id}`,
+				text: `Modal Id: ${interaction.id}`,
 			},
 			timestamp: new Date().toISOString(),
 		}],
