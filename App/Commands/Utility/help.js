@@ -106,7 +106,7 @@ module.exports = {
 			ComponentType: ComponentType.StringSelect,
 		});
 
-		collector.on('collect', async (interactions) => {
+		collector.on('collect', (interactions) => {
 			const [directory] = interactions.values;
 			const category = categories.find((x) => x.directory.toLowerCase() === directory);
 
@@ -115,7 +115,7 @@ module.exports = {
 				.setDescription(`A list of all the commands category under ${directory}`)
 				.setColor(interaction.client.color.green)
 				.addFields(
-					category.commands.map(async (cmd) => {
+					category.commands.map((cmd) => {
 						let value = `• Description: \n${cmd.description}`;
 						if (directory.toLowerCase() !== 'apps') {
 							value += `\n• Usage: \n\`${cmd.usage.join(', ')}\``;
@@ -136,9 +136,17 @@ module.exports = {
 					}),
 				);
 
-			await interactions.update({
+			interactions.update({
 				embeds: [categoryEmbed],
-			});
+			})
+				.catch((error) => {
+					if (error.code === 10062) {
+						console.log('Unknown interaction error occurred:', error.message);
+					}
+					else {
+						console.error('Interaction update error:', error);
+					}
+				});
 		});
 
 		collector.on('end', () => {
