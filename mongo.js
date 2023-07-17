@@ -10,6 +10,7 @@ const option = {
 	dbName: 'database',
 	useNewUrlParser: true,
 	useUnifiedTopology: true,
+	keepAlive: true,
 	family: 4,
 };
 
