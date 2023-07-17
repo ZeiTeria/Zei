@@ -93,6 +93,12 @@ module.exports = {
 		// Menu Commands
 		// else if (interaction.isStringSelectMenu()) {}
 
+		// else if (interaction.isSelectMenu()) {
+		// 	if (interaction.customId === 'helpMenu') {
+		// 		const selectedCategory = interaction.values[0];
+		// 	}
+		// }
+
 		// AutoComplete
 		else if (interaction.isAutocomplete()) {
 			const command = interaction.client.commands.get(interaction.commandName);

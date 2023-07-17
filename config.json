@@ -27,6 +27,6 @@
     "success": "☑️"
   },
   "openAIChannelId": "1129719769990447185",
-  "prefix": ">",
+  "prefix": "!",
   "promptChannelId": "1108324004604944395"
 }

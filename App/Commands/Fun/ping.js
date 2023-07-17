@@ -10,7 +10,7 @@ module.exports = {
 		.setName('ping')
 		.setDescription('Get the current bot ping.'),
 
-	usage: ['latency', '/ms', '/ping'],
+	usage: ['/latency', '/ms', '/ping'],
 
 	async execute(interaction) {
 		try {

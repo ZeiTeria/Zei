@@ -1,9 +1,5 @@
-const { EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-const fs = require('fs');
-const path = require('path');
+const { ActionRowBuilder, ComponentType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder, StringSelectMenuBuilder } = require('discord.js');
 require('dotenv').config();
-
-const userId = process.env.USER;
 
 module.exports = {
 	aliases: [],
@@ -14,129 +10,140 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('help')
-		.setDescription('Display a list of available commands and their usage for Zei.')
-		.addStringOption(option =>
-			option
-				.setName('category')
-				.setDescription('Category Type')
-				.setRequired(true)
-				.setAutocomplete(true),
-		),
+		.setDescription('Display a list of available commands and their usage for Zei.'),
 
-	example: '/help Utility',
-
-	usage: ['/help [category]'],
-
-	async autocomplete(interaction) {
-		const focusedOption = interaction.options.getFocused(true);
-		let choices;
-
-		if (focusedOption.name === 'category') {
-			choices = [
-				'Fun',
-				'Game',
-				'Moderation',
-				'Music',
-				'Setup',
-				'Utility',
-			];
-		}
-
-		if (process.env.CLIENT !== '1130008571548012585') choices.push('Developer');
-
-		const filtered = choices.filter(choice => choice.toLowerCase().includes(focusedOption.value.toLowerCase()));
-
-		let options;
-		if (filtered.length > 25) {
-			options = filtered.slice(0, 25);
-		}
-		else {
-			options = filtered;
-		}
-
-		const mappedChoices = options.map(choice => ({
-			name: choice,
-			value: choice,
-		}));
-
-		await interaction.respond(mappedChoices);
-	},
+	usage: ['/help'],
 
 	async execute(interaction) {
-		let folder = interaction.options.getString('category');
-		folder = folder.charAt(0).toUpperCase() + folder.slice(1).toLowerCase();
+		const emojis = {
+			apps: '🧩',
+			developer: '🧪',
+			fun: '🎉',
+			game: '🎮',
+			moderation: '⚒️',
+			music: '🎵',
+			setup: '➕',
+			utility: '🔧',
+		};
 
-		try {
-			if (folder === 'Developer' && interaction.user.id !== userId) {
-				return interaction.reply({
-					content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
-					ephemeral: true,
+		// async function getCommand(name) {
+		// 	const commands = await interaction.client.application.commands.fetch();
+		// 	const command = commands.find(cmd => cmd.name === name);
+		// 	return command ? command.id : null;
+		// }
+
+		function formatString(str) {
+			return `${str[0].toUpperCase()}${str.slice(1).toLowerCase()}`;
+		}
+
+		function components(state) {
+			return new ActionRowBuilder()
+				.addComponents(
+					new StringSelectMenuBuilder()
+						.setCustomId('help-menu')
+						.setPlaceholder('Find a category.')
+						.setDisabled(state)
+						.addOptions(
+							categories.map((cmd) => {
+								return {
+									label: cmd.directory,
+									value: cmd.directory.toLowerCase(),
+									description: `Commands from ${cmd.directory} category.`,
+									emoji: emojis[cmd.directory.toLowerCase() || null],
+								};
+							}),
+						),
+				);
+		}
+
+		function filter(interactions) {
+			return interactions.user.id === interactions.member.id;
+		}
+
+		let directories = [
+			...new Set(interaction.client.commands.map((cmd) => cmd.category)),
+		];
+
+		if (interaction.user.id !== process.env.USER) {
+			directories = directories.filter((dir) => dir !== 'Developer' && dir !== 'Apps');
+		}
+
+		if (!interaction.member.permissions.has(PermissionFlagsBits.Administrator)) {
+			directories = directories.filter((dir) => dir !== 'Moderation' && dir !== 'Setup');
+		}
+
+		const categories = directories.map((dir) => {
+			const getCommands = interaction.client.commands
+				.filter((cmd) => cmd.category === dir && !cmd.isTest)
+				.map((cmd) => {
+					return {
+						name: cmd.data.name,
+						description: cmd.data.description,
+						example: cmd.example,
+						usage: cmd.usage,
+					};
 				});
-			}
-			else if ((folder === 'Moderation' || folder === 'Setup') && (!interaction.member.permissions.has(PermissionFlagsBits.Administrator))) {
-				return interaction.reply({
-					content: `${interaction.client.emotes.error} | This command can only be used by admin.`,
-					ephemeral: true,
-				});
-			}
 
-			const embed = new EmbedBuilder()
-				.setTitle(`**${folder}** Commands`)
-				.setDescription(`Display a list of available ${folder} commands and their usage.`)
-				.setColor(interaction.client.color.yellow)
-				.setTimestamp();
+			return {
+				directory: formatString(dir),
+				commands: getCommands,
+			};
+		});
 
-			const commands = [];
-			const commandsPath = path.join(__dirname, `../../Commands/${folder}`);
-			const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
+		const embed = new EmbedBuilder()
+			.setDescription('See list of commands by selecting a category down below!')
+			.setColor(interaction.client.color.blue)
+			.setAuthor({ name: `${interaction.client.user.username}\`s Commands`, iconURL: interaction.client.user.avatarURL() });
 
-			for (const file of commandFiles) {
-				const filePath = path.join(commandsPath, file);
-				const command = require(filePath);
-				if (command.isTest) {
-					continue;
+
+		await interaction.reply({
+			embeds: [embed],
+			components: [components(false)],
+		});
+
+		const collector = interaction.channel.createMessageComponentCollector({
+			filter,
+			ComponentType: ComponentType.StringSelect,
+		});
+
+		collector.on('collect', async (interactions) => {
+			const [directory] = interactions.values;
+			const category = categories.find((x) => x.directory.toLowerCase() === directory);
+
+			const fields = [];
+			for (const cmd of category.commands) {
+				let value = `• Description: \n${cmd.description}`;
+				if (directory.toLowerCase() !== 'apps') {
+					value += `\n• Usage: \n\`${cmd.usage.join(', ')}\``;
 				}
-				commands.push({
-					category: command.category,
-					description: command.data.description,
-					example: command.example,
-					name: command.data.name,
-					usage: command.usage,
+				if (cmd.example) {
+					value += `\n• Example: \n\`${cmd.example}\``;
+				}
+				// const commandId = await getCommand(cmd.name);
+
+				fields.push({
+					// name: `</${cmd.name}:${commandId}>`,
+					name: `/${cmd.name}`,
+					value: `${value}`,
+					inline: true,
 				});
 			}
 
-			for (const command of commands) {
-				const fields = [
-					{ name: 'Description', value: command.description },
-					{ name: 'Usage', value: `**${Array.isArray(command.usage) ? command.usage.join(', ') : command.usage}**` },
-				];
+			const categoryEmbed = new EmbedBuilder()
+				.setTitle(`${emojis[directory.toLowerCase()] || null} | ${formatString(directory)} commands`)
+				.setDescription(`A list of all the commands category under ${directory}`)
+				.setColor(interaction.client.color.green)
+				.addFields(fields);
 
-				if (command.example) {
-					fields.push({ name: 'Example', value: `**${command.example}**` });
-				}
-
-				embed.addFields({ name: command.name, value: fields.map(field => `• ${field.name}: ${field.value}`).join('\n') });
-			}
-
-			interaction.reply({
-				embeds: [embed],
-				ephemeral: false,
+			await interactions.update({
+				embeds: [categoryEmbed],
 			});
-		}
-		catch (error) {
-			if (error.code === 'ENOENT') {
-				await interaction.reply({
-					content: `${interaction.client.emotes.error} | There is no ${folder} category.`,
-					ephemeral: true,
-				});
-			}
-			else {
-				console.error('[ERROR]'.red, error);
-				await interaction.reply({
-					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
-					ephemeral: true,
-				});
-			}
-		}
+		});
+
+		collector.on('end', () => {
+			interaction.edit({
+				components: [components(true)],
+			});
+		});
 	},
 };
