@@ -110,30 +110,31 @@ module.exports = {
 			const [directory] = interactions.values;
 			const category = categories.find((x) => x.directory.toLowerCase() === directory);
 
-			const fields = [];
-			for (const cmd of category.commands) {
-				let value = `• Description: \n${cmd.description}`;
-				if (directory.toLowerCase() !== 'apps') {
-					value += `\n• Usage: \n\`${cmd.usage.join(', ')}\``;
-				}
-				if (cmd.example) {
-					value += `\n• Example: \n\`${cmd.example}\``;
-				}
-				// const commandId = await getCommand(cmd.name);
-
-				fields.push({
-					// name: `</${cmd.name}:${commandId}>`,
-					name: `/${cmd.name}`,
-					value: `${value}`,
-					inline: true,
-				});
-			}
-
 			const categoryEmbed = new EmbedBuilder()
 				.setTitle(`${emojis[directory.toLowerCase()] || null} | ${formatString(directory)} commands`)
 				.setDescription(`A list of all the commands category under ${directory}`)
 				.setColor(interaction.client.color.green)
-				.addFields(fields);
+				.addFields(
+					category.commands.map(async (cmd) => {
+						let value = `• Description: \n${cmd.description}`;
+						if (directory.toLowerCase() !== 'apps') {
+							value += `\n• Usage: \n\`${cmd.usage.join(', ')}\``;
+						}
+						if (cmd.example) {
+							value += `\n• Example: \n\`${cmd.example}\``;
+						}
+						// const commandId = await getCommand(cmd.name);
+
+						// console.log(`${cmd.name} ${commandId}`);
+
+						return {
+							// name: `</${cmd.name}:${commandId}>`,
+							name: `/${cmd.name}`,
+							value: `${value}`,
+							inline: true,
+						};
+					}),
+				);
 
 			await interactions.update({
 				embeds: [categoryEmbed],
