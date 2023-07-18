@@ -48,7 +48,7 @@ module.exports = {
 
 			const embed = new EmbedBuilder()
 				.setColor(interaction.client.color.yellow)
-				.setTitle(answer.word)
+				.setTitle(`📚・${answer.word}`)
 				.setURL(answer.permalink)
 				.addFields(
 					{ name: 'Definition', value: trim(answer.definition, 1024) },

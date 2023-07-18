@@ -10,6 +10,7 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('sl')
+		// Server Leave
 		.setDescription('Leave a server')
 		.addStringOption(option =>
 			option

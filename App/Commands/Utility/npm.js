@@ -53,7 +53,7 @@ module.exports = {
 			const embed = new EmbedBuilder()
 				.setColor(interaction.client.color.red)
 				.setThumbnail('https://i.imgur.com/8DKwbhj.png')
-				.setTitle(`${body.name} - npmjs Package Information`)
+				.setTitle(`🔍・${body.name} - npmjs Package Information`)
 				.setDescription(`${version.description || 'No description.'}`)
 				.addFields({ name: 'Last Modified', value: `${formattedDuration} ago`, inline: true })
 				.addFields({ name: 'Version', value: `${body['dist-tags'].latest}`, inline: true })

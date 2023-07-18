@@ -42,7 +42,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: `Trivia Game (${diff} ${mode})`,
+				title: `🎮・Trivia (${diff} ${mode})`,
 				description: 'You have 60 seconds to guess the answer.',
 				color: `${interaction.client.color.black}`,
 			},
@@ -55,7 +55,7 @@ module.exports = {
 			winMessage: 'You won! The correct answer is {answer}.',
 			loseMessage: 'You lost! The correct answer is {answer}.',
 			errMessage: 'Unable to fetch question data! Please try again.',
-			playerOnlyMessage: 'Only {player} can use this buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

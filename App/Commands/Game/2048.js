@@ -18,7 +18,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: '2048 Game',
+				title: '🎮・2048',
 				color: `${interaction.client.color.black}`,
 			},
 			emojis: {
@@ -29,7 +29,7 @@ module.exports = {
 			},
 			timeoutTime: 1 * 60 * 1000,
 			buttonStyle: 'PRIMARY',
-			playerOnlyMessage: 'Only {player} can use this buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

@@ -42,7 +42,7 @@ module.exports = {
 		if (interaction.options.getSubcommand() === 'user') {
 			const user = interaction.options.getUser('target') || interaction.user;
 			const embed = new EmbedBuilder()
-				.setTitle(`${user.username} Information`)
+				.setTitle(`👤・${user.username} Information`)
 				.setColor(interaction.client.color.blue)
 				.setThumbnail(user.displayAvatarURL())
 				.addFields({ name: 'Tag', value: user.tag, inline: true })
@@ -63,7 +63,7 @@ module.exports = {
 			if (verification === 4) verification = 'Very High';
 
 			const embed = new EmbedBuilder()
-				.setTitle(`${interaction.guild.name} Information`)
+				.setTitle(`👪・${interaction.guild.name} Information`)
 				.setDescription(`${interaction.guild.description}`)
 				.setColor(interaction.client.color.blue)
 				.setThumbnail(interaction.guild.iconURL())
@@ -104,7 +104,7 @@ module.exports = {
 						}
 
 						const embed = new EmbedBuilder()
-							.setTitle('__My Information__')
+							.setTitle('🤖・__My Information__')
 							.setColor(interaction.client.color.white)
 							.setTimestamp()
 							.addFields(

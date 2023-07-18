@@ -11,6 +11,7 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('amb')
+		// AutoModerationBadge
 		.setDescription('Setup the automod system')
 		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
 		.setDMPermission(false),

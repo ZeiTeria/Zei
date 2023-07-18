@@ -10,6 +10,7 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('sf')
+		// Search Function
 		.setDescription('Search Specific Function.')
 		.addStringOption(option =>
 			option

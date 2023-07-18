@@ -18,14 +18,14 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Worlde Game',
+				title: '🎮・Worlde',
 				color: `${interaction.client.color.black}`,
 			},
 			customWord: null,
 			timeoutTime: 1 * 60 * 1000,
 			winMessage: 'You Won! The word was **{word}**.',
 			loseMessage: 'You Lose! The word was **{word}**.',
-			playerOnlyMessage: 'Only {player} can use this buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

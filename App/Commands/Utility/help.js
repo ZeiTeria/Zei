@@ -111,7 +111,7 @@ module.exports = {
 			const category = categories.find((x) => x.directory.toLowerCase() === directory);
 
 			const categoryEmbed = new EmbedBuilder()
-				.setTitle(`${emojis[directory.toLowerCase()] || null} | ${formatString(directory)} commands`)
+				.setTitle(`${emojis[directory.toLowerCase()] || null}・${formatString(directory)} commands`)
 				.setDescription(`A list of all the commands category under ${directory}`)
 				.setColor(interaction.client.color.green)
 				.addFields(

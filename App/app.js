@@ -24,6 +24,7 @@ const { distubeEvents } = require('./Handlers/music');
 const client = new Client({
 	intents: [Object.keys(GatewayIntentBits)],
 	partials: [Object.keys(Partials)],
+	autoReconnect: true,
 });
 client.distube = new DisTube(client, {
 	emitNewSongOnly: true,
@@ -57,18 +58,7 @@ process.openStdin().addListener('data', res => {
 	}
 });
 
-// Node Anti Crash
-process.on('unhandledRejection', (reason, promise) => {
-	console.log('[WARNING]'.red, `Unhandled Rejection: ${promise}`, `Reason: ${reason}`);
-});
-
-process.on('uncaughtException', (error) => {
-	console.log('[WARNING]'.red + 'Uncaught Exception:', error);
-});
-
-process.on('uncaughtExceptionMonitor', (error, origin) => {
-	console.log('[WARNING]'.red + 'Uncaught Exception Monitor:', error, origin);
-});
+require('./Handlers/process');
 
 // Login
 client.login(process.env.TOKEN)
@@ -84,3 +74,7 @@ client.login(process.env.TOKEN)
 	.catch(error => {
 		console.error('[ERROR]'.red + ' Error occurred while logging:', error);
 	});
+
+module.exports = {
+	client,
+};

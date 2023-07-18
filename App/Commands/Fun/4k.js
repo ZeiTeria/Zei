@@ -42,7 +42,7 @@ module.exports = {
 
 			const embed = new EmbedBuilder()
 				.setColor(interaction.client.color.red)
-				.setTitle('4K')
+				.setTitle('🔞・4K')
 				.setImage(image);
 
 			await interaction.editReply({

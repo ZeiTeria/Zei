@@ -16,12 +16,8 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('rpc')
-		.setDescription('Play Rich Presence on your account.')
-		.addStringOption(option => {
-			option
-				.setName('mode')
-				.setDescription('Turn On Or Off The RPC');
-		}),
+		// Rich Presence Discord
+		.setDescription('Play Rich Presence on your account.'),
 
 	usage: ['/rpc'],
 

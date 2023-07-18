@@ -31,7 +31,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: `Hangman Game (Theme: ${theme})`,
+				title: `🎮・Hangman (Theme: ${theme})`,
 				color: `${interaction.client.color.black}`,
 			},
 			timeoutTime: 1 * 60 * 1000,
@@ -40,7 +40,7 @@ module.exports = {
 			theme: theme,
 			winMessage: 'You won! The word was **{word}**.',
 			loseMessage: 'You lost! The word was **{word}**.',
-			playerOnlyMessage: 'Only {player} can use these buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

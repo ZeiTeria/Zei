@@ -18,14 +18,14 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Who\'s The Pokemon',
+				title: '🎮・Who\'s The Pokemon',
 				color: `${interaction.client.color.black}`,
 			},
 			timeoutTime: 1 * 60 * 1000,
 			winMessage: 'You guessed it right! It was a {pokemon}.',
 			loseMessage: 'Better luck next time! It was a {pokemon}.',
 			errMessage: 'Unable to fetch pokemon data! Please try again.',
-			playerOnlyMessage: 'Only {player} can use these buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

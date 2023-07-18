@@ -18,7 +18,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Find Emoji Game',
+				title: '🎮・Find Emoji',
 				color: `${interaction.client.color.black}`,
 				description: 'Remember the emojis from the board below.',
 				findDescription: 'Find the {emoji} emoji before the time runs out.',
@@ -30,7 +30,7 @@ module.exports = {
 			winMessage: 'You won! You selected the correct emoji. {emoji}',
 			loseMessage: 'You lost! You selected the wrong emoji. {emoji}',
 			timeoutMessage: 'You lost! You ran out of time. The emoji is {emoji}',
-			playerOnlyMessage: 'Only {player} can use these buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

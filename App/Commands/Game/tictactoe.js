@@ -29,7 +29,7 @@ module.exports = {
 			isSlashGame: true,
 			opponent: target,
 			embed: {
-				title: 'Tic Tac Toe Game',
+				title: '🎮・Tic Tac Toe',
 				statusTitle: 'Status',
 				overTitle: 'Game Over',
 				color: `${interaction.client.color.black}`,
@@ -47,7 +47,7 @@ module.exports = {
 			winMessage: '{emoji} | **{player}** won the TicTacToe Game.',
 			tieMessage: 'The Game tied! No one won the Game!',
 			timeoutMessage: 'The Game went unfinished! No one won the Game!',
-			playerOnlyMessage: 'Only {player} can use this buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} and {opponent} can use this buttons.`,
 		});
 
 		Game.startGame();

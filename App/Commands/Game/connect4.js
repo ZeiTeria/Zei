@@ -29,7 +29,7 @@ module.exports = {
 			opponent: target,
 			isSlashGame: true,
 			embed: {
-				title: 'Connect 4 Game',
+				title: '🎮・Connect 4',
 				statusTitle: 'Status',
 				color: `${interaction.client.color.black}`,
 			},
@@ -44,7 +44,7 @@ module.exports = {
 			turnMessage: '{emoji} | Its turn of player **{player}**.',
 			winMessage: '{emoji} | **{player}** won the Connect 4 Game.',
 			tieMessage: 'The Game tied! No one won the Game!',
-			playerOnlyMessage: 'Only {player} and {opponent} can use this buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} and {opponent} can use this buttons.`,
 		});
 
 		Game.startGame();

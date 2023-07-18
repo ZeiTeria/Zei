@@ -43,7 +43,7 @@ module.exports = {
 
 			const embed = new EmbedBuilder()
 				.setColor(interaction.client.color.red)
-				.setTitle('NSFW')
+				.setTitle('🔞・NSFW')
 				.setImage(image);
 
 			await interaction.editReply({

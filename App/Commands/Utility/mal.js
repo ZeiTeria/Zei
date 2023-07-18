@@ -29,7 +29,7 @@ module.exports = {
 				.then((data) => {
 					const embed = new EmbedBuilder()
 						.setColor(interaction.client.color.blue)
-						.setTitle(`MyAnimeList search result for ${query}`)
+						.setTitle(`🔍・MyAnimeList search result for ${query}`)
 						.setURL(data.url)
 						.setThumbnail(data.picture)
 						.addFields({

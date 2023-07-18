@@ -24,7 +24,8 @@
     "queue": "📄",
     "repeat": "🔁",
     "stop": "⏹️",
-    "success": "☑️"
+    "success": "☑️",
+    "loading": "<a:loading:939814102799376424>"
   },
   "openAIChannelId": "1129719769990447185",
   "prefix": "!",

@@ -50,7 +50,7 @@ module.exports = {
 			else me = true;
 
 			const embed = new EmbedBuilder()
-				.setTitle(`${invites.guild.name}`)
+				.setTitle(`👪・${invites.guild.name}`)
 				.setDescription(`*${invites.guild.description ?? 'none'}*`)
 				.setColor(interaction.client.color.blue)
 				.setThumbnail(invites.guild.iconURL())

@@ -18,7 +18,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Match Pairs Game',
+				title: '🎮・Match Pairs',
 				color: `${interaction.client.color.black}`,
 				description: '**Click on the buttons to match emojis with their pairs.**',
 			},
@@ -26,7 +26,7 @@ module.exports = {
 			emojis: ['🍉', '🍇', '🍊', '🥭', '🍎', '🍏', '🥝', '🥥', '🍓', '🍅', '🍍', '🥕', '🥔'],
 			winMessage: '**You won the Game! You turned a total of `{tilesTurned}` tiles.**',
 			loseMessage: '**You lost the Game! You turned a total of `{tilesTurned}` tiles.**',
-			playerOnlyMessage: 'Only {player} can use these buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

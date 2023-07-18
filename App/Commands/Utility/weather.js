@@ -71,7 +71,7 @@ module.exports = {
 
 					const embed = new EmbedBuilder()
 						.setColor(interaction.client.color.blue)
-						.setTitle(`Current Weather Of ${name}`)
+						.setTitle(`☁・Current Weather Of ${name}`)
 						.setThumbnail(icon)
 						.setTimestamp()
 						.addFields(

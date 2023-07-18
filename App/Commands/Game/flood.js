@@ -37,14 +37,14 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: `Flood Game (${diff})`,
+				title: `🎮・Flood (${diff})`,
 				color: `${interaction.client.color.black}`,
 			},
 			timeoutTime: 1 * 60 * 1000,
 			difficulty: difficulty,
 			winMessage: 'You won! You took **{turns}** turns.',
 			loseMessage: 'You lost! You took **{turns}** turns.',
-			playerOnlyMessage: 'Only {player} can use these buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

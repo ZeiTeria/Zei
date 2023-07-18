@@ -18,7 +18,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Minesweeper Game',
+				title: '🎮・Minesweeper',
 				color: `${interaction.client.color.black}`,
 				description: 'Click on the buttons to reveal the blocks except mines.',
 			},
@@ -27,7 +27,7 @@ module.exports = {
 			mines: 5,
 			winMessage: 'You won the Game! You successfully avoided all the mines.',
 			loseMessage: 'You lost the Game! Beaware of the mines next time.',
-			playerOnlyMessage: 'Only {player} can use these buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

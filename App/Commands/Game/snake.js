@@ -18,7 +18,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Snake Game',
+				title: '🎮・Snake',
 				overTitle: 'Game Over',
 				color: `${interaction.client.color.black}`,
 			},
@@ -34,7 +34,7 @@ module.exports = {
 			foods: ['🍎', '🍇', '🍊', '🍅', '🥕', '🥝', '🌽'],
 			stopButton: 'Stop',
 			timeoutTime: 1 * 60 * 1000,
-			playerOnlyMessage: 'Only {player} can use this buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} can use this buttons.`,
 		});
 
 		Game.startGame();

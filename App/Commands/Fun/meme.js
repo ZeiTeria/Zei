@@ -34,7 +34,7 @@ module.exports = {
 
 			const embed = new EmbedBuilder()
 				.setColor(interaction.client.color.beige)
-				.setTitle(`${title}`)
+				.setTitle(`💡・${title}`)
 				.setURL(link)
 				.setFooter({ text: `Meme From: ${author}` })
 				.setImage(link);

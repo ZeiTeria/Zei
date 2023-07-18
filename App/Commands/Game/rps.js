@@ -29,7 +29,7 @@ module.exports = {
 			isSlashGame: true,
 			opponent: target,
 			embed: {
-				title: 'Minesweeper Game',
+				title: '🎮・Minesweeper',
 				color: `${interaction.client.color.black}`,
 				description: 'Press a button below to make a choice.',
 			},
@@ -50,7 +50,7 @@ module.exports = {
 			winMessage: '**{player}** won the Game! Congratulations!',
 			tieMessage: 'The Game tied! No one won the Game!',
 			timeoutMessage: 'The Game went unfinished! No one won the Game!',
-			playerOnlyMessage: 'Only {player} and {opponent} can use these buttons.',
+			playerOnlyMessage: `${interaction.client.emotes.error} | Only {player} and {opponent} can use this buttons.`,
 		});
 
 		Game.startGame();

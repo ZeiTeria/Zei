@@ -58,7 +58,7 @@ module.exports = {
 			);
 
 			const embed = new EmbedBuilder()
-				.setTitle('Image Generated')
+				.setTitle('🖼・Image Generated')
 				.addFields({ name: 'Prompt', value: prompt })
 				.setImage(output[0])
 				.setColor('#44a3e3')

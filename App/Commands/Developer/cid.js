@@ -10,6 +10,7 @@ module.exports = {
 
 	data: new SlashCommandBuilder()
 		.setName('cid')
+		// Channel ID
 		.setDescription('Set Channel Id.')
 		.addChannelOption(option =>
 			option

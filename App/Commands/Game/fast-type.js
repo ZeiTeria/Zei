@@ -26,7 +26,7 @@ module.exports = {
 			message: interaction,
 			isSlashGame: true,
 			embed: {
-				title: 'Fast Type Game',
+				title: '🎮・Fast Type',
 				color: `${interaction.client.color.black}`,
 				description: 'You have {time} seconds to type the sentence below.',
 			},

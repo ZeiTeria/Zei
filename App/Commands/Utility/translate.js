@@ -81,7 +81,7 @@ module.exports = {
 			const response = await translate(message, { to: `${language}` });
 
 			const embed = new EmbedBuilder()
-				.setTitle('Translate Success')
+				.setTitle('・Translate Success')
 				.setDescription(`From **${response.from.language.iso}** to **${language}**`)
 				.setColor(interaction.client.color.green)
 				.addFields({ name: 'Original text: ', value: `${message}` })
