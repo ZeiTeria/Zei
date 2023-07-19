@@ -16,7 +16,7 @@ const botLogChannel = new WebhookClient({
 });
 
 manager.on('shardCreate', shard => {
-	console.log('[ON]'.green + ` Launched shard ${shard.id}`);
+	console.log('[ON]'.green + ` Launched shard ${shard.id + 1}`);
 	const embed = new EmbedBuilder()
 		.setTitle('🆙・Launching shard')
 		.setDescription('A shard has just been launched')
