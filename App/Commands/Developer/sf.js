@@ -67,7 +67,7 @@ module.exports = {
 		const filesUsingFunction = searchFunction(functionName);
 
 		const embed = new EmbedBuilder()
-			.setTitle('Functions')
+			.setTitle('⚙・Functions')
 			.setDescription(`Display a list of commands that use ${functionName}.`)
 			.setColor(interaction.client.color.yellow)
 			.setTimestamp();

@@ -236,6 +236,7 @@ async function makeRequest(url) {
 			throw new Error(`HTTP request failed with status ${response.status}`);
 		}
 		const body = await response.json();
+		console.log(body);
 		return body;
 	}
 	catch (error) {

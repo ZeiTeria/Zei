@@ -11,7 +11,7 @@ async function bugReport(interaction) {
 		avatar_url: `${interaction.user.displayAvatarURL()}`,
 		content: '**Bug Report:**',
 		embeds: [{
-			title: `Command Reported: **${command}**`,
+			title: `・Command Reported: **${command}**`,
 			description: `**Description:** ${description}`,
 			fields: [
 				{

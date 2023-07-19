@@ -17,7 +17,7 @@ module.exports = {
 		const date = new Date(user.joinedTimestamp);
 
 		const embed = new EmbedBuilder()
-			.setTitle(`${user.user.username} Information`)
+			.setTitle(`👤・${user.user.username} Information`)
 			.setColor(interaction.client.color.blue)
 			.setThumbnail(user.displayAvatarURL())
 			.addFields({ name: 'Id', value: `${user.id}`, inline: true })
