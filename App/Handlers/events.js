@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const guildSchema = require('../../Models/guild');
+const guildSchema = require('../Models/guild');
 require('colors');
 
 function loadEvents(client) {

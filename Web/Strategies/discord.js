@@ -2,7 +2,7 @@ const passport = require('passport');
 const { Strategy } = require('passport-discord');
 require('dotenv').config();
 
-const discordUserSchema = require('../../Models/discordUser');
+const discordUserSchema = require('../Models/discordUser');
 
 passport.serializeUser((user, done) => {
 	done(null, user.id);

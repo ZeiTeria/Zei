@@ -4,7 +4,7 @@ const { channelType } = require('./commands');
 require('colors');
 
 function handleLogs(client) {
-	const logSchema = require('../../Models/logs.js');
+	const logSchema = require('../Models/logs.js');
 
 	async function send_log(guildId, embed) {
 		try {

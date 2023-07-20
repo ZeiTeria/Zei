@@ -4,7 +4,7 @@ require('dotenv').config();
 const router = Router();
 require('colors');
 
-const guildSchema = require('../../Models/guild');
+const guildSchema = require('../Models/guild');
 
 router.use(function(err, req, res, next) {
 	const statusCode = err.status || 500;
