@@ -5,29 +5,18 @@ require('colors');
 require('dotenv').config();
 
 async function checkTime(client) {
+	const gamesDatas = await fetchFreeEpicGamesData();
 	const delay = 12 * 60 * 60 * 1000;
 
-	async function runCheckAndSendNotification() {
-		const datas = await epicGamesSchema.find();
-		if (!datas) return;
-		datas.forEach(async (data) => {
-			if (data.Time > Date.now()) return console.log(data.Time, Date.now());
-			checkAndSendNotification(client, data.Guild);
-		});
-	}
+	await runCheckAndSendNotification(client, gamesDatas);
 
-	await runCheckAndSendNotification();
-
-	// Schedule the next execution after the delay
 	setTimeout(async () => {
-		await runCheckAndSendNotification();
-		setInterval(runCheckAndSendNotification, delay);
+		const gamesData = await fetchFreeEpicGamesData();
+		await runCheckAndSendNotification(client, gamesData);
 	}, delay);
 }
 
-async function checkAndSendNotification(client, guildId) {
-	const gamesData = await fetchFreeEpicGamesData();
-
+async function checkAndSendNotification(client, guildId, gamesData) {
 	const data = await epicGamesSchema.findOne({ Guild: guildId });
 
 	const channelId = data.Channel;
@@ -37,7 +26,7 @@ async function checkAndSendNotification(client, guildId) {
 	const nextNotificationDate = new Date(data.Time);
 	const currentDate = new Date();
 
-	if (nextNotificationDate <= currentDate) {
+	if (nextNotificationDate <= currentDate || !nextNotificationDate) {
 		await sendNotification(client, channelId, gamesData, guildId);
 	}
 }
@@ -54,6 +43,16 @@ async function fetchFreeEpicGamesData() {
 
 	const response = await axios.request(options);
 	return response.data.freeGames.current;
+}
+
+async function runCheckAndSendNotification(client, gamesData) {
+	const datas = await epicGamesSchema.find();
+	if (!datas) return;
+
+	datas.forEach(async (data) => {
+		if (data.Time > Date.now()) return console.log(data.Time, Date.now());
+		checkAndSendNotification(client, data.Guild, gamesData);
+	});
 }
 
 async function sendNotification(client, channelId, gamesData, guildId) {
@@ -110,5 +109,6 @@ module.exports = {
 	checkTime,
 	checkAndSendNotification,
 	fetchFreeEpicGamesData,
+	runCheckAndSendNotification,
 	sendNotification,
 };

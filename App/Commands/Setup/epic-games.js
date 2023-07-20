@@ -1,6 +1,5 @@
 const { ChannelType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 const epicGamesSchema = require('../../Models/epicGames');
-const { checkAndSendNotification } = require('../../Handlers/epic-games');
 require('colors');
 
 module.exports = {
@@ -69,8 +68,6 @@ module.exports = {
 							.setDescription('Old data was successfully replaced with the new data.')
 							.setColor(client.color.green);
 					}
-
-					checkAndSendNotification(client, guildId);
 
 					await interaction.reply({
 						embeds: [embed],
