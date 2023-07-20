@@ -1,0 +1,105 @@
+const { EmbedBuilder } = require('discord.js');
+const epicGamesSchema = require('../Models/epicGames');
+const axios = require('axios');
+require('colors');
+require('dotenv').config();
+
+async function checkTime(client) {
+	setInterval(async () => {
+		const datas = await epicGamesSchema.find();
+		if (!datas) return;
+		datas.forEach(async data => {
+			if (data.Time > Date.now()) return;
+			checkAndSendNotification(client, data.Guild);
+		});
+	});
+}
+
+async function checkAndSendNotification(client, guildId) {
+	const gamesData = await fetchFreeEpicGamesData();
+
+	const data = await epicGamesSchema.findOne({ Guild: guildId });
+
+	const channelId = data.Channel;
+
+	if (!data || !channelId) return;
+
+	if (data && JSON.stringify(data.gamesData) !== JSON.stringify(gamesData)) {
+		await epicGamesSchema.findOneAndUpdate(
+			{ Guild: guildId },
+			{ gamesData },
+		);
+		await sendNotification(client, channelId, gamesData, guildId);
+	}
+}
+
+async function fetchFreeEpicGamesData() {
+	const options = {
+		method: 'GET',
+		url: 'https://free-epic-games.p.rapidapi.com/free',
+		headers: {
+			'X-RapidAPI-Key': process.env.EPIC_GAMES,
+			'X-RapidAPI-Host': 'free-epic-games.p.rapidapi.com',
+		},
+	};
+
+	const response = await axios.request(options);
+	return response.data.freeGames.current;
+}
+
+async function sendNotification(client, channelId, gamesData, guildId) {
+	const embed = new EmbedBuilder()
+		.setTitle('🆓・New Free Epic Games')
+		.setDescription('Here are the latest free Epic Games:')
+		.setColor(client.color.green);
+
+	gamesData.forEach(async game => {
+		let thumbnailUrl;
+		for (const keyImage of game.keyImages) {
+			if (keyImage.type === 'Thumbnail') {
+				thumbnailUrl = keyImage.url;
+				break;
+			}
+		}
+
+		let startDate = game.promotions.promotionalOffers[0].promotionalOffers[0].startDate ?? null;
+		let endDate = game.promotions.promotionalOffers[0].promotionalOffers[0].endDate ?? null;
+		let dateObj = new Date(startDate);
+		startDate = dateObj.toLocaleString('en-us', {
+			timeZone: 'UTC',
+		});
+		dateObj = new Date(endDate);
+		endDate = dateObj.toLocaleString('en-us', {
+			timeZone: 'UTC',
+		});
+
+		embed
+			.setThumbnail(thumbnailUrl)
+			.addFields({ name: 'Name', value: `${game.title}` })
+			.addFields({ name: 'Description', value: `${game.description ?? null}` })
+			.addFields({ name: 'Original Price', value: `${game.price.totalPrice.fmtPrice.originalPrice ?? null}`, inline: true })
+			.addFields({ name: 'Start Date', value: `${startDate} UTC`, inline: true })
+			.addFields({ name: 'End Date', value: `${endDate} UTC`, inline: true });
+		const date = game.promotions.upcomingPromotionalOffers[0].promotionalOffers[0].startDate;
+		await epicGamesSchema.findOneAndUpdate({
+			Guild: guildId,
+			Time: date,
+		});
+	});
+
+	const channel = client.channels.cache.get(channelId);
+
+	if (!channel) return;
+
+	channel.send({
+		embeds: [embed],
+		ephemeral: false,
+	});
+}
+
+module.exports = {
+	checkTime,
+	checkAndSendNotification,
+	fetchFreeEpicGamesData,
+	sendNotification,
+};

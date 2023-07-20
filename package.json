@@ -1,6 +1,6 @@
 {
   "name": "zei",
-  "version": "1.1.96",
+  "version": "1.1.97",
   "description": "Bot For Zei Family",
   "main": "index.js",
   "scripts": {
@@ -37,6 +37,7 @@
     "connect-mongo": "^5.0.0",
     "cors": "^2.8.5",
     "cpu-stat": "^2.0.1",
+    "cron": "^2.3.1",
     "discord-gamecord": "^4.4.0",
     "discord-logs": "^2.2.1",
     "discord-rpc": "^4.0.1",

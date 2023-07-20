@@ -32,14 +32,24 @@ module.exports = {
 
 		console.log('[ON]'.green + ` ${client.user.tag} is online in ${client.guilds.cache.size} servers! `);
 
+		let totalMembers = 0;
+
+		client.guilds.cache.forEach(guild => {
+			totalMembers += guild.memberCount;
+		});
+
+
 		const embed = new EmbedBuilder()
 			.setTitle(`🆙・Launching ${client.user.username}`)
 			.setDescription(`**${version}** is online`)
+			.addFields({ name: '📃┆State', value: 'Starting up...', inline: true })
+			.addFields({ name: '🟢┆Server', value: `\`\`\`${client.guilds.cache.size}\`\`\``, inline: true })
+			.addFields({ name: '👤┆User', value: `\`\`\`${totalMembers}\`\`\``, inline: true })
 			.setColor(client.color.green);
 
 		// Send Ready To BotLog
 		botLogChannel.send({
-			username: 'Zei',
+			username: `${client.user.username}`,
 			embeds: [embed],
 		});
 	},

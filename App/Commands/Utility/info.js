@@ -36,7 +36,7 @@ module.exports = {
 
 	example: '/info user @World',
 
-	usage: ['/info user (user)', '/info server'],
+	usage: ['/info user (user)', '/info server', '/info bot'],
 
 	async execute(interaction) {
 		if (interaction.options.getSubcommand() === 'user') {
