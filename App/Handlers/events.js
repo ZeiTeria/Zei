@@ -38,7 +38,7 @@ async function saveGuilds(client) {
 		const guildData = guilds.map(guild => ({
 			id: guild.id,
 			name: guild.name,
-			icon: guild.icon ?? 'None',
+			icon: guild.icon,
 			users: guild.memberCount,
 		}));
 

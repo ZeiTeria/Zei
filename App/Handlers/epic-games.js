@@ -5,14 +5,15 @@ require('colors');
 require('dotenv').config();
 
 async function checkTime(client) {
+	const delay = 12 * 60 * 60 * 1000;
 	setInterval(async () => {
 		const datas = await epicGamesSchema.find();
 		if (!datas) return;
 		datas.forEach(async data => {
-			if (data.Time > Date.now()) return;
+			if (data.Time > Date.now()) return console.log(data.Time, Date.now());
 			checkAndSendNotification(client, data.Guild);
 		});
-	});
+	}, delay);
 }
 
 async function checkAndSendNotification(client, guildId) {
@@ -24,11 +25,10 @@ async function checkAndSendNotification(client, guildId) {
 
 	if (!data || !channelId) return;
 
-	if (data && JSON.stringify(data.gamesData) !== JSON.stringify(gamesData)) {
-		await epicGamesSchema.findOneAndUpdate(
-			{ Guild: guildId },
-			{ gamesData },
-		);
+	const nextNotificationDate = new Date(data.Time);
+	const currentDate = new Date();
+
+	if (nextNotificationDate <= currentDate) {
 		await sendNotification(client, channelId, gamesData, guildId);
 	}
 }
@@ -48,10 +48,9 @@ async function fetchFreeEpicGamesData() {
 }
 
 async function sendNotification(client, channelId, gamesData, guildId) {
-	const embed = new EmbedBuilder()
-		.setTitle('🆓・New Free Epic Games')
-		.setDescription('Here are the latest free Epic Games:')
-		.setColor(client.color.green);
+	const channel = client.channels.cache.get(channelId);
+
+	if (!channel) return;
 
 	gamesData.forEach(async game => {
 		let thumbnailUrl;
@@ -73,27 +72,28 @@ async function sendNotification(client, channelId, gamesData, guildId) {
 			timeZone: 'UTC',
 		});
 
-		embed
+		const embed = new EmbedBuilder()
+			.setTitle(`🆓・${game.title}`)
+			.setDescription('New Free Games On Epic Games')
+			.setColor(client.color.green)
 			.setThumbnail(thumbnailUrl)
-			.addFields({ name: 'Name', value: `${game.title}` })
 			.addFields({ name: 'Description', value: `${game.description ?? null}` })
 			.addFields({ name: 'Original Price', value: `${game.price.totalPrice.fmtPrice.originalPrice ?? null}`, inline: true })
 			.addFields({ name: 'Start Date', value: `${startDate} UTC`, inline: true })
 			.addFields({ name: 'End Date', value: `${endDate} UTC`, inline: true });
-		const date = game.promotions.upcomingPromotionalOffers[0].promotionalOffers[0].startDate;
-		await epicGamesSchema.findOneAndUpdate({
-			Guild: guildId,
-			Time: date,
+
+		channel.send({
+			embeds: [embed],
+			ephemeral: false,
 		});
-	});
 
-	const channel = client.channels.cache.get(channelId);
-
-	if (!channel) return;
-
-	channel.send({
-		embeds: [embed],
-		ephemeral: false,
+		const date = game.promotions.upcomingPromotionalOffers[0].promotionalOffers[0].startDate;
+		if (date) {
+			await epicGamesSchema.findOneAndUpdate({
+				Guild: guildId,
+				Time: date,
+			});
+		}
 	});
 }
 

@@ -1,10 +1,10 @@
 const mongoose = require('mongoose');
 
 const guildSchema = new mongoose.Schema({
-	id: { type: String, required: true },
-	name: { type: String, required: true },
-	icon: { type: String, required: true },
-	users: { type: Number, required: true },
+	id: { type: String },
+	name: { type: String },
+	icon: { type: String },
+	users: { type: Number },
 });
 
 module.exports = mongoose.model('Guild', guildSchema);
