@@ -6,13 +6,22 @@ require('dotenv').config();
 
 async function checkTime(client) {
 	const delay = 12 * 60 * 60 * 1000;
-	setInterval(async () => {
+
+	async function runCheckAndSendNotification() {
 		const datas = await epicGamesSchema.find();
 		if (!datas) return;
-		datas.forEach(async data => {
+		datas.forEach(async (data) => {
 			if (data.Time > Date.now()) return console.log(data.Time, Date.now());
 			checkAndSendNotification(client, data.Guild);
 		});
+	}
+
+	await runCheckAndSendNotification();
+
+	// Schedule the next execution after the delay
+	setTimeout(async () => {
+		await runCheckAndSendNotification();
+		setInterval(runCheckAndSendNotification, delay);
 	}, delay);
 }
 
