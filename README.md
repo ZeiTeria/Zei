@@ -127,3 +127,4 @@ This project is licensed under the ISC License. See the [LICENSE](LICENSE) file 
 - Email: zteria16@gmail.com
 - Discord: zteria
 
+[![Run on Repl.it](https://replit.com/badge/github/ZTeria16/Zei)](https://replit.com/new/github/ZTeria16/Zei)
