@@ -17,16 +17,17 @@ const major = Number(versionParts[0]);
 const minor = Number(versionParts[1]);
 const patch = Number(versionParts[2]);
 
-if (minor % 1000 === 0) {
-	versionParts[0] = (major + 1).toString();
-	versionParts[1] = '0';
+if (patch < 100) {
+	versionParts[2] = (patch + 1).toString();
 }
-else if (patch % 100 === 0) {
+else if (minor < 100) {
 	versionParts[1] = (minor + 1).toString();
 	versionParts[2] = '0';
 }
 else {
-	versionParts[2] = (patch + 1).toString();
+	versionParts[0] = (major + 1).toString();
+	versionParts[1] = '0';
+	versionParts[2] = '0';
 }
 
 const newVersion = versionParts.join('.');
