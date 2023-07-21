@@ -115,7 +115,7 @@ function startServer(port) {
 		}
 	});
 
-	app.listen(httpPort, () => {
-		console.log('[ON]'.green + ` Listening on http:/localhost:${httpPort}`);
-	});
+	// app.listen(httpPort, () => {
+	// 	console.log('[ON]'.green + ` Listening on http:/localhost:${httpPort}`);
+	// });
 }

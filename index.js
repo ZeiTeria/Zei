@@ -2,6 +2,8 @@
 require('dotenv').config();
 require('colors');
 
+console.clear();
+
 if (process.argv.includes('app')) {
 	require('./App/index');
 }

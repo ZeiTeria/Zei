@@ -1,14 +1,7 @@
 const { EmbedBuilder, ShardingManager, WebhookClient, codeBlock } = require('discord.js');
 const { color } = require('../config.json');
 require('dotenv').config();
-
-const express = require('express');
-const app = express();
-app.get('/', function(req, res) {
-	res.send('Hello World');
-});
-app.listen(16);
-
+require('./server');
 
 const manager = new ShardingManager('./App/app.js', {
 	execArgv: ['--no-warnings'],
@@ -21,6 +14,16 @@ const manager = new ShardingManager('./App/app.js', {
 const botLogChannel = new WebhookClient({
 	id: process.env.BOT_WEBHOOK_ID,
 	token: process.env.BOT_WEBHOOK,
+});
+
+const now = new Date();
+const formattedTimestamp = now.toLocaleString('en-US', {
+	timeZone: 'UTC',
+});
+
+botLogChannel.send({
+	username: 'Zei',
+	content: `\`\`\`Time: ${formattedTimestamp}\`\`\``,
 });
 
 manager.on('shardCreate', shard => {
