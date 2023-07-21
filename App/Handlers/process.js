@@ -117,3 +117,22 @@ process.on('uncaughtExceptionMonitor', (error, origin) => {
 		embeds: [embed],
 	});
 });
+
+process.on('exit', (code) => {
+	console.error('[EXIT]'.magenta, code);
+
+	const embed = new EmbedBuilder()
+		.setTitle('🚨・Process Closed')
+		.addFields([
+			{
+				name: 'Exit',
+				value: codeBlock(code),
+			},
+		])
+		.setColor(color.red);
+
+	botLogChannel.send({
+		username: 'Zei',
+		embeds: [embed],
+	});
+});
