@@ -18,7 +18,7 @@ module.exports = {
 		const { client } = message;
 
 		// Open Ai
-		if (message.channel.id === openAIChannelId) {
+		if (Object.values(openAIChannelId).includes(message.channel.id)) {
 			const configuration = new Configuration({
 				apiKey: process.env.AI,
 			});
