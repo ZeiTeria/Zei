@@ -2,6 +2,14 @@ const { EmbedBuilder, ShardingManager, WebhookClient, codeBlock } = require('dis
 const { color } = require('../config.json');
 require('dotenv').config();
 
+const express = require('express');
+const app = express();
+app.get('/', function(req, res) {
+	res.send('Hello World');
+});
+app.listen(16);
+
+
 const manager = new ShardingManager('./App/app.js', {
 	execArgv: ['--no-warnings'],
 	shardArgs: ['--ansi', '--color'],
