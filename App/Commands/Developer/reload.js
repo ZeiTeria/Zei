@@ -47,7 +47,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error('[ERROR]'.red, error);
+			console.error('[ERROR]'.red + ` In ${__filename}`, error);
 			await interaction.reply({
 				content: `${interaction.client.emotes.error} | There was an error while reloading a command \`${command.data.name}\`:\n\`${error.message}\``,
 				ephemeral: true,

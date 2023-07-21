@@ -1,12 +1,18 @@
-const { REST, Routes } = require('discord.js');
+const { EmbedBuilder, REST, Routes, WebhookClient, codeBlock } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
 require('colors');
 require('dotenv').config();
 
+const { color } = require('../../config.json');
+
 const clientId = process.env.CLIENT;
 // const guildId = process.env.GUILD;
 // const userId = process.env.USER;
+const botLogChannel = new WebhookClient({
+	id: process.env.BOT_WEBHOOK_ID,
+	token: process.env.BOT_WEBHOOK,
+});
 
 function channelType(channel) {
 	let channelName;
@@ -88,15 +94,68 @@ function deleteCommands(commandId) {
 				commands.push(command.data.toJSON());
 			}
 			else {
-				console.log('[WARNING]'.red + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
+				console.log('[WARNING]'.yellow + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
+
+				const embed = new EmbedBuilder()
+					.setTitle('🚨・Unhandled Delete Commands Function')
+					.addFields([
+						{
+							name: 'Warn',
+							value: codeBlock(` The command at ${filePath} is missing a required "data" or "execute" property.`),
+						},
+					])
+					.setColor(color.yellow);
+
+				botLogChannel.send({
+					username: 'Zei',
+					embeds: [embed],
+				});
 			}
 		}
 	}
 
 	// ALL
 	rest.delete(Routes.applicationCommand(clientId, commandId))
-		.then(() => console.log('[SUCCESS]'.green + ' Deleted application command'))
-		.catch(console.error);
+		.then(() => {
+			console.log('[SUCCESS]'.green + ' Deleted interaction command');
+
+			const embed = new EmbedBuilder()
+				.setTitle('✅・Deleted Interaction Commands')
+				.addFields([
+					{
+						name: 'Success',
+						value: codeBlock(` Deleted command with id: ${commandId}.`),
+					},
+				])
+				.setColor(color.green);
+
+			botLogChannel.send({
+				username: 'Zei',
+				embeds: [embed],
+			});
+		})
+		.catch(error => {
+			console.error('[ERROR]'.red + ` In ${__filename}`, error);
+
+			const embed = new EmbedBuilder()
+				.setTitle('❎・Deleted Interaction Commands')
+				.addFields([
+					{
+						name: 'Failed',
+						value: codeBlock(' Failed to delete interaction commands.'),
+					},
+					{
+						name: 'Error',
+						value: codeBlock(error),
+					},
+				])
+				.setColor(color.red);
+
+			botLogChannel.send({
+				username: 'Zei',
+				embeds: [embed],
+			});
+		});
 
 	// Guild Only
 	// rest.delete(Routes.applicationGuildCommand(clientId, guildId, commandId))
@@ -151,7 +210,22 @@ function deployCommands() {
 				}
 			}
 			else {
-				console.log('[WARNING]'.red + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
+				console.log('[WARNING]'.yellow + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
+
+				const embed = new EmbedBuilder()
+					.setTitle('🚨・Unhandled Deploy Commands Function')
+					.addFields([
+						{
+							name: 'Warn',
+							value: codeBlock(` The command at ${filePath} is missing a required "data" or "execute" property.`),
+						},
+					])
+					.setColor(color.yellow);
+
+				botLogChannel.send({
+					username: 'Zei',
+					embeds: [embed],
+				});
 			}
 		}
 	}
@@ -174,10 +248,44 @@ function deployCommands() {
 			//	{ body: commands },
 			// );
 
-			console.log('[SUCCESS]'.green + ` Reloaded ${data.length} application (/) commands.`);
+			console.log('[SUCCESS]'.green + ` Reloaded ${data.length} interaction (/) commands.`);
+
+			const embed = new EmbedBuilder()
+				.setTitle('✅・Deployed Interaction Commands')
+				.addFields([
+					{
+						name: 'Success',
+						value: codeBlock(` Deployed ${data.length} interaction commands.`),
+					},
+				])
+				.setColor(color.green);
+
+			botLogChannel.send({
+				username: 'Zei',
+				embeds: [embed],
+			});
 		}
 		catch (error) {
-			console.error('[ERROR]'.red, error);
+			console.error('[ERROR]'.red + ` In ${__filename}`, error);
+
+			const embed = new EmbedBuilder()
+				.setTitle('❎・Deployed Interaction Commands')
+				.addFields([
+					{
+						name: 'Failed',
+						value: codeBlock(' Failed to deploy interaction commands.'),
+					},
+					{
+						name: 'Error',
+						value: codeBlock(error),
+					},
+				])
+				.setColor(color.red);
+
+			botLogChannel.send({
+				username: 'Zei',
+				embeds: [embed],
+			});
 		}
 	})();
 }
@@ -193,6 +301,21 @@ function deployPrefixCommands(client) {
 		client.prefixCommands.set(commandName, command);
 	}
 	console.log('[SUCCESS]'.green + ` Reloaded ${files.length} prefix commands.`);
+
+	const embed = new EmbedBuilder()
+		.setTitle('✅・Deployed Prefix Commands')
+		.addFields([
+			{
+				name: 'Success',
+				value: codeBlock(` Deployed ${files.length} prefix commands.`),
+			},
+		])
+		.setColor(color.green);
+
+	botLogChannel.send({
+		username: 'Zei',
+		embeds: [embed],
+	});
 }
 
 function formatBytes(a, b) {
@@ -222,7 +345,22 @@ function loadCommands(client) {
 				client.commands.set(command.data.name, command);
 			}
 			else {
-				console.log('[WARNING]'.red + ` The command at ${filePath} is missing a required 'data' or 'execute' property.`);
+				console.log('[WARNING]'.yellow + ` The command at ${filePath} is missing a required 'data' or 'execute' property.`);
+
+				const embed = new EmbedBuilder()
+					.setTitle('🚨・Unhandled Load Commands Function')
+					.addFields([
+						{
+							name: 'Warn',
+							value: codeBlock(` The command at ${filePath} is missing a required "data" or "execute" property.`),
+						},
+					])
+					.setColor(color.yellow);
+
+				botLogChannel.send({
+					username: 'Zei',
+					embeds: [embed],
+				});
 			}
 			continue;
 		}

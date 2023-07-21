@@ -57,7 +57,7 @@ module.exports = {
 				});
 			}
 			catch (error) {
-				console.error('[ERROR]'.red, error);
+				console.error('[ERROR]'.red + ` In ${__filename}`, error);
 				await interaction.deleteReply();
 				await interaction.followUp({
 					content: `${interaction.client.emotes.error} | There are **too many** people with the ${name} badge to send.`,
@@ -66,7 +66,7 @@ module.exports = {
 			}
 		}
 		catch (error) {
-			console.error('[ERROR]'.red, error);
+			console.error('[ERROR]'.red + ` In ${__filename}`, error);
 			await interaction.deleteReply();
 			await interaction.followUp({
 				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,

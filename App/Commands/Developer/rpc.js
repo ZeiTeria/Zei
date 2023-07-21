@@ -57,7 +57,7 @@ module.exports = {
 			clientId: process.env.CLIENT,
 		})
 			.catch(error => {
-				console.error('[ERROR]'.red, error);
+				console.error('[ERROR]'.red + ` In ${__filename}`, error);
 				interaction.reply({
 					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 					ephemeral: true,

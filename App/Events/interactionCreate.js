@@ -1,8 +1,13 @@
-const { Collection, Events } = require('discord.js');
+const { Collection, EmbedBuilder, Events, WebhookClient, codeBlock } = require('discord.js');
 const wait = require('node:timers/promises').setTimeout;
 require('dotenv').config();
 
 const { bugReport } = require('../Handlers/modal');
+
+const botLogChannel = new WebhookClient({
+	id: process.env.BOT_WEBHOOK_ID,
+	token: process.env.BOT_WEBHOOK,
+});
 
 const userId = process.env.USER;
 
@@ -65,8 +70,26 @@ module.exports = {
 				await command.execute(interaction);
 			}
 			catch (error) {
-				console.error(`Error executing ${interaction.commandName}`);
-				console.error(error);
+				console.error('[ERROR]'.red + ` Error executing ${interaction.commandName}`, error);
+
+				const embed = new EmbedBuilder()
+					.setTitle('🚨・Interaction Commands')
+					.addFields(
+						{
+							name: 'Name',
+							value: codeBlock(` Error executing ${interaction.commandName}`),
+						},
+						{
+							name: 'Error',
+							value: codeBlock(error),
+						},
+					)
+					.setColor(interaction.client.color.red);
+
+				botLogChannel.send({
+					username: 'Zei',
+					embeds: [embed],
+				});
 			}
 		}
 
@@ -78,8 +101,26 @@ module.exports = {
 				await command.execute(interaction);
 			}
 			catch (error) {
-				console.error(`Error executing ${interaction.commandName}`);
-				console.error(error);
+				console.error('[ERROR]'.red + ` Error executing ${interaction.commandName}`, error);
+
+				const embed = new EmbedBuilder()
+					.setTitle('🚨・Context Menu Commands')
+					.addFields(
+						{
+							name: 'Name',
+							value: codeBlock(` Error executing ${interaction.commandName}`),
+						},
+						{
+							name: 'Error',
+							value: codeBlock(error),
+						},
+					)
+					.setColor(interaction.client.color.red);
+
+				botLogChannel.send({
+					username: 'Zei',
+					embeds: [embed],
+				});
 			}
 		}
 
@@ -112,7 +153,26 @@ module.exports = {
 				await command.autocomplete(interaction);
 			}
 			catch (error) {
-				console.error(error);
+				console.error('[ERROR]'.red + ` Error executing ${interaction.commandName}`, error);
+
+				const embed = new EmbedBuilder()
+					.setTitle('🚨・Auto Complete Commands')
+					.addFields(
+						{
+							name: 'Name',
+							value: codeBlock(` Error executing ${interaction.commandName}`),
+						},
+						{
+							name: 'Error',
+							value: codeBlock(error),
+						},
+					)
+					.setColor(interaction.client.color.red);
+
+				botLogChannel.send({
+					username: 'Zei',
+					embeds: [embed],
+				});
 			}
 		}
 	},

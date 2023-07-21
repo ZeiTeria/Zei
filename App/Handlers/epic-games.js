@@ -41,8 +41,18 @@ async function fetchFreeEpicGamesData() {
 		},
 	};
 
-	const response = await axios.request(options);
-	return response.data.freeGames.current;
+	try {
+		const response = await axios.request(options);
+		return response.data.freeGames.current;
+	}
+	catch (error) {
+		if (error.response && error.response.data && error.response.data.message) {
+			console.error('[ERROR]'.red ` In ${__filename}`, error.response.data.message);
+		}
+		else {
+			console.log('[ERROR]'.red ` In ${__filename}`, error.message);
+		}
+	}
 }
 
 async function runCheckAndSendNotification(client, gamesData) {

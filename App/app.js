@@ -1,5 +1,5 @@
 // Normal
-const { Client, Collection, GatewayIntentBits, Partials } = require('discord.js');
+const { Client, Collection, EmbedBuilder, GatewayIntentBits, Partials, WebhookClient, codeBlock } = require('discord.js');
 const logs = require('discord-logs');
 require('../mongo');
 require('dotenv').config();
@@ -26,6 +26,10 @@ const client = new Client({
 	intents: [Object.keys(GatewayIntentBits)],
 	partials: [Object.keys(Partials)],
 	autoReconnect: true,
+});
+const botLogChannel = new WebhookClient({
+	id: process.env.BOT_WEBHOOK_ID,
+	token: process.env.BOT_WEBHOOK,
 });
 client.distube = new DisTube(client, {
 	emitNewSongOnly: true,
@@ -74,7 +78,20 @@ client.login(process.env.TOKEN)
 		checkTime(client);
 	})
 	.catch(error => {
-		console.error('[ERROR]'.red + ' Error occurred while logging:', error);
+		console.error('[ERROR]'.red + ' Error occurred while login:', error);
+
+		const embed = new EmbedBuilder()
+			.setTitle('🚨・Client Can`t Login')
+			.addFields({
+				name: 'Error',
+				value: codeBlock(error),
+			})
+			.setColor(color.red);
+
+		botLogChannel.send({
+			username: 'Zei',
+			embeds: [embed],
+		});
 	});
 
 module.exports = {

@@ -23,7 +23,7 @@ exports.run = (client, message, args) => {
 		message.reply(`${client.emotes.success} | Done! Command \`${newCommand.data.name}\` was reloaded!`);
 	}
 	catch (error) {
-		console.error('[ERROR]'.red, error);
+		console.error('[ERROR]'.red + ` In ${__filename}`, error);
 		message.reply(`${client.emotes.error} | There was an error while reloading a command \`${command.data.name}\`:\n\`${error.message}\``);
 	}
 };

@@ -15,7 +15,7 @@ module.exports = {
 	async execute(error, shardId) {
 		console.error('[ERROR]'.red + ` In shard ${shardId}:`, error);
 		const embed = new EmbedBuilder()
-			.setTitle(`🚨・${shardId} websocket connection encountered an error`)
+			.setTitle(`🚨・${shardId} Websocket Connection Encountered An Error`)
 			.addFields([
 				{
 					name: 'Error',

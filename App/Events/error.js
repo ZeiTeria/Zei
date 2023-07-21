@@ -15,7 +15,7 @@ module.exports = {
 	async execute(error) {
 		console.error('[ERROR]'.red + ' Client Error:', error);
 		const embed = new EmbedBuilder()
-			.setTitle('🚨・CLient encountered an error')
+			.setTitle('🚨・Client Encountered An Error')
 			.addFields([
 				{
 					name: 'Error',

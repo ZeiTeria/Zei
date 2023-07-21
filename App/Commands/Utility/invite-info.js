@@ -36,7 +36,7 @@ module.exports = {
 				invites = await interaction.client.fetchInvite(input, { withCounts: true });
 			}
 			catch (error) {
-				console.error('[ERROR]'.red, error);
+				console.error('[ERROR]'.red + ` In ${__filename}`, error);
 				await interaction.deleteReply();
 				return await interaction.followUp({
 					content: `${interaction.client.emotes.error} | I couldn\`t find an invite matching: \`${input}\`.`,
@@ -70,7 +70,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error('[ERROR]'.red, error);
+			console.error('[ERROR]'.red + ` In ${__filename}`, error);
 			await interaction.deleteReply();
 			await interaction.followUp({
 				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,

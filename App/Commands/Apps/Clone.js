@@ -30,7 +30,7 @@ module.exports = {
 				});
 			}
 			catch (error) {
-				console.error('[ERROR]'.red + ` ${error}`);
+				console.error('[ERROR]'.red + ` In ${__filename}`, error);
 				return await interaction.editReply({
 					content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 					ephemeral: true,
@@ -43,7 +43,7 @@ module.exports = {
 			});
 		}
 		catch (error) {
-			console.error('[ERROR]'.red + ` ${error}`);
+			console.error('[ERROR]'.red + ` In ${__filename}`, error);
 			await interaction.editReply({
 				content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 				ephemeral: true,

@@ -81,7 +81,7 @@ module.exports = {
 				})
 					.catch(async error => {
 						setTimeout(async () => {
-							console.error('[ERROR]'.red, error);
+							console.error('[ERROR]'.red + ` In ${__filename}`, error);
 							await interaction.deleteReply();
 							await interaction.followUp({
 								content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
@@ -127,7 +127,7 @@ module.exports = {
 				})
 					.catch(async error => {
 						setTimeout(async () => {
-							console.error('[ERROR]'.red, error);
+							console.error('[ERROR]'.red + ` In ${__filename}`, error);
 							await interaction.deleteReply();
 							await interaction.followUp({
 								content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
@@ -169,7 +169,7 @@ module.exports = {
 				})
 					.catch(async error => {
 						setTimeout(async () => {
-							console.error('[ERROR]'.red, error);
+							console.error('[ERROR]'.red + ` In ${__filename}`, error);
 							await interaction.deleteReply();
 							await interaction.followUp({
 								content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
@@ -215,7 +215,7 @@ module.exports = {
 				})
 					.catch(async error => {
 						setTimeout(async () => {
-							console.error('[ERROR]'.red, error);
+							console.error('[ERROR]'.red + ` In ${__filename}`, error);
 							await interaction.deleteReply();
 							await interaction.followUp({
 								content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,

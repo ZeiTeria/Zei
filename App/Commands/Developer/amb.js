@@ -50,7 +50,7 @@ module.exports = {
 		})
 			.catch(async error => {
 				setTimeout(async () => {
-					console.error('[ERROR]'.red, error);
+					console.error('[ERROR]'.red + `  In ${__filename}`, error);
 					await interaction.followUp({
 						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 						ephemeral: true,
@@ -89,7 +89,7 @@ module.exports = {
 		})
 			.catch(async error => {
 				setTimeout(async () => {
-					console.error('[ERROR]'.red, error);
+					console.error('[ERROR]'.red + `  In ${__filename}`, error);
 					await interaction.followUp({
 						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 						ephemeral: true,
@@ -126,7 +126,7 @@ module.exports = {
 		})
 			.catch(async error => {
 				setTimeout(async () => {
-					console.error('[ERROR]'.red, error);
+					console.error('[ERROR]'.red + `  In ${__filename}`, error);
 					await interaction.followUp({
 						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 						ephemeral: true,
@@ -165,7 +165,7 @@ module.exports = {
 		})
 			.catch(async error => {
 				setTimeout(async () => {
-					console.error('[ERROR]'.red, error);
+					console.error('[ERROR]'.red + `  In ${__filename}`, error);
 					await interaction.followUp({
 						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 						ephemeral: true,
@@ -204,7 +204,7 @@ module.exports = {
 		})
 			.catch(async error => {
 				setTimeout(async () => {
-					console.error('[ERROR]'.red, error);
+					console.error('[ERROR]'.red + ` In ${__filename}`, error);
 					await interaction.followUp({
 						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 						ephemeral: true,
@@ -243,7 +243,7 @@ module.exports = {
 		})
 			.catch(async error => {
 				setTimeout(async () => {
-					console.error('[ERROR]'.red, error);
+					console.error('[ERROR]'.red + `  In ${__filename}`, error);
 					await interaction.followUp({
 						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
 						ephemeral: true,

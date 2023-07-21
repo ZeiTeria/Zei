@@ -1,7 +1,13 @@
 const fs = require('fs');
 const path = require('path');
+const { EmbedBuilder, WebhookClient, codeBlock } = require('discord.js');
 const guildSchema = require('../Models/guild');
 require('colors');
+
+const botLogChannel = new WebhookClient({
+	id: process.env.BOT_WEBHOOK_ID,
+	token: process.env.BOT_WEBHOOK,
+});
 
 function loadEvents(client) {
 	const eventFolder = path.join(__dirname, '../Events');
@@ -52,9 +58,43 @@ async function saveGuilds(client) {
 		}
 
 		console.log('[SUCCESS]'.green + ` ${guilds.size} Guilds saved to the database.`);
+
+		const embed = new EmbedBuilder()
+			.setTitle('✅・Saved Guild')
+			.addFields([
+				{
+					name: 'Success',
+					value: codeBlock(` Saved ${guilds.size} Guilds to the database`),
+				},
+			])
+			.setColor(client.color.green);
+
+		botLogChannel.send({
+			username: 'Zei',
+			embeds: [embed],
+		});
 	}
 	catch (error) {
-		console.error('[ERROR]'.red, error);
+		console.error('[ERROR]'.red + ` In ${__filename}`, error);
+
+		const embed = new EmbedBuilder()
+			.setTitle('❎・Saved Guild')
+			.addFields([
+				{
+					name: 'Failed',
+					value: codeBlock(' Failed to save guild to database.'),
+				},
+				{
+					name: 'Error',
+					value: codeBlock(error),
+				},
+			])
+			.setColor(client.color.red);
+
+		botLogChannel.send({
+			username: 'Zei',
+			embeds: [embed],
+		});
 	}
 }
 

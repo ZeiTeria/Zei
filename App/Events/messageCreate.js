@@ -1,8 +1,13 @@
-const { Events } = require('discord.js');
+const { EmbedBuilder, Events, WebhookClient, codeBlock } = require('discord.js');
 const { Configuration, OpenAIApi } = require('openai');
 require('dotenv').config();
 
-const { openAIChannelId, prefix } = require('../../config.json');
+const { color, openAIChannelId, prefix } = require('../../config.json');
+
+const botLogChannel = new WebhookClient({
+	id: process.env.BOT_WEBHOOK_ID,
+	token: process.env.BOT_WEBHOOK,
+});
 
 module.exports = {
 	name: Events.MessageCreate,
@@ -57,12 +62,27 @@ module.exports = {
 						messages: conversationLog,
 					})
 					.catch((error) => {
-						console.log(`OPENAI ERR: ${error}`);
+						console.error('[ERROR]'.red + ` In ${__filename}, Open AI`, error);
+
+						const embed = new EmbedBuilder()
+							.setTitle('🚨・Open AI')
+							.addFields(
+								{
+									name: 'Error',
+									value: codeBlock(error),
+								},
+							)
+							.setColor(color.red);
+
+						botLogChannel.send({
+							username: 'Zei',
+							embeds: [embed],
+						});
 					});
 				message.reply(result.data.choices[0].message);
 			}
 			catch (error) {
-				console.log(`ERR: ${error}`);
+				console.error('[ERROR]'.red + ` In ${__filename}, Open AI`, error);
 			}
 		}
 

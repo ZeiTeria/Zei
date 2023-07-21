@@ -127,7 +127,7 @@ module.exports = {
 					});
 				})
 				.catch((error) => {
-					console.error('[ERROR]'.red, error);
+					console.error('[ERROR]'.red + ` In ${__filename}`, error);
 				});
 		}
 	},

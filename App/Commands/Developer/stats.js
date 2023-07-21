@@ -29,7 +29,7 @@ module.exports = {
 				return interaction.reply(`Server count: ${totalGuilds}\nMember count: ${totalMembers}`);
 			})
 			.catch(error => {
-				console.error('[ERROR]'.red, error);
+				console.error('[ERROR]'.red + ` In ${__filename}`, error);
 			});
 	},
 };
