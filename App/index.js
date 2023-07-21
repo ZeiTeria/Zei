@@ -1,7 +1,6 @@
 const { EmbedBuilder, ShardingManager, WebhookClient, codeBlock } = require('discord.js');
 const { color } = require('../config.json');
 require('dotenv').config();
-require('./server');
 
 const manager = new ShardingManager('./App/app.js', {
 	execArgv: ['--no-warnings'],
