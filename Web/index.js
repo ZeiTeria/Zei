@@ -93,7 +93,7 @@ app.use(function(req, res, next) {
 	res.status(404).render('error/404');
 });
 
-// Listen
+// Development
 startServer(httpsPort);
 
 function startServer(port) {
