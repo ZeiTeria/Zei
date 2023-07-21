@@ -3,7 +3,7 @@ const { color } = require('../config.json');
 require('dotenv').config();
 
 const manager = new ShardingManager('./App/app.js', {
-	execArgv: ['--trace-warnings'],
+	execArgv: ['--no-warnings'],
 	shardArgs: ['--ansi', '--color'],
 	token: process.env.TOKEN,
 	totalShards: 1,

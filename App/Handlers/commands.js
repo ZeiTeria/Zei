@@ -94,14 +94,14 @@ function deleteCommands(commandId) {
 				commands.push(command.data.toJSON());
 			}
 			else {
-				console.log('[WARNING]'.yellow + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
+				console.log('[WARN]'.yellow + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
 
 				const embed = new EmbedBuilder()
 					.setTitle('🚨・Unhandled Delete Commands Function')
 					.addFields([
 						{
 							name: 'Warn',
-							value: codeBlock(` The command at ${filePath} is missing a required "data" or "execute" property.`),
+							value: codeBlock(`The command at ${filePath} is missing a required "data" or "execute" property.`),
 						},
 					])
 					.setColor(color.yellow);
@@ -124,7 +124,7 @@ function deleteCommands(commandId) {
 				.addFields([
 					{
 						name: 'Success',
-						value: codeBlock(` Deleted command with id: ${commandId}.`),
+						value: codeBlock(`Deleted command with id: ${commandId}.`),
 					},
 				])
 				.setColor(color.green);
@@ -210,14 +210,14 @@ function deployCommands() {
 				}
 			}
 			else {
-				console.log('[WARNING]'.yellow + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
+				console.log('[WARN]'.yellow + ` The command at ${filePath} is missing a required "data" or "execute" property.`);
 
 				const embed = new EmbedBuilder()
 					.setTitle('🚨・Unhandled Deploy Commands Function')
 					.addFields([
 						{
 							name: 'Warn',
-							value: codeBlock(` The command at ${filePath} is missing a required "data" or "execute" property.`),
+							value: codeBlock(`The command at ${filePath} is missing a required "data" or "execute" property.`),
 						},
 					])
 					.setColor(color.yellow);
@@ -255,7 +255,7 @@ function deployCommands() {
 				.addFields([
 					{
 						name: 'Success',
-						value: codeBlock(` Deployed ${data.length} interaction commands.`),
+						value: codeBlock(`Deployed ${data.length} interaction commands.`),
 					},
 				])
 				.setColor(color.green);
@@ -307,7 +307,7 @@ function deployPrefixCommands(client) {
 		.addFields([
 			{
 				name: 'Success',
-				value: codeBlock(` Deployed ${files.length} prefix commands.`),
+				value: codeBlock(`Deployed ${files.length} prefix commands.`),
 			},
 		])
 		.setColor(color.green);
@@ -345,14 +345,14 @@ function loadCommands(client) {
 				client.commands.set(command.data.name, command);
 			}
 			else {
-				console.log('[WARNING]'.yellow + ` The command at ${filePath} is missing a required 'data' or 'execute' property.`);
+				console.log('[WARN]'.yellow + ` The command at ${filePath} is missing a required 'data' or 'execute' property.`);
 
 				const embed = new EmbedBuilder()
 					.setTitle('🚨・Unhandled Load Commands Function')
 					.addFields([
 						{
 							name: 'Warn',
-							value: codeBlock(` The command at ${filePath} is missing a required "data" or "execute" property.`),
+							value: codeBlock(`The command at ${filePath} is missing a required "data" or "execute" property.`),
 						},
 					])
 					.setColor(color.yellow);

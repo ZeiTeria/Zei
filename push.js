@@ -49,7 +49,7 @@ exec(`git add . && git commit -m "${newVersion}" && git push`, (error, stdout, s
 	}
 	if (stderr) {
 		if (stderr.includes('warning:')) {
-			console.error('[WARNING]'.yellow + ' Command execution:');
+			console.error('[WARN]'.yellow + ' Command execution:');
 			console.error(stderr);
 		}
 		else {
@@ -70,7 +70,7 @@ exec(`git add . && git commit -m "${newVersion}" && git push`, (error, stdout, s
 // 		return;
 // 	}
 // 	if (stderr) {
-// 		console.error('[WARNING]'.red + ` NPM install: ${stderr}`);
+// 		console.error('[WARN]'.red + ` NPM install: ${stderr}`);
 // 	}
 // 	console.log('[OUTPUT]'.yellow + ` : ${stdout}`);
 // });

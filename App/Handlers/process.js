@@ -1,6 +1,7 @@
 const { EmbedBuilder, WebhookClient, codeBlock } = require('discord.js');
 const { color } = require('../../config.json');
 require('dotenv').config();
+require('colors');
 
 const botLogChannel = new WebhookClient({
 	id: process.env.BOT_WEBHOOK_ID,
@@ -8,7 +9,7 @@ const botLogChannel = new WebhookClient({
 });
 
 process.on('unhandledRejection', error => {
-	console.log('[WARNING]'.yellow, 'Unhandled Rejection:', error);
+	console.log('[WARN]'.yellow, ' Unhandled Rejection:', error);
 
 	if (error) if (error.length > 950) error = error.slice(0, 950) + '... view console for details';
 
@@ -37,6 +38,12 @@ process.on('unhandledRejection', error => {
 });
 
 process.on('warning', warn => {
+	if (warn.code === 'MONGODB DRIVER') {
+		return console.error('[WARN]'.yellow, warn.message);
+	}
+
+	console.error('[WARN]'.yellow, warn);
+
 	const embed = new EmbedBuilder()
 		.setTitle('🚨・New Warning Found')
 		.addFields([
@@ -54,7 +61,7 @@ process.on('warning', warn => {
 });
 
 process.on('uncaughtException', (error) => {
-	console.log('[WARNING]'.yellow + 'Uncaught Exception:', error);
+	console.log('[WARN]'.yellow + ' Uncaught Exception:', error);
 
 	if (error) if (error.length > 950) error = error.slice(0, 950) + '... view console for details';
 
@@ -83,7 +90,7 @@ process.on('uncaughtException', (error) => {
 });
 
 process.on('uncaughtExceptionMonitor', (error, origin) => {
-	console.log('[WARNING]'.yellow + 'Uncaught Exception Monitor:', error, origin);
+	console.log('[WARN]'.yellow + ' Uncaught Exception Monitor:', error, origin);
 
 	if (error) if (error.length > 950) error = error.slice(0, 950) + '... view console for details';
 

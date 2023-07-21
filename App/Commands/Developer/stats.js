@@ -26,7 +26,10 @@ module.exports = {
 			.then(results => {
 				const totalGuilds = results[0].reduce((acc, guildCount) => acc + guildCount, 0);
 				const totalMembers = results[1].reduce((acc, memberCount) => acc + memberCount, 0);
-				return interaction.reply(`Server count: ${totalGuilds}\nMember count: ${totalMembers}`);
+				return interaction.reply({
+					content: `Server count: ${totalGuilds}\nMember count: ${totalMembers}`,
+					ephemeral: true,
+				});
 			})
 			.catch(error => {
 				console.error('[ERROR]'.red + ` In ${__filename}`, error);

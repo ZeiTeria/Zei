@@ -77,7 +77,7 @@ module.exports = {
 					.addFields(
 						{
 							name: 'Name',
-							value: codeBlock(` Error executing ${interaction.commandName}`),
+							value: codeBlock(`Error executing ${interaction.commandName}`),
 						},
 						{
 							name: 'Error',
@@ -108,7 +108,7 @@ module.exports = {
 					.addFields(
 						{
 							name: 'Name',
-							value: codeBlock(` Error executing ${interaction.commandName}`),
+							value: codeBlock(`Error executing ${interaction.commandName}`),
 						},
 						{
 							name: 'Error',
@@ -160,7 +160,7 @@ module.exports = {
 					.addFields(
 						{
 							name: 'Name',
-							value: codeBlock(` Error executing ${interaction.commandName}`),
+							value: codeBlock(`Error executing ${interaction.commandName}`),
 						},
 						{
 							name: 'Error',

@@ -1,7 +1,6 @@
 // Normal
 const { Client, Collection, EmbedBuilder, GatewayIntentBits, Partials, WebhookClient, codeBlock } = require('discord.js');
 const logs = require('discord-logs');
-require('../mongo');
 require('dotenv').config();
 
 // Music

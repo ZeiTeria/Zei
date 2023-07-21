@@ -3,7 +3,7 @@ const { EmbedBuilder, WebhookClient, codeBlock } = require('discord.js');
 require('dotenv').config();
 require('colors');
 
-const { color } = require('./config.json');
+const { color } = require('../../config.json');
 
 const botLogChannel = new WebhookClient({
 	id: process.env.BOT_WEBHOOK_ID,
@@ -31,7 +31,7 @@ mongoose.connect(url, option)
 			.addFields([
 				{
 					name: 'Success',
-					value: codeBlock(` MongoDB for ${processType} connected.`),
+					value: codeBlock(`MongoDB for ${processType} connected.`),
 				},
 			])
 			.setColor(color.green);
@@ -49,7 +49,7 @@ mongoose.connect(url, option)
 			.addFields([
 				{
 					name: 'Failed',
-					value: codeBlock(` MongoDB for ${processType} failed to connect`),
+					value: codeBlock(`MongoDB for ${processType} failed to connect`),
 				},
 				{
 					name: 'Error',
@@ -76,7 +76,7 @@ mongoose.connection.on('disconnected', () => {
 				.addFields([
 					{
 						name: 'Success',
-						value: codeBlock(` MongoDB for ${processType} reconnected.`),
+						value: codeBlock(`MongoDB for ${processType} reconnected.`),
 					},
 				])
 				.setColor(color.red);
@@ -94,7 +94,7 @@ mongoose.connection.on('disconnected', () => {
 				.addFields([
 					{
 						name: 'Failed',
-						value: codeBlock(` MongoDB for ${processType} reconnected.`),
+						value: codeBlock(`MongoDB for ${processType} reconnected.`),
 					},
 					{
 						name: 'Error',

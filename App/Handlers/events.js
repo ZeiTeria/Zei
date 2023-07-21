@@ -64,7 +64,7 @@ async function saveGuilds(client) {
 			.addFields([
 				{
 					name: 'Success',
-					value: codeBlock(` Saved ${guilds.size} Guilds to the database`),
+					value: codeBlock(`Saved ${guilds.size} Guilds to the database`),
 				},
 			])
 			.setColor(client.color.green);
