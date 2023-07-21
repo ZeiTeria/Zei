@@ -17,9 +17,9 @@ module.exports = {
 	isShard: true,
 
 	async execute(interaction) {
-		console.log(interaction.guild.shardId);
+		const shardId = interaction.guild.shardId + 1;
 		return interaction.reply({
-			content: `Your Server Is Running On Shard ID`,
+			content: `Your Server Is Running On Shard ID: ${shardId}`,
 			ephemeral: true,
 		});
 	},
