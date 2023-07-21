@@ -2,7 +2,7 @@
 const { Router } = require('express');
 const router = Router();
 
-const guildSchema = require('../Models/guild');
+const guildSchema = require('../Databases/Models/guild');
 
 function isAuthorized(req, res, next) {
 	if (req.user) {

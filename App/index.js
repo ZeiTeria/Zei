@@ -6,7 +6,7 @@ const manager = new ShardingManager('./App/app.js', {
 	execArgv: ['--trace-warnings'],
 	shardArgs: ['--ansi', '--color'],
 	token: process.env.TOKEN,
-	totalShards: 2,
+	totalShards: 1,
 	respawn: true,
 });
 
@@ -16,7 +16,7 @@ const botLogChannel = new WebhookClient({
 });
 
 manager.on('shardCreate', shard => {
-	console.log('[ON]'.green + ` Launched shard ${shard.id + 1}`);
+	console.log('[ON]'.green + ` Launching shard ${shard.id + 1}`);
 
 	const embed = new EmbedBuilder()
 		.setTitle('🆙・Launching Shard')

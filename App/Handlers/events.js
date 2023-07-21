@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const { EmbedBuilder, WebhookClient, codeBlock } = require('discord.js');
-const guildSchema = require('../Models/guild');
+const guildSchema = require('../Databases/Models/guild');
 require('colors');
 
 const botLogChannel = new WebhookClient({

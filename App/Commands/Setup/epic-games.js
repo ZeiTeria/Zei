@@ -1,5 +1,5 @@
 const { ChannelType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-const epicGamesSchema = require('../../Models/epicGames');
+const epicGamesSchema = require('../../Databases/Models/epicGames');
 require('colors');
 
 module.exports = {

@@ -63,7 +63,9 @@ process.openStdin().addListener('data', res => {
 	}
 });
 
+// Require
 require('./Handlers/process');
+require('./Databases/connect');
 
 // Login
 client.login(process.env.TOKEN)

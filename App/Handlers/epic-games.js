@@ -1,5 +1,5 @@
 const { EmbedBuilder } = require('discord.js');
-const epicGamesSchema = require('../Models/epicGames');
+const epicGamesSchema = require('../Databases/Models/epicGames');
 const axios = require('axios');
 require('colors');
 require('dotenv').config();
@@ -47,10 +47,10 @@ async function fetchFreeEpicGamesData() {
 	}
 	catch (error) {
 		if (error.response && error.response.data && error.response.data.message) {
-			console.error('[ERROR]'.red ` In ${__filename}`, error.response.data.message);
+			console.error('[ERROR]'.red + ` In ${__filename}`, error.response.data.message);
 		}
 		else {
-			console.log('[ERROR]'.red ` In ${__filename}`, error.message);
+			console.log('[ERROR]'.red + ` In ${__filename}`, error.message);
 		}
 	}
 }
