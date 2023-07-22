@@ -136,3 +136,24 @@ process.on('exit', (code) => {
 		embeds: [embed],
 	});
 });
+
+process.on('SIGINT', () => {
+	console.error('[EXIT]'.magenta ` Process Closed`);
+
+	const embed = new EmbedBuilder()
+		.setTitle('🚨・Process Closed')
+		.addFields([
+			{
+				name: 'Exit',
+				value: codeBlock('Process Closed With Code: 0'),
+			},
+		])
+		.setColor(color.red);
+
+	botLogChannel.send({
+		username: 'Zei',
+		embeds: [embed],
+	});
+
+	process.exit(0);
+});
