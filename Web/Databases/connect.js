@@ -79,7 +79,7 @@ mongoose.connection.on('disconnected', () => {
 						value: codeBlock(`MongoDB for ${processType} reconnected.`),
 					},
 				])
-				.setColor(color.red);
+				.setColor(color.green);
 
 			botLogChannel.send({
 				username: 'Zei',

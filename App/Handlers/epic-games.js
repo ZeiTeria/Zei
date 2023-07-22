@@ -1,5 +1,5 @@
 const { EmbedBuilder } = require('discord.js');
-const epicGamesSchema = require('../Databases/Models/epicGames');
+const epicGameSchema = require('../Databases/Models/epicGames');
 const axios = require('axios');
 require('colors');
 require('dotenv').config();
@@ -17,7 +17,7 @@ async function checkTime(client) {
 }
 
 async function checkAndSendNotification(client, guildId, gamesData) {
-	const data = await epicGamesSchema.findOne({ Guild: guildId });
+	const data = await epicGameSchema.findOne({ Guild: guildId });
 
 	const channelId = data.Channel;
 
@@ -56,7 +56,7 @@ async function fetchFreeEpicGamesData() {
 }
 
 async function runCheckAndSendNotification(client, gamesData) {
-	const datas = await epicGamesSchema.find();
+	const datas = await epicGameSchema.find();
 	if (!datas) return;
 
 	datas.forEach(async (data) => {
@@ -107,7 +107,7 @@ async function sendNotification(client, channelId, gamesData, guildId) {
 
 		const date = game.promotions.upcomingPromotionalOffers[0].promotionalOffers[0].startDate;
 		if (date) {
-			await epicGamesSchema.findOneAndUpdate({
+			await epicGameSchema.findOneAndUpdate({
 				Guild: guildId,
 				Time: date,
 			});

@@ -9,6 +9,7 @@ const compression = require('compression');
 const cors = require('cors');
 const fs = require('fs');
 const https = require('https');
+const { EmbedBuilder, WebhookClient, codeBlock } = require('discord.js');
 
 const accountRoute = require('./Routes/account');
 const authRoute = require('./Routes/auth');
@@ -28,6 +29,7 @@ require('./Databases/connect');
 const httpPort = process.env.PORT;
 const httpsPort = process.env.SPORT;
 let ports = 3000;
+const { color } = require('../config.json');
 
 // App
 const app = express();
@@ -36,6 +38,10 @@ const options = {
 	key: fs.readFileSync('./Certificates/localhost-key.pem'),
 	cert: fs.readFileSync('./Certificates/localhost.pem'),
 };
+const botLogChannel = new WebhookClient({
+	id: process.env.BOT_WEBHOOK_ID,
+	token: process.env.BOT_WEBHOOK,
+});
 
 app.use(session({
 	name: 'discord.oath2',
@@ -77,6 +83,24 @@ app.use(function(err, req, res, next) {
 	const statusCode = err.status || 500;
 
 	res.status(statusCode).render(`error/${statusCode}`, { error: err });
+});
+
+app.get('/ping', (req, res) => {
+	const embed = new EmbedBuilder()
+		.setTitle('✅・Web Ping')
+		.addFields([
+			{
+				name: 'Success',
+				value: codeBlock('Web Ping Done.'),
+			},
+		])
+		.setColor(color.green);
+
+	botLogChannel.send({
+		username: 'Zei',
+		embeds: [embed],
+	});
+	res.end();
 });
 
 app.use('/account', accountRoute);

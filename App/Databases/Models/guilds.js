@@ -7,4 +7,4 @@ const guildSchema = new mongoose.Schema({
 	users: { type: Number },
 });
 
-module.exports = mongoose.model('Guild', guildSchema);
+module.exports = mongoose.model('Guilds', guildSchema);

@@ -1,5 +1,5 @@
 const { ChannelType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
-const epicGamesSchema = require('../../Databases/Models/epicGames');
+const epicGameSchema = require('../../Databases/Models/epicGames');
 require('colors');
 
 module.exports = {
@@ -15,11 +15,11 @@ module.exports = {
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('setup')
-				.setDescription('Setup the notification')
+				.setDescription('Save the channel to database.')
 				.addChannelOption(option =>
 					option
 						.setName('channel')
-						.setDescription('Channel for sending notifications.')
+						.setDescription('Channel for sending the notifications.')
 						.addChannelTypes(ChannelType.GuildText)
 						.setRequired(true),
 				),
@@ -27,14 +27,19 @@ module.exports = {
 		.addSubcommand(subcommand =>
 			subcommand
 				.setName('remove')
-				.setDescription('Remove the notification from database'),
+				.setDescription('Remove the channel from database.'),
+		)
+		.addSubcommand(subcommand =>
+			subcommand
+				.setName('show')
+				.setDescription('Show the current Epic Games notification channel.'),
 		)
 		.setDMPermission(false)
 		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
 
-	example: '/epic-games notification',
+	example: '/epic-games setup #Notification',
 
-	usage: ['/epic-games [channel]'],
+	usage: ['/epic-games setup [channel]', '/epic-games remove', '/epic-games show'],
 
 	async execute(interaction) {
 		const { client, guildId, options } = interaction;
@@ -42,12 +47,12 @@ module.exports = {
 		const subCommand = options.getSubcommand();
 		const channel = options.getChannel('channel');
 		const embed = new EmbedBuilder().setTimestamp();
-		const data = await epicGamesSchema.findOne({ Guild: guildId });
+		const data = await epicGameSchema.findOne({ Guild: guildId });
 		switch (subCommand) {
 			case 'setup':
 				try {
 					if (!data) {
-						await epicGamesSchema.create({
+						await epicGameSchema.create({
 							Guild: guildId,
 							Channel: channel.id,
 						});
@@ -57,9 +62,9 @@ module.exports = {
 							.setColor(client.color.green);
 					}
 					else {
-						await epicGamesSchema.findOneAndDelete({ Guild: guildId });
+						await epicGameSchema.findOneAndDelete({ Guild: guildId });
 
-						await epicGamesSchema.create({
+						await epicGameSchema.create({
 							Guild: guildId,
 							Channel: channel.id,
 						});
@@ -86,16 +91,45 @@ module.exports = {
 				try {
 					if (!data) {
 						return interaction.reply({
-							content: `${interaction.client.emotes.error} | You don't have audit logs channel in my database.`,
+							content: `${interaction.client.emotes.error} | This server doesn't have have Epic Games notifications channel in my database.`,
 							ephemeral: true,
 						});
 					}
 					else {
-						await epicGamesSchema.findOneAndDelete({ Guild: guildId });
+						await epicGameSchema.findOneAndDelete({ Guild: guildId });
 
 						embed
 							.setDescription('Data successfully removed.')
 							.setColor(client.color.green);
+
+						return await interaction.reply({
+							embeds: [embed],
+							ephemeral: true,
+						});
+					}
+				}
+				catch (error) {
+					console.error('[ERROR]'.red + ` In ${__filename}`, error);
+					await interaction.reply({
+						content: `${interaction.client.emotes.error} | An unexpected error occurred. Please try again later.`,
+						ephemeral: true,
+					});
+				}
+				break;
+			case 'show':
+				try {
+					if (!data) {
+						return interaction.reply({
+							content: `${interaction.client.emotes.error} | This server doesn't have have Epic Games notifications channel in my database.`,
+							ephemeral: true,
+						});
+					}
+					else {
+						const channelId = data.Channel;
+
+						embed
+							.setDescription(`Epic Games notification channel for **${interaction.guild}**:<#${channelId}>`)
+							.setColor(client.color.blue);
 
 						return await interaction.reply({
 							embeds: [embed],
