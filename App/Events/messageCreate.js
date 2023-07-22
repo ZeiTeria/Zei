@@ -1,8 +1,9 @@
 const { EmbedBuilder, Events, WebhookClient, codeBlock } = require('discord.js');
 const { Configuration, OpenAIApi } = require('openai');
 require('dotenv').config();
+const openAISchema = require('../Databases/Models/openAIs');
 
-const { color, openAIChannelId, prefix } = require('../../config.json');
+const { color, prefix } = require('../../config.json');
 
 const botLogChannel = new WebhookClient({
 	id: process.env.BOT_WEBHOOK_ID,
@@ -15,10 +16,13 @@ module.exports = {
 	async execute(message) {
 		if (message.author.bot) return;
 
-		const { client } = message;
+		const { client, guildId } = message;
+
+		const data = await openAISchema.findOne({ Guild: guildId });
+		const channelId = data.Channel;
 
 		// Open Ai
-		if (Object.values(openAIChannelId).includes(message.channel.id)) {
+		if (message.channel.id === channelId || message.channel.id === '1129719769990447185') {
 			const configuration = new Configuration({
 				apiKey: process.env.AI,
 			});
