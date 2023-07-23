@@ -91,7 +91,6 @@ Make sure to obtain the following API keys and replace the placeholders:
 - `EPIC_GAMES`: Replace `YOUR_EPIC_GAMES_API_KEY_HERE` with your Epic Games API key.
 - `GIPHY`: Replace `YOUR_GIPHY_API_KEY_HERE` with your Giphy API key.
 - `REPLICATE`: Replace `YOUR_REPLICATE_API_HERE` with your Replicate API key.
-- `WEBHOOK`: Replace `YOUR_WEBHOOK_URL_HERE` with your webhook URL.
 
 ### MongoDB
 
@@ -109,6 +108,9 @@ Make sure to obtain the following API keys and replace the placeholders:
 - Replace `YOUR_GUILD_ID_HERE` with your Discord guild ID.
 - Replace `YOUR_LOG_HERE` with your log settings.
 - Replace `YOUR_ID_HERE` with your user ID.
+
+### Webhook
+- Replace `YOUR_WEBHOOK_URL_HERE` with your webhook URL.
 - Replace `YOUR_LOG_WEBHOOK_TOKEN_HERE` with your log webhook token.
 - Replace `YOUR_LOG_WEBHOOK_ID_HERE` with your log webhook ID.
 

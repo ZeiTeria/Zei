@@ -6,15 +6,13 @@ require('colors');
 require('dotenv').config();
 
 async function checkTime(client) {
-	const delay = 1 * 5 * 60 * 1000;
+	const delay = 5 * 60 * 1000;
 
-	setTimeout(async () => {
-		const date = await dateSchema.findOne({});
+	setInterval(async () => {
+		const date = await dateSchema.findOne({ ID: 1 });
 
 		const nextNotificationDate = new Date(date.EpicGames);
 		const currentDate = new Date();
-
-		console.log(nextNotificationDate, currentDate);
 
 		if (nextNotificationDate <= currentDate || !nextNotificationDate) {
 			const gamesData = await fetchFreeEpicGamesData();
@@ -103,15 +101,19 @@ async function sendNotification(client, channelId, gamesData) {
 
 		channel.send({
 			embeds: [embed],
-			content: 'Test',
 			ephemeral: false,
 		});
 
 		const date = game.promotions.upcomingPromotionalOffers[0].promotionalOffers[0].startDate;
 		if (date) {
-			await dateSchema.updateOne({
-				EpicGames: date,
-			});
+			await dateSchema.findOneAndUpdate(
+				{ ID: 1 },
+				{ EpicGames: date },
+				{
+					new: true,
+					upsert: true,
+				},
+			);
 		}
 	});
 }

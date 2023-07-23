@@ -1,7 +1,8 @@
 const { Schema, model } = require('mongoose');
 
 const dateSchema = new Schema({
-	EpicGames: { Type: Date, default : null },
+	ID: { type: Number },
+	EpicGames: { type: String },
 });
 
 module.exports = model('Dates', dateSchema);
