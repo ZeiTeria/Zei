@@ -22,7 +22,7 @@ const formattedTimestamp = now.toLocaleString('en-US', {
 
 botLogChannel.send({
 	username: 'Zei',
-	content: `\`\`\`Time: ${formattedTimestamp}\`\`\``,
+	content: `\`\`\`Time: ${formattedTimestamp} UTC\`\`\``,
 });
 
 manager.on('shardCreate', shard => {

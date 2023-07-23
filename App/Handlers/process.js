@@ -120,40 +120,10 @@ process.on('uncaughtExceptionMonitor', (error, origin) => {
 
 process.on('exit', (code) => {
 	console.error('[EXIT]'.magenta, code);
-
-	const embed = new EmbedBuilder()
-		.setTitle('🚨・Process Closed')
-		.addFields([
-			{
-				name: 'Exit',
-				value: codeBlock(code),
-			},
-		])
-		.setColor(color.red);
-
-	botLogChannel.send({
-		username: 'Zei',
-		embeds: [embed],
-	});
 });
 
 process.on('SIGINT', () => {
-	console.error('[EXIT]'.magenta ` Process Closed`);
-
-	const embed = new EmbedBuilder()
-		.setTitle('🚨・Process Closed')
-		.addFields([
-			{
-				name: 'Exit',
-				value: codeBlock('Process Closed With Code: 0'),
-			},
-		])
-		.setColor(color.red);
-
-	botLogChannel.send({
-		username: 'Zei',
-		embeds: [embed],
-	});
+	console.error('[EXIT]'.magenta + ' Process Closed');
 
 	process.exit(0);
 });

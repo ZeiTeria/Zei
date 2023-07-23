@@ -85,9 +85,12 @@ app.use(function(err, req, res, next) {
 	res.status(statusCode).render(`error/${statusCode}`, { error: err });
 });
 
+let code = 0;
+
 app.get('/ping', (req, res) => {
+	code++;
 	const embed = new EmbedBuilder()
-		.setTitle('✅・Web Ping')
+		.setTitle(`✅・Web Ping (${code})`)
 		.addFields([
 			{
 				name: 'Success',

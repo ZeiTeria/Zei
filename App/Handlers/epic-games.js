@@ -1,18 +1,25 @@
 const { EmbedBuilder } = require('discord.js');
 const epicGameSchema = require('../Databases/Models/epicGames');
+const dateSchema = require('../Databases/Models/date');
 const axios = require('axios');
 require('colors');
 require('dotenv').config();
 
 async function checkTime(client) {
-	const gamesDatas = await fetchFreeEpicGamesData();
-	const delay = 12 * 60 * 60 * 1000;
-
-	await runCheckAndSendNotification(client, gamesDatas);
+	const delay = 1 * 5 * 60 * 1000;
 
 	setTimeout(async () => {
-		const gamesData = await fetchFreeEpicGamesData();
-		await runCheckAndSendNotification(client, gamesData);
+		const date = await dateSchema.findOne({});
+
+		const nextNotificationDate = new Date(date.EpicGames);
+		const currentDate = new Date();
+
+		console.log(nextNotificationDate, currentDate);
+
+		if (nextNotificationDate <= currentDate || !nextNotificationDate) {
+			const gamesData = await fetchFreeEpicGamesData();
+			await runCheckAndSendNotification(client, gamesData);
+		}
 	}, delay);
 }
 
@@ -23,12 +30,7 @@ async function checkAndSendNotification(client, guildId, gamesData) {
 
 	if (!data || !channelId) return;
 
-	const nextNotificationDate = new Date(data.Time);
-	const currentDate = new Date();
-
-	if (nextNotificationDate <= currentDate || !nextNotificationDate) {
-		await sendNotification(client, channelId, gamesData, guildId);
-	}
+	await sendNotification(client, channelId, gamesData);
 }
 
 async function fetchFreeEpicGamesData() {
@@ -60,12 +62,11 @@ async function runCheckAndSendNotification(client, gamesData) {
 	if (!datas) return;
 
 	datas.forEach(async (data) => {
-		if (data.Time > Date.now()) return console.log(data.Time, Date.now());
 		checkAndSendNotification(client, data.Guild, gamesData);
 	});
 }
 
-async function sendNotification(client, channelId, gamesData, guildId) {
+async function sendNotification(client, channelId, gamesData) {
 	const channel = client.channels.cache.get(channelId);
 
 	if (!channel) return;
@@ -102,14 +103,14 @@ async function sendNotification(client, channelId, gamesData, guildId) {
 
 		channel.send({
 			embeds: [embed],
+			content: 'Test',
 			ephemeral: false,
 		});
 
 		const date = game.promotions.upcomingPromotionalOffers[0].promotionalOffers[0].startDate;
 		if (date) {
-			await epicGameSchema.findOneAndUpdate({
-				Guild: guildId,
-				Time: date,
+			await dateSchema.updateOne({
+				EpicGames: date,
 			});
 		}
 	});
