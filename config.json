@@ -27,6 +27,5 @@
     "success": "☑️",
     "loading": "<a:loading:939814102799376424>"
   },
-  "prefix": "!",
-  "promptChannelId": "1108324004604944395"
+  "prefix": "!"
 }

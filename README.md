@@ -94,6 +94,7 @@ Make sure to obtain the following API keys and replace the placeholders:
 
 ### MongoDB
 
+- Replace `YOUR_MONGO_URL_HERE` with your MongoDB url.
 - Replace `YOUR_MONGO_USERNAME_HERE` with your MongoDB username.
 - Replace `YOUR_MONGO_PASSWORD_HERE` with your MongoDB password.
 

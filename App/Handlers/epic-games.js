@@ -1,6 +1,6 @@
 const { EmbedBuilder } = require('discord.js');
 const epicGameSchema = require('../Databases/Models/epicGames');
-const dateSchema = require('../Databases/Models/date');
+const configSchema = require('../Databases/Models/config');
 const axios = require('axios');
 require('colors');
 require('dotenv').config();
@@ -8,10 +8,15 @@ require('dotenv').config();
 async function checkTime(client) {
 	const delay = 5 * 60 * 1000;
 
-	setInterval(async () => {
-		const date = await dateSchema.findOne({ ID: 1 });
+	configSchema.create({
+		ID: 1,
+		EpicGamesDate: '2023-07-27T15:00:00.000Z',
+	});
 
-		const nextNotificationDate = new Date(date.EpicGames);
+	setInterval(async () => {
+		const date = await configSchema.findOne({ ID: 1 });
+
+		const nextNotificationDate = new Date(date.EpicGamesDate);
 		const currentDate = new Date();
 
 		if (nextNotificationDate <= currentDate || !nextNotificationDate) {
@@ -106,9 +111,9 @@ async function sendNotification(client, channelId, gamesData) {
 
 		const date = game.promotions.upcomingPromotionalOffers[0].promotionalOffers[0].startDate;
 		if (date) {
-			await dateSchema.findOneAndUpdate(
+			await configSchema.findOneAndUpdate(
 				{ ID: 1 },
-				{ EpicGames: date },
+				{ EpicGamesDate: date },
 				{
 					new: true,
 					upsert: true,

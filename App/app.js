@@ -13,7 +13,6 @@ const { YtDlpPlugin } = require('@distube/yt-dlp');
 const { color, emoji, promptChannelId } = require('../config.json');
 
 const { deployCommands, deployPrefixCommands } = require('./Handlers/commands');
-const { changeConfig } = require('./Handlers/config');
 const { checkTime } = require('./Handlers/epic-games');
 const { handleLogs } = require('./Handlers/logs');
 const { loadEvents, saveGuilds } = require('./Handlers/events');
@@ -75,7 +74,6 @@ client.login(process.env.TOKEN)
 		saveGuilds(client);
 		deployCommands();
 		deployPrefixCommands(client);
-		changeConfig('promptChannelId', '1108324004604944395');
 		checkTime(client);
 	})
 	.catch(error => {

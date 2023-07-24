@@ -12,7 +12,7 @@ const botLogChannel = new WebhookClient({
 
 const processType = 'web';
 
-const url = `mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority`;
+const url = `${process.env.MONGO}`;
 
 const option = {
 	dbName: 'database',

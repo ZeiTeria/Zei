@@ -1,5 +1,5 @@
 const { ChannelType, SlashCommandBuilder } = require('discord.js');
-const { changeConfig } = require('../../Handlers/config');
+const configSchema = require('../../Databases/Models/config');
 
 module.exports = {
 	aliases: [],
@@ -28,9 +28,16 @@ module.exports = {
 	isDeveloper: true,
 
 	async execute(interaction) {
-		const channel = interaction.options.getChannel('channel').id;
+		const channel = interaction.options.getChannel('channel')?.id;
 
-		changeConfig('channelId', channel);
+		await configSchema.findOneAndUpdate(
+			{ ID: 1 },
+			{ PromptChannelID: channel },
+			{
+				new: true,
+				upsert: true,
+			},
+		);
 
 		await interaction.reply({
 			content: `${interaction.client.emotes.success} | Done!`,
