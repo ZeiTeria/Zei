@@ -4,7 +4,7 @@ const prefixSchema = require('../../Databases/Models/prefix');
 module.exports = {
 	aliases: [],
 
-	category: 'Developer',
+	category: 'Setup',
 
 	cooldown: 0,
 
@@ -24,8 +24,6 @@ module.exports = {
 	example: '/preifx !',
 
 	usage: ['/prefix [prefix]'],
-
-	isDeveloper: true,
 
 	async execute(interaction) {
 		const prefix = interaction.options.getString('prefix');
