@@ -1,24 +1,29 @@
 /* eslint-disable no-unused-vars */
 require('dotenv').config();
 
-exports.run = (client, message, args) => {
-	if (message.author.id !== process.env.USER) {
-		return message.reply(`${client.emotes.error} | Only certain user can use this command.`);
-	}
+module.exports = {
+	name: 'reload',
 
-	if (!args || args.length < 1) return message.reply(`${client.emotes.error} | Must provide a command name to reload.`);
-	const commandName = args[0];
+	description: '-',
 
-	if (!client.prefixCommands.has(commandName)) {
-		return message.reply(`${client.emotes.error} | \`${commandName}\` command does not exist`);
-	}
+	run:
+		async (client, message, args) => {
+			if (message.author.id !== process.env.USER) {
+				return message.reply(`${client.emotes.error} | Only certain user can use this command.`);
+			}
 
-	delete require.cache[require.resolve(`./${commandName}.js`)];
-	client.prefixCommands.delete(commandName);
+			if (!args || args.length < 1) return message.reply(`${client.emotes.error} | Must provide a command name to reload.`);
+			const commandName = args[0];
 
-	const props = require(`./${commandName}.js`);
-	client.prefixCommands.set(commandName, props);
-	message.reply(`${client.emotes.success} | Done! The command \`${commandName}\` has been reloaded`);
+			if (!client.prefixCommands.has(commandName)) {
+				return message.reply(`${client.emotes.error} | \`${commandName}\` command does not exist`);
+			}
+
+			delete require.cache[require.resolve(`./${commandName}.js`)];
+			client.prefixCommands.delete(commandName);
+
+			const props = require(`./${commandName}.js`);
+			client.prefixCommands.set(commandName, props);
+			message.reply(`${client.emotes.success} | Done! The command \`${commandName}\` has been reloaded`);
+		},
 };
-
-exports.name = 'reload';
