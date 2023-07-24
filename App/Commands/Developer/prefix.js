@@ -1,5 +1,5 @@
 const { SlashCommandBuilder } = require('discord.js');
-const { changeConfig } = require('../../Handlers/config');
+const prefixSchema = require('../../Databases/Models/prefix');
 
 module.exports = {
 	aliases: [],
@@ -30,7 +30,14 @@ module.exports = {
 	async execute(interaction) {
 		const prefix = interaction.options.getString('prefix');
 
-		changeConfig('prefix', `${prefix}`);
+		await prefixSchema.findOneAndUpdate(
+			{ Guild: interaction.guildId },
+			{ Prefix: `${prefix}` },
+			{
+				new: true,
+				upsert: true,
+			},
+		);
 
 		await interaction.reply({
 			content: `${interaction.client.emotes.success} | Done!`,

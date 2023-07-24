@@ -8,11 +8,6 @@ require('dotenv').config();
 async function checkTime(client) {
 	const delay = 5 * 60 * 1000;
 
-	configSchema.create({
-		ID: 1,
-		EpicGamesDate: '2023-07-27T15:00:00.000Z',
-	});
-
 	setInterval(async () => {
 		const date = await configSchema.findOne({ ID: 1 });
 

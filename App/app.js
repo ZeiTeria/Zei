@@ -10,7 +10,8 @@ const { SoundCloudPlugin } = require('@distube/soundcloud');
 const { YtDlpPlugin } = require('@distube/yt-dlp');
 
 // Config
-const { color, emoji, promptChannelId } = require('../config.json');
+const { color, emoji } = require('../config.json');
+const configSchema = require('./Databases/Models/config');
 
 const { deployCommands, deployPrefixCommands } = require('./Handlers/commands');
 const { checkTime } = require('./Handlers/epic-games');
@@ -53,11 +54,13 @@ logs(client, {
 });
 
 // CMD
-process.openStdin().addListener('data', res => {
+process.openStdin().addListener('data', async res => {
 	const text = res.toString().trim();
 	if (text !== '') {
+		const data = await configSchema.findOne({ ID: 1 });
+		const id = data.PromptChannelID;
 		const splitInput = text.split(/ +/g);
-		client.channels.cache.get(promptChannelId).send(splitInput.join(' '));
+		client.channels.cache.get(id).send(splitInput.join(' '));
 	}
 });
 

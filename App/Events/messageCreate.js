@@ -3,7 +3,8 @@ const { Configuration, OpenAIApi } = require('openai');
 require('dotenv').config();
 const openAISchema = require('../Databases/Models/openAIs');
 
-const { color, prefix } = require('../../config.json');
+const { color } = require('../../config.json');
+const prefixSchema = require('../Databases/Models/prefix');
 
 const botLogChannel = new WebhookClient({
 	id: process.env.BOT_WEBHOOK_ID,
@@ -18,8 +19,9 @@ module.exports = {
 
 		const { client, guildId } = message;
 
-		const data = await openAISchema.findOne({ Guild: guildId });
-		const channelId = data.Channel;
+		const openAI = await openAISchema.findOne({ Guild: guildId });
+		let channelId;
+		if (openAI) channelId = openAI.Channel;
 
 		// Open Ai
 		if (message.channel.id === channelId || message.channel.id === '1129719769990447185') {
@@ -91,6 +93,16 @@ module.exports = {
 		}
 
 		// Prefix
+		const data = await prefixSchema.findOne({ Guild: guildId });
+		let prefix;
+
+		if (!data) {
+			await prefixSchema.create({ Guild: guildId });
+		}
+		else {
+			prefix = data.Prefix;
+		}
+
 		if (message.content.indexOf(prefix) === 0) {
 			const args = message.content.slice(prefix.length).trim().split(/ +/g);
 			const command = args.shift().toLowerCase();
