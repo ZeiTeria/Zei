@@ -28,7 +28,7 @@ module.exports = {
 	isDeveloper: true,
 
 	async execute(interaction) {
-		const channel = interaction.options.getChannel('channel')?.id;
+		const channel = interaction.options.getChannel('channel');
 
 		await configSchema.findOneAndUpdate(
 			{ ID: 1 },

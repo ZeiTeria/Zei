@@ -29,7 +29,7 @@ module.exports = {
 			isSlashGame: true,
 			opponent: target,
 			embed: {
-				title: '🎮・Minesweeper',
+				title: '🎮・Rock Paper Scissor',
 				color: `${interaction.client.color.black}`,
 				description: 'Press a button below to make a choice.',
 			},

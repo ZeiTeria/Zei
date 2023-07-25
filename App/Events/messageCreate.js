@@ -1,9 +1,11 @@
 const { EmbedBuilder, Events, WebhookClient, codeBlock } = require('discord.js');
 const { Configuration, OpenAIApi } = require('openai');
 require('dotenv').config();
-const openAISchema = require('../Databases/Models/openAIs');
+
 
 const { color } = require('../../config.json');
+const developerUserSchema = require('../Databases/Models/developerUser');
+const openAISchema = require('../Databases/Models/openAIs');
 const prefixSchema = require('../Databases/Models/prefix');
 
 const botLogChannel = new WebhookClient({
@@ -110,6 +112,13 @@ module.exports = {
 			const cmd = client.prefixCommands.get(command);
 
 			if (!cmd) return;
+
+			if (cmd.isDeveloper) {
+				const userDoc = await developerUserSchema.find();
+				const userArray = userDoc.map(user => user.ID);
+
+				if (!userArray.includes(`${message.author.id}`)) return;
+			}
 
 			cmd.run(client, message, args);
 		}

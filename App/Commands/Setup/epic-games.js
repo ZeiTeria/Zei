@@ -62,12 +62,13 @@ module.exports = {
 							.setColor(client.color.green);
 					}
 					else {
-						await epicGameSchema.findOneAndDelete({ Guild: guildId });
-
-						await epicGameSchema.create({
-							Guild: guildId,
-							Channel: channel.id,
-						});
+						await epicGameSchema.findOneAndUpdate(
+							{ Guild: guildId },
+							{
+								Guild: guildId,
+								Channel: channel.id,
+							},
+						);
 
 						embed
 							.setDescription('Old data was successfully replaced with the new data.')

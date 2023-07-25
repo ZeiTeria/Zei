@@ -9,7 +9,7 @@ const botLogChannel = new WebhookClient({
 	token: process.env.BOT_WEBHOOK,
 });
 
-const userId = process.env.USER;
+const developerUserSchema = require('../Databases/Models/developerUser');
 
 module.exports = {
 	name: Events.InteractionCreate,
@@ -24,11 +24,16 @@ module.exports = {
 				return;
 			}
 
-			if ((command.category === 'Developer' || command.isDeveloper) && interaction.user.id !== userId) {
-				return interaction.reply({
-					content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
-					ephemeral: true,
-				});
+			if ((command.category === 'Developer' || command.isDeveloper)) {
+				const userDoc = await developerUserSchema.find();
+				const userArray = userDoc.map(user => user.ID);
+
+				if (!userArray.includes(`${interaction.user.id}`)) {
+					return interaction.reply({
+						content: `${interaction.client.emotes.error} | This command can only be used by certain users.`,
+						ephemeral: true,
+					});
+				}
 			}
 
 			// if (command.isShard) {

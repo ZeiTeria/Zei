@@ -8,7 +8,6 @@ const { color } = require('../../config.json');
 
 const clientId = process.env.CLIENT;
 // const guildId = process.env.GUILD;
-// const userId = process.env.USER;
 const botLogChannel = new WebhookClient({
 	id: process.env.BOT_WEBHOOK_ID,
 	token: process.env.BOT_WEBHOOK,
@@ -192,7 +191,7 @@ function deployCommands() {
 			const command = require(filePath);
 
 			if ('data' in command && 'execute' in command) {
-				if ((command.isTest) || (command.isDeveloper && process.env.CLIENT === '1130008571548012585')) {
+				if ((command.isTest) || (command.isDeveloper && process.env.CLIENT !== '1105421006270636122')) {
 					skippedCommands.push(command.data.name);
 					continue;
 				}

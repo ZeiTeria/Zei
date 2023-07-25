@@ -62,12 +62,13 @@ module.exports = {
 							.setColor(client.color.green);
 					}
 					else {
-						await openAISchema.findOneAndDelete({ Guild: guildId });
-
-						await openAISchema.create({
-							Guild: guildId,
-							Channel: channel.id,
-						});
+						await openAISchema.findOneAndUpdate(
+							{ Guild: guildId },
+							{
+								Guild: guildId,
+								Channel: channel.id,
+							},
+						);
 
 						embed
 							.setDescription('Old data was successfully replaced with the new data.')

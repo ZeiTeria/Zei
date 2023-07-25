@@ -1,6 +1,8 @@
 const { ActionRowBuilder, ComponentType, EmbedBuilder, PermissionFlagsBits, SlashCommandBuilder, StringSelectMenuBuilder } = require('discord.js');
 require('dotenv').config();
 
+const developerUserSchema = require('../../Databases/Models/developerUser');
+
 module.exports = {
 	aliases: [],
 
@@ -64,7 +66,10 @@ module.exports = {
 			...new Set(interaction.client.commands.map((cmd) => cmd.category)),
 		];
 
-		if (interaction.user.id !== process.env.USER) {
+		const userDoc = await developerUserSchema.find();
+		const userArray = userDoc.map(user => user.ID);
+
+		if (!userArray.includes(`${interaction.user.id}`)) {
 			directories = directories.filter((dir) => dir !== 'Developer' && dir !== 'Apps');
 		}
 

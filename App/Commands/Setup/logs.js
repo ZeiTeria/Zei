@@ -62,12 +62,13 @@ module.exports = {
 							.setColor(client.color.green);
 					}
 					else {
-						await logSchema.findOneAndDelete({ Guild: guildId });
-
-						await logSchema.create({
-							Guild: guildId,
-							Channel: channel.id,
-						});
+						await logSchema.findOneAndUpdate(
+							{ Guild: guildId },
+							{
+								Guild: guildId,
+								Channel: channel.id,
+							},
+						);
 
 						embed
 							.setDescription('Old data was successfully replaced with the new data.')

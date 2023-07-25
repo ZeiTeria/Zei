@@ -52,7 +52,7 @@ app.use(session({
 		maxAge: 60000 * 60 * 24,
 	},
 	store: MongoStore.create({
-		mongoUrl: `mongodb+srv://${process.env.USERNAME}:${process.env.PASSWORD}@discord.zl4ety5.mongodb.net/?retryWrites=true&w=majority`,
+		mongoUrl: `${process.env.MONGO}`,
 		autoRemove: 'interval',
 		collectionName: 'sessions',
 		dbName: 'database',

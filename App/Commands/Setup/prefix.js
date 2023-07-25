@@ -1,4 +1,4 @@
-const { SlashCommandBuilder } = require('discord.js');
+const { PermissionFlagsBits, SlashCommandBuilder } = require('discord.js');
 const prefixSchema = require('../../Databases/Models/prefix');
 
 module.exports = {
@@ -19,7 +19,8 @@ module.exports = {
 				.setMinLength(1)
 				.setRequired(true),
 		)
-		.setDMPermission(false),
+		.setDMPermission(false)
+		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
 
 	example: '/preifx !',
 

@@ -6,6 +6,8 @@ module.exports = {
 
 	run:
 		async (client, message, args) => {
-			message.channel.send(`My ping is ${client.ws.ping}ms`);
+			message.reply({
+				content: `My ping is ${client.ws.ping}ms`,
+			});
 		},
 };

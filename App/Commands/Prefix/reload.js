@@ -6,17 +6,22 @@ module.exports = {
 
 	description: '-',
 
+	isDeveloper: true,
+
 	run:
 		async (client, message, args) => {
-			if (message.author.id !== process.env.USER) {
-				return message.reply(`${client.emotes.error} | Only certain user can use this command.`);
+			if (!args || args.length < 1) {
+				return message.reply({
+					content: `${client.emotes.error} | Must provide a command name to reload.`,
+				});
 			}
-
-			if (!args || args.length < 1) return message.reply(`${client.emotes.error} | Must provide a command name to reload.`);
 			const commandName = args[0];
+			const command = client.prefixCommands.get(commandName);
 
-			if (!client.prefixCommands.has(commandName)) {
-				return message.reply(`${client.emotes.error} | \`${commandName}\` command does not exist`);
+			if (!command) {
+				return message.reply({
+					content: `${client.emotes.error} | \`${commandName}\` command does not exist`,
+				});
 			}
 
 			delete require.cache[require.resolve(`./${commandName}.js`)];
