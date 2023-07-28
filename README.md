@@ -90,6 +90,7 @@ Make sure to obtain the following API keys and replace the placeholders:
 - `AI`: Replace `YOUR_OPEN_AI_API_KEY_HERE` with your OpenAI API key.
 - `EPIC_GAMES`: Replace `YOUR_EPIC_GAMES_API_KEY_HERE` with your Epic Games API key.
 - `GIPHY`: Replace `YOUR_GIPHY_API_KEY_HERE` with your Giphy API key.
+- `KAWAII`: Replace `YOUR_KAWAII_API_KEY_HERE` with your Kawaii API key.
 - `REPLICATE`: Replace `YOUR_REPLICATE_API_HERE` with your Replicate API key.
 
 ### MongoDB
