@@ -70,11 +70,11 @@ require('./Databases/connect');
 
 // Login
 client.login(process.env.TOKEN)
-	.then(() => {
+	.then(async () => {
 		handleLogs(client);
 		loadEvents(client);
 		loadCommands(client);
-		saveGuilds(client);
+		await saveGuilds(client);
 		deployCommands();
 		deployPrefixCommands(client);
 		checkTime(client);
@@ -91,7 +91,7 @@ client.login(process.env.TOKEN)
 			.setColor(color.red);
 
 		botLogChannel.send({
-			username: 'Zei',
+			username: `${client.user.username}`,
 			embeds: [embed],
 		});
 	});

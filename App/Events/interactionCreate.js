@@ -92,7 +92,7 @@ module.exports = {
 					.setColor(interaction.client.color.red);
 
 				botLogChannel.send({
-					username: 'Zei',
+					username: `${interaction.client.user.username}`,
 					embeds: [embed],
 				});
 			}
@@ -123,7 +123,7 @@ module.exports = {
 					.setColor(interaction.client.color.red);
 
 				botLogChannel.send({
-					username: 'Zei',
+					username: `${interaction.client.user.username}`,
 					embeds: [embed],
 				});
 			}
@@ -175,7 +175,7 @@ module.exports = {
 					.setColor(interaction.client.color.red);
 
 				botLogChannel.send({
-					username: 'Zei',
+					username: `${interaction.client.user.username}`,
 					embeds: [embed],
 				});
 			}

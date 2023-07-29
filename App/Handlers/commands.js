@@ -248,21 +248,6 @@ function deployCommands() {
 			// );
 
 			console.log('[SUCCESS]'.green + ` Reloaded ${data.length} interaction (/) commands.`);
-
-			const embed = new EmbedBuilder()
-				.setTitle('✅・Deployed Interaction Commands')
-				.addFields([
-					{
-						name: 'Success',
-						value: codeBlock(`Deployed ${data.length} interaction commands.`),
-					},
-				])
-				.setColor(color.green);
-
-			botLogChannel.send({
-				username: 'Zei',
-				embeds: [embed],
-			});
 		}
 		catch (error) {
 			console.error('[ERROR]'.red + ` In ${__filename}`, error);
@@ -300,21 +285,6 @@ function deployPrefixCommands(client) {
 		client.prefixCommands.set(commandName, command);
 	}
 	console.log('[SUCCESS]'.green + ` Reloaded ${files.length} prefix commands.`);
-
-	const embed = new EmbedBuilder()
-		.setTitle('✅・Deployed Prefix Commands')
-		.addFields([
-			{
-				name: 'Success',
-				value: codeBlock(`Deployed ${files.length} prefix commands.`),
-			},
-		])
-		.setColor(color.green);
-
-	botLogChannel.send({
-		username: 'Zei',
-		embeds: [embed],
-	});
 }
 
 function formatBytes(a, b) {
@@ -357,7 +327,7 @@ function loadCommands(client) {
 					.setColor(color.yellow);
 
 				botLogChannel.send({
-					username: 'Zei',
+					username: `${client.user.username}`,
 					embeds: [embed],
 				});
 			}

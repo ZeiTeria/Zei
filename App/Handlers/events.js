@@ -58,21 +58,6 @@ async function saveGuilds(client) {
 		}
 
 		console.log('[SUCCESS]'.green + ` ${guilds.size} Guilds saved to the database.`);
-
-		const embed = new EmbedBuilder()
-			.setTitle('✅・Saved Guild')
-			.addFields([
-				{
-					name: 'Success',
-					value: codeBlock(`Saved ${guilds.size} Guilds to the database`),
-				},
-			])
-			.setColor(client.color.green);
-
-		botLogChannel.send({
-			username: 'Zei',
-			embeds: [embed],
-		});
 	}
 	catch (error) {
 		console.error('[ERROR]'.red + ` In ${__filename}`, error);
@@ -92,12 +77,11 @@ async function saveGuilds(client) {
 			.setColor(client.color.red);
 
 		botLogChannel.send({
-			username: 'Zei',
+			username: `${client.user.username}`,
 			embeds: [embed],
 		});
 	}
 }
-
 
 module.exports = {
 	loadEvents,

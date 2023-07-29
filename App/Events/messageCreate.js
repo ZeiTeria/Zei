@@ -83,7 +83,7 @@ module.exports = {
 							.setColor(color.red);
 
 						botLogChannel.send({
-							username: 'Zei',
+							username: `${client.user.username}`,
 							embeds: [embed],
 						});
 					});
