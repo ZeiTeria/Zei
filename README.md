@@ -1,6 +1,6 @@
 # Zei
-
-Project For ZTeria Private Discord Bot
+( Not Maintained, Change to V2 )
+Project For Private Discord Bot
 
 ## Table of Contents
 
